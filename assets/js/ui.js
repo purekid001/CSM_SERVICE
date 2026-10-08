@@ -25,11 +25,13 @@ window.toggleDropdown = (btn) => {
   // 1. ปิดตัวอื่นก่อน (Accordion Effect)
   document.querySelectorAll('.dropdown-group').forEach(item => {
     item.classList.remove('show');
+    item.querySelector('.dropdown-btn')?.setAttribute('aria-expanded', 'false');
   });
 
   // 2. ถ้าตัวที่กดไม่ได้เปิดอยู่ → ให้เปิด
   if (!isShow) {
     parent.classList.add('show');
+    btn.setAttribute('aria-expanded', 'true');
   }
 };
 
@@ -113,7 +115,7 @@ export function showConfirmModal(title, message, icon = 'fa-paper-plane', confir
     
     overlay.innerHTML = `
       <div class="modal-card">
-        <div class="modal-icon" style="background: linear-gradient(135deg, var(--ocean-start), var(--ocean-end)); color: white; border: none;">
+        <div class="modal-icon">
           <i class="fa-solid ${safeIcon}"></i>
         </div>
         <h3 class="modal-title">${escapeHTML(title)}</h3>
@@ -147,7 +149,7 @@ export function showRichConfirmModal(title, html, icon = 'fa-paper-plane', confi
 
     overlay.innerHTML = `
       <div class="modal-card modal-card-rich">
-        <div class="modal-icon" style="background: linear-gradient(135deg, var(--ocean-start), var(--ocean-end)); color: white; border: none;">
+        <div class="modal-icon">
           <i class="fa-solid ${safeIcon}"></i>
         </div>
         <h3 class="modal-title">${escapeHTML(title)}</h3>
@@ -184,7 +186,7 @@ export function showAlert(title, message, icon = 'fa-circle-info', btnText = '�
 
     overlay.innerHTML = `
       <div class="modal-card">
-        <div class="modal-icon" style="background: linear-gradient(135deg, var(--ocean-start), var(--ocean-end)); color: white; border: none;">
+        <div class="modal-icon">
           <i class="fa-solid ${safeIcon}"></i>
         </div>
         <h3 class="modal-title">${escapeHTML(title)}</h3>

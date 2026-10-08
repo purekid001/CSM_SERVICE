@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Halloween Modal Preview | CSM SERVICE</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/home-dock.css">
+  <link rel="stylesheet" href="../assets/css/halloween-theme.css">
+  <style>
+    .review-bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:14px 24px;background:#211728;color:#fff4e9;border-bottom:1px solid #513b57}
+    .review-bar strong{margin-right:auto}
+    .review-bar a{color:#ffd19d;text-decoration:none;font-weight:700}
+    .review-bar button{padding:10px 16px;border:1px solid #bd855f;border-radius:9px;background:#ffad65;color:#2c1b2c;font-weight:700}
+    .review-main{padding:26px;max-width:1200px;margin:auto}
+    .review-title{color:#fff4e9;margin-bottom:20px}
+    .review-description{color:#cbb9ce;margin:-12px 0 20px;font-size:14px}
+    .review-overlay[hidden]{display:none!important}
+    @media(max-width:650px){.review-bar{padding:12px 14px}.review-bar strong{flex-basis:100%}.review-bar button{padding:8px 11px}.review-main{padding:18px 14px}}
+  </style>
+</head>
+<body data-theme="halloween">
+  <div id="dashboard-layout" style="display:block;min-height:100vh">
+    <div class="review-bar"><strong>ตัวอย่างธีม Halloween · Modal</strong><a href="./halloween-preview.html">← กลับหน้าหลัก</a><button type="button" id="open-detail">Modal รายละเอียด</button><button type="button" id="open-confirm">Modal ยืนยัน</button></div>
+    <main class="main-content"><div class="review-main"><h1 class="review-title">ตัวอย่างการ์ดหน้า Home</h1><p class="review-description">ข้อมูลเพื่อแสดงหน้าตาเท่านั้น · กดปุ่มด้านบนเพื่อดู Modal</p><div class="home-dock"><section class="dock-services">
+      <article class="dock-service dock-service-engineering"><header class="dock-service-heading"><span class="dock-service-icon"><i class="fa-solid fa-gear"></i></span><div><h2>Engineering</h2><p>ดูแลและซ่อมบำรุง เพื่อการทำงานที่ต่อเนื่อง</p></div></header><div class="dock-art"><img src="../assets/img/halloween/service-dock-maintenance-halloween.jpg" alt=""></div><div class="dock-actions"><button class="dock-action"><i class="fa-solid fa-wrench dock-action-icon"></i><span>แจ้งซ่อม</span><i class="fa-solid fa-chevron-right dock-action-arrow"></i></button><button class="dock-action"><i class="fa-solid fa-list-check dock-action-icon"></i><span>ติดตามงานซ่อม</span><i class="fa-solid fa-chevron-right dock-action-arrow"></i></button><button class="dock-action"><i class="fa-solid fa-folder-open dock-action-icon"></i><span>เอกสาร EN</span><i class="fa-solid fa-chevron-right dock-action-arrow"></i></button></div></article>
+      <article class="dock-service dock-service-mobility"><header class="dock-service-heading"><span class="dock-service-icon"><i class="fa-solid fa-car"></i></span><div><h2>Mobility</h2><p>บริการยานพาหนะ สะดวก ปลอดภัย พร้อมเดินทาง</p></div></header><div class="dock-art"><img src="../assets/img/halloween/service-dock-mobility-halloween.jpg" alt=""></div><div class="dock-actions"><button class="dock-action"><i class="fa-solid fa-car dock-action-icon"></i><span>จองรถ</span><i class="fa-solid fa-chevron-right dock-action-arrow"></i></button><button class="dock-action"><i class="fa-solid fa-bus dock-action-icon"></i><span>รถรับ-ส่ง</span><i class="fa-solid fa-chevron-right dock-action-arrow"></i></button><button class="dock-action"><i class="fa-solid fa-clipboard-check dock-action-icon"></i><span>ติดตามงานรถ</span><i class="fa-solid fa-chevron-right dock-action-arrow"></i></button></div></article>
+      <article class="dock-service dock-service-hr"><header class="dock-service-heading"><span class="dock-service-icon"><i class="fa-solid fa-user-group"></i></span><div><h2>Human Resources</h2><p>ดูแลบุคลากร สร้างองค์กรที่แข็งแรง</p></div></header><div class="dock-art"><img src="../assets/img/halloween/service-dock-hr-halloween.jpg" alt=""></div><div class="dock-actions"><button class="dock-action"><i class="fa-solid fa-chart-simple dock-action-icon"></i><span>Evaluation</span><i class="fa-solid fa-chevron-right dock-action-arrow"></i></button><button class="dock-action"><i class="fa-solid fa-file-signature dock-action-icon"></i><span>เอกสาร HR</span><i class="fa-solid fa-chevron-right dock-action-arrow"></i></button></div></article>
+    </section></div></div></main>
+  </div>
+  <div class="modal-overlay review-overlay show" id="detail" hidden><div class="modal-container" style="max-width:800px"><div class="modal-header"><div class="modal-header-main"><div class="modal-title-block"><h3><i class="fa-solid fa-file-lines"></i> รายละเอียดใบแจ้งซ่อม</h3><p>ตรวจสอบข้อมูลและอัปเดตสถานะในหน้าต่างเดียว</p></div><div class="modal-status-panel"><span class="modal-status-label">สถานะปัจจุบัน</span><div class="modal-status-badge"><span class="badge-status badge-warning">รอดำเนินการ</span></div></div></div><button class="modal-close" type="button" data-close><i class="fa-solid fa-xmark"></i></button></div><div class="modal-body"><div class="detail-section section-blue"><div class="detail-section-header"><i class="fa-solid fa-info-circle"></i> ข้อมูลแจ้งซ่อม</div><div class="detail-section-body"><div class="detail-grid"><div class="detail-field"><span class="detail-label">เลขที่ใบแจ้งซ่อม</span><div class="detail-value">EN-2026-018</div></div><div class="detail-field"><span class="detail-label">วันที่แจ้ง</span><div class="detail-value">08/10/2569</div></div><div class="detail-field span-2"><span class="detail-label">รายละเอียด</span><div class="detail-value">ตรวจสอบมอเตอร์ที่อาคารท่าเรือ</div></div></div></div></div><div class="detail-section section-amber"><div class="detail-section-header"><i class="fa-solid fa-user-gear"></i> Engineer — กำหนดงาน</div><div class="detail-section-body"><div class="detail-grid"><div class="detail-field"><span class="detail-label">หัวหน้าช่างที่ดูแล</span><select class="modal-select"><option>เลือกหัวหน้าช่าง</option></select></div><div class="detail-field"><span class="detail-label">กำหนดวันเริ่ม</span><input class="modal-input" placeholder="dd/mm/yyyy HH:mm"></div></div></div></div></div><div class="modal-footer"><button class="btn btn-edit" type="button">บันทึกแก้ไข</button><button class="btn btn-cancel-action" type="button">ยกเลิกใบงาน</button><button class="btn btn-approve" type="button">อัปเดตสถานะ</button></div></div></div>
+  <div class="modal-overlay review-overlay show" id="confirm" hidden><div class="modal-card"><div class="modal-icon" style="background:linear-gradient(135deg,var(--ocean-start),var(--ocean-end));color:white;border:none"><i class="fa-solid fa-check"></i></div><h3 class="modal-title">ยืนยันการบันทึก</h3><p class="modal-message">ตรวจสอบข้อมูลก่อนบันทึกการเปลี่ยนแปลง</p><div class="modal-actions"><button class="modal-btn modal-btn-cancel" type="button" data-close>ยกเลิก</button><button class="modal-btn modal-btn-primary" type="button" data-close>ยืนยัน</button></div></div></div>
+  <script>
+    const overlays=[...document.querySelectorAll('.review-overlay')];
+    function open(id){overlays.forEach(overlay=>overlay.hidden=overlay.id!==id)}
+    document.getElementById('open-detail').onclick=()=>open('detail');
+    document.getElementById('open-confirm').onclick=()=>open('confirm');
+    document.querySelectorAll('[data-close]').forEach(button=>button.onclick=()=>overlays.forEach(overlay=>overlay.hidden=true));
+  </script>
+</body>
+</html>

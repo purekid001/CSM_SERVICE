@@ -5,6 +5,7 @@
  */
 import { showToast } from './ui.js';
 import { canAccessPage } from './utils.js';
+import { applyThemeForPage } from './theme.js';
 import * as home from './pages/home.js';
 import * as employee from './pages/employee.js';
 import * as engRequest from './pages/eng-request.js';
@@ -66,6 +67,8 @@ function renderPage(page, { syncHash = true, notifyOnDeny = false } = {}) {
     return;
   }
 
+  applyThemeForPage(targetPage);
+
   // 1. จัดการสถานะ Active: ลบจากทุกปุ่ม แล้วใส่ให้ปุ่มที่ถูกกด
   document.querySelectorAll('.menu-item').forEach(btn => btn.classList.remove('active'));
 
@@ -77,8 +80,8 @@ function renderPage(page, { syncHash = true, notifyOnDeny = false } = {}) {
   if (activeBtn) {
     const dropdownGroup = activeBtn.closest('.dropdown-group');
     if (dropdownGroup) {
-      const container = dropdownGroup.querySelector('.dropdown-container');
-      if (container) container.style.display = 'block';
+      dropdownGroup.classList.add('show');
+      dropdownGroup.querySelector('.dropdown-btn')?.setAttribute('aria-expanded', 'true');
     }
   }
 

@@ -5,12 +5,13 @@ import {
   get as hrGet,
 } from '../firebase-hr.js';
 import { parseDateTime, canAccessPage } from '../utils.js';
+import { getServiceImage } from '../theme.js';
 
 const serviceDocks = [
   {
     id: 'engineering', title: 'Engineering', icon: 'fa-gear',
     description: 'ดูแลและซ่อมบำรุง เพื่อการทำงานที่ต่อเนื่อง',
-    image: new URL('../../img/home/service-dock-maintenance.webp', import.meta.url).href,
+    image: getServiceImage('engineering'),
     actions: [
       { page: 'eng-request', icon: 'fa-wrench', label: 'แจ้งซ่อม' },
       { page: 'eng-list', icon: 'fa-list-check', label: 'ติดตามงานซ่อม' },
@@ -20,7 +21,7 @@ const serviceDocks = [
   {
     id: 'mobility', title: 'Mobility', icon: 'fa-car',
     description: 'บริการยานพาหนะ สะดวก ปลอดภัย พร้อมเดินทาง',
-    image: new URL('../../img/home/service-dock-mobility.webp', import.meta.url).href,
+    image: getServiceImage('mobility'),
     actions: [
       { page: 'hr-car', icon: 'fa-car', label: 'จองรถ' },
       { page: 'hr-shuttle', icon: 'fa-bus', label: 'รถรับ-ส่ง' },
@@ -30,7 +31,7 @@ const serviceDocks = [
   {
     id: 'hr', title: 'Human Resources', icon: 'fa-user-group',
     description: 'ดูแลบุคลากร สร้างองค์กรที่แข็งแรง',
-    image: new URL('../../img/home/service-dock-hr.webp', import.meta.url).href,
+    image: getServiceImage('hr'),
     actions: [
       { page: 'hr-evaluation', icon: 'fa-chart-simple', label: 'Evaluation' },
       { page: 'hr-doc', icon: 'fa-file-signature', label: 'เอกสาร HR' },
@@ -237,7 +238,7 @@ function renderServiceDock({ id, title, icon, description, image, actions }) {
         <div><h2 id="dock-title-${id}">${escapeHTML(title)}</h2><p>${escapeHTML(description)}</p></div>
       </header>
       <div class="dock-art" aria-hidden="true">
-        <img src="${escapeHTML(image)}" alt="" width="840" height="560" decoding="async" draggable="false">
+        <img src="${escapeHTML(image)}" alt="" width="1536" height="1024" decoding="async" draggable="false">
       </div>
       <div class="dock-actions">${actions.map(renderActionButton).join('')}</div>
     </article>`;

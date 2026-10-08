@@ -1,0 +1,973 @@
+/* Halloween visual layer. The router enables this class on every internal page
+   except the two evaluation pages; labour-grievance.html never loads this file. */
+body[data-theme="halloween"] {
+  /* Edit this palette for the season. Shared components read the --theme-* values. */
+  --theme-font: var(--font-main);
+  --theme-card-radius: 16px;
+  --theme-home-radius: 22px;
+  --theme-dialog-radius: 20px;
+  --theme-button-radius: 12px;
+  --theme-canvas: #17111f;
+  --theme-sidebar: #1b1425;
+  --theme-sidebar-header: #24192e;
+  --theme-nav: #211728;
+  --theme-nav-border: #44314d;
+  --theme-text: #f7eee8;
+  --theme-muted: #cbb9d0;
+  --theme-heading: #fff4e9;
+  --theme-line: #58435c;
+  --theme-accent: #ffbd78;
+  --theme-accent-hover: #ffd09e;
+  --theme-accent-ink: #fff5eb;
+  --theme-sidebar-text: #e1d2e4;
+  --theme-sidebar-muted: #ad94b5;
+  --theme-sidebar-hover: #35243e;
+  --theme-sidebar-active: #563448;
+  --theme-surface: #fff8f0;
+  --theme-surface-ink: #34283a;
+  --theme-surface-muted: #62515f;
+  --theme-surface-line: #e1d0c4;
+  --theme-frame-width: 2px;
+  --theme-home-frame-width: 2px;
+  --theme-frame-line: var(--theme-logo-border);
+  --theme-frame-shadow: 0 0 0 4px rgba(255, 172, 94, .13), 0 12px 28px rgba(12, 6, 19, .25);
+  --theme-inset-line: #dbc4b5;
+  --theme-inset-surface: #fffdfa;
+  --theme-field: #fffdfa;
+  --theme-field-ink: #302436;
+  --theme-field-line: #d8c5ba;
+  --theme-field-focus: #cc792f;
+  --theme-button: #efa359;
+  --theme-button-hover: #ffb775;
+  --theme-button-ink: #2d1c2b;
+  --theme-secondary: #f3e8e3;
+  --theme-secondary-hover: #ead9d5;
+  --theme-secondary-ink: #514054;
+  --theme-table-header: #35243f;
+  --theme-table-header-ink: #fff3e8;
+  --theme-table-row-hover: #fff0de;
+  --theme-dialog-overlay: rgba(12, 6, 20, .82);
+  --theme-dialog: #2a1f34;
+  --theme-dialog-ink: #fff3eb;
+  --theme-dialog-muted: #d8c6d7;
+  --theme-dialog-line: #765b73;
+  --theme-dialog-cancel: #41304c;
+  --theme-dialog-cancel-hover: #523b58;
+  --theme-dialog-cancel-ink: #f5e7ef;
+  --theme-dialog-button: #ffad65;
+  --theme-dialog-button-hover: #ffc184;
+  --theme-dialog-button-ink: #2c1b2c;
+  --theme-home-card: #281e33;
+  --theme-home-card-line: var(--theme-logo-border);
+  --theme-home-action: #34263e;
+  --theme-home-action-hover: #463049;
+  --theme-home-action-line: #503c59;
+  --theme-home-action-ink: #f9eee9;
+  --theme-login-card: rgba(29, 20, 39, .96);
+  --theme-login-ink: #fff5ed;
+  --theme-login-background: #130d1c;
+  --theme-logo-background: linear-gradient(145deg, #fff9ed, #f0ddc6);
+  --theme-logo-border: #dca16c;
+  --theme-loader: #130d1c;
+  --theme-loader-card: rgba(35, 24, 46, .96);
+  --theme-hero-background: linear-gradient(90deg, rgba(29, 17, 38, .97), rgba(35, 19, 45, .86) 58%, rgba(35, 19, 45, .25)), url('../img/halloween/harbor-night.png') center 45% / cover;
+  --theme-home-hero-background: linear-gradient(90deg, rgba(23, 11, 31, .94), rgba(23, 11, 31, .74) 42%, rgba(23, 11, 31, .08)), url('../img/halloween/harbor-night.png') center 46% / cover;
+  --theme-modal-header-background: linear-gradient(90deg, rgba(31, 18, 40, .97), rgba(38, 21, 48, .86) 65%, rgba(38, 21, 48, .4)), url('../img/halloween/harbor-night.png') center 44% / cover;
+  --primary-50: #fff1df;
+  --primary-100: #ffe1bf;
+  --primary-200: #ffc78a;
+  --primary-400: #e98b3c;
+  --primary-500: #cb702c;
+  --primary-600: #a45720;
+  --primary-700: #7e401c;
+  --primary-800: #5a2c1b;
+  --neutral-50: #fffaf4;
+  --neutral-100: #f6ece2;
+  --neutral-200: #e6d8cd;
+  --neutral-300: #cfbbb7;
+  --neutral-400: #8f7d87;
+  --neutral-500: #73616c;
+  --neutral-600: #5b4a58;
+  --neutral-700: #443544;
+  --neutral-800: #2f2333;
+  --neutral-900: #201624;
+  --ocean-start: #e58b40;
+  --ocean-end: #bd622d;
+  --table-shell: #fffaf4;
+  --table-shell-strong: #fffdf9;
+  --table-divider: #ecded5;
+  --table-header-start: #302137;
+  --table-header-end: #493047;
+  --table-row-alt: #f8efe8;
+  --table-row-hover: #fff0de;
+  --table-row-hover-strong: #ffe9d3;
+  --shadow-md: 0 10px 26px rgba(10, 5, 19, .16);
+  --shadow-table: 0 14px 32px rgba(10, 5, 19, .14);
+  color: #f8f0ec;
+  color-scheme: dark;
+}
+
+body[data-theme="halloween"] #dashboard-layout {
+  background: var(--theme-canvas);
+}
+
+body[data-theme="halloween"] #dashboard-layout .sidebar {
+  background: var(--theme-sidebar);
+  border-right-color: var(--theme-nav-border);
+  color: var(--theme-text);
+  box-shadow: none;
+}
+
+body[data-theme="halloween"] .sidebar-header {
+  background: var(--theme-sidebar-header);
+  border-bottom-color: var(--theme-nav-border);
+}
+
+body[data-theme="halloween"] .sidebar-logo-frame {
+  width: 82px;
+  min-width: 82px;
+  height: 74px;
+  padding: 7px;
+  border-radius: 13px;
+  background: #fff3e4;
+}
+
+body[data-theme="halloween"] .sidebar-logo {
+  width: 100%;
+  max-width: 72px;
+  height: 100%;
+  object-fit: contain;
+}
+
+body[data-theme="halloween"] .sidebar-brand-eyebrow { color: #ffbe80; }
+body[data-theme="halloween"] .sidebar-brand-copy h2 { color: #fff4e9; }
+body[data-theme="halloween"] .sidebar-section-label { color: var(--theme-sidebar-muted); }
+body[data-theme="halloween"] .menu-item {
+  color: var(--theme-sidebar-text);
+  transition: background 240ms ease, border-color 240ms ease, color 240ms ease, box-shadow 240ms ease;
+}
+body[data-theme="halloween"] .menu-icon {
+  color: #c9accf;
+  transition: color 240ms ease, transform 240ms ease, filter 240ms ease;
+}
+body[data-theme="halloween"] .menu-item:hover,
+body[data-theme="halloween"] .dropdown-container .menu-item:hover {
+  background: var(--theme-sidebar-hover);
+  border-color: #b77b5d;
+  color: #fff6ec;
+  box-shadow: inset 0 0 0 1px rgba(255, 188, 119, .12), 0 0 15px rgba(255, 155, 84, .12);
+}
+body[data-theme="halloween"] .menu-item:not(.logout-btn):hover .menu-icon,
+body[data-theme="halloween"] .menu-item:not(.logout-btn):focus-visible .menu-icon {
+  color: #ffca8c;
+  transform: translateY(-2px) rotate(-6deg);
+  filter: drop-shadow(0 0 5px rgba(255, 172, 94, .5));
+}
+body[data-theme="halloween"] .menu-item:focus-visible {
+  outline: 2px solid #ffca8c;
+  outline-offset: 2px;
+}
+body[data-theme="halloween"] .menu-item.active {
+  padding-right: 28px;
+  background: linear-gradient(100deg, #62404a, var(--theme-sidebar-active));
+  border-color: #c48761;
+  color: #ffe1bb;
+  box-shadow: inset 0 0 0 1px rgba(255, 202, 139, .16), 0 0 17px rgba(255, 159, 86, .18);
+}
+body[data-theme="halloween"] .menu-item.active .menu-icon { color: #ffad60; }
+body[data-theme="halloween"] .menu-item.active::before {
+  content: '';
+  display: block;
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff0c9 0 1px, #ffad61 2px 3px, transparent 4px);
+  filter: drop-shadow(0 0 5px rgba(255, 172, 94, .7));
+  transform: translateY(-50%);
+  pointer-events: none;
+  animation: halloween-menu-spark 3.6s ease-in-out infinite;
+}
+body[data-theme="halloween"] .dropdown-container {
+  background: #21172b;
+  opacity: 0;
+  transform: translateY(-6px);
+  visibility: hidden;
+  transition: max-height 320ms ease, margin 240ms ease, padding 240ms ease,
+    border-color 240ms ease, opacity 180ms ease, transform 280ms ease,
+    visibility 0s linear 320ms;
+}
+body[data-theme="halloween"] .dropdown-group.show .dropdown-container {
+  max-height: 620px;
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+  transition: max-height 320ms ease, margin 240ms ease, padding 240ms ease,
+    border-color 240ms ease, opacity 220ms ease 40ms, transform 280ms ease,
+    visibility 0s;
+}
+body[data-theme="halloween"] .dropdown-btn .arrow-icon {
+  transition: color 260ms ease, transform 260ms ease;
+}
+body[data-theme="halloween"] .dropdown-group.show .dropdown-btn .arrow-icon {
+  color: #ffc184;
+  transform: rotate(180deg);
+}
+body[data-theme="halloween"] .sidebar-menu { scrollbar-color: #705075 #21172b; }
+
+body[data-theme="halloween"] #dashboard-layout .main-content,
+body[data-theme="halloween"] #dashboard-layout:has(.home-dock) .main-content {
+  background: var(--theme-canvas);
+  scrollbar-color: #644d6c var(--theme-canvas);
+}
+
+body[data-theme="halloween"] #dashboard-layout .top-nav,
+body[data-theme="halloween"] #dashboard-layout:has(.home-dock) .top-nav {
+  background: var(--theme-nav);
+  border-bottom: 1px solid var(--theme-nav-border);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+body[data-theme="halloween"] .top-nav-eyebrow { color: #f3b678; }
+body[data-theme="halloween"] .top-nav-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  margin-right: 8px;
+  vertical-align: middle;
+  background: url('../img/halloween/pumpkin-icon.svg') center / contain no-repeat;
+  filter: drop-shadow(0 0 2px rgba(255, 149, 72, .35));
+  transform-origin: 50% 80%;
+  animation: halloween-pumpkin-bob 3.4s ease-in-out infinite;
+}
+body[data-theme="halloween"] .top-nav-eyebrow::after {
+  content: '';
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-left: 10px;
+  vertical-align: middle;
+  background: #ffcb8b;
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  filter: drop-shadow(0 0 4px rgba(255, 177, 100, .55));
+  transform-origin: center;
+  animation: halloween-star-twinkle 4.8s ease-in-out infinite;
+}
+body[data-theme="halloween"] .user-display { color: #cfbcd0; }
+body[data-theme="halloween"] .user-display span:last-child {
+  color: #fff3e7;
+  background: #3a293f;
+  border-color: #63475f;
+  box-shadow: none;
+}
+body[data-theme="halloween"] .top-nav-icon-btn,
+body[data-theme="halloween"] .status-indicator,
+body[data-theme="halloween"] .mobile-menu-toggle {
+  background: #35263e;
+  border-color: #654b68;
+  color: #f4d5b9;
+  box-shadow: none;
+}
+body[data-theme="halloween"] .top-nav-icon-btn:hover,
+body[data-theme="halloween"] .status-indicator:hover:not(:disabled),
+body[data-theme="halloween"] .mobile-menu-toggle:hover {
+  background: #50354b;
+  border-color: #b0705a;
+  color: #fff3e7;
+}
+body[data-theme="halloween"] .waves-container { display: none; }
+body[data-theme="halloween"] .content-body { color: #f7eee8; }
+
+/* The home keeps its three original service illustrations. */
+body[data-theme="halloween"] #dashboard-layout:has(.home-dock) .main-content::before,
+body[data-theme="halloween"] #dashboard-layout:has(.home-dock) .main-content::after { content: none; }
+body[data-theme="halloween"] .home-dock { --dock-ink: #fff4e9; --dock-muted: #cbb9d0; --dock-line: #58435c; }
+body[data-theme="halloween"] .dock-greeting {
+  position: relative;
+  min-height: 228px;
+  align-content: center;
+  align-items: center;
+  padding: 28px 34px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--theme-home-hero-background);
+  border: var(--theme-frame-width) solid var(--theme-frame-line);
+  box-shadow: var(--theme-frame-shadow);
+}
+body[data-theme="halloween"] .dock-greeting h1,
+body[data-theme="halloween"] .dock-user-meta { position: relative; z-index: 1; }
+body[data-theme="halloween"] .dock-greeting h1 { color: #fff4e8; }
+body[data-theme="halloween"] .dock-user-meta { color: #f0dfda; }
+body[data-theme="halloween"] .dock-health[data-state='ready'] .dock-health-dot { background: #a5ddb7; }
+body[data-theme="halloween"] .dock-kpis {
+  background: #2b2035;
+  border: var(--theme-home-frame-width) solid var(--theme-home-card-line);
+  box-shadow: var(--theme-frame-shadow);
+}
+body[data-theme="halloween"] .dock-kpi + .dock-kpi { border-left-color: #58435c; }
+body[data-theme="halloween"] .dock-kpi p { color: #d7c8d8; }
+body[data-theme="halloween"] .dock-kpi-value { color: #fff5ea; }
+body[data-theme="halloween"] .dock-kpi-icon { background: #54372f; color: #ffbd77; }
+body[data-theme="halloween"] .dock-kpi-teal .dock-kpi-icon { background: #394e49; color: #abe6ca; }
+body[data-theme="halloween"] .dock-kpi-green .dock-kpi-icon { background: #453b50; color: #d3b7ed; }
+body[data-theme="halloween"] .dock-service {
+  --service-accent: #ffbd78;
+  --service-icon-bg: #51352f;
+  color: #f8eee9;
+  border: var(--theme-home-frame-width) solid var(--theme-home-card-line);
+  background: var(--theme-home-card);
+  box-shadow: var(--theme-frame-shadow);
+}
+body[data-theme="halloween"] .dock-service-mobility {
+  --service-accent: #c8a8ee;
+  --service-icon-bg: #443451;
+}
+body[data-theme="halloween"] .dock-service-hr {
+  --service-accent: #a7dec2;
+  --service-icon-bg: #304940;
+}
+body[data-theme="halloween"] .dock-service-heading {
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #4c3957;
+}
+body[data-theme="halloween"] .dock-service-heading h2 { color: #fff4ea; }
+body[data-theme="halloween"] .dock-service-heading p { color: #c9b9cf; }
+body[data-theme="halloween"] .dock-art {
+  margin: 0 0 14px;
+  border: 1px solid #614866;
+  border-radius: 11px;
+  background: #21182d;
+}
+body[data-theme="halloween"] .dock-art img {
+  mask-image: none;
+  -webkit-mask-image: none;
+  transform: none;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  max-height: 260px;
+  object-fit: cover;
+}
+body[data-theme="halloween"] .dock-action {
+  background: var(--theme-home-action);
+  border-color: var(--theme-home-action-line);
+  color: var(--theme-home-action-ink);
+  box-shadow: none;
+}
+body[data-theme="halloween"] .dock-action:hover { border-color: #ad775c; background: var(--theme-home-action-hover); }
+body[data-theme="halloween"] .dock-action:focus-visible { outline-color: #ffbd78; }
+body[data-theme="halloween"] .dock-action-arrow { color: #bd9fbd; }
+body[data-theme="halloween"] .dock-workload {
+  background: #261b31;
+  border: var(--theme-home-frame-width) solid var(--theme-home-card-line);
+  color: #f7eeec;
+  box-shadow: var(--theme-frame-shadow);
+}
+body[data-theme="halloween"] .dock-workload-heading h2,
+body[data-theme="halloween"] .dock-workload-item strong { color: #fff4e9; }
+body[data-theme="halloween"] .dock-workload-heading p,
+body[data-theme="halloween"] .dock-workload-item > span { color: #d4c1d6; }
+body[data-theme="halloween"] .dock-workload-item + .dock-workload-item { border-left-color: #58435c; }
+body[data-theme="halloween"] .dock-meter { background: #4e3d55; }
+body[data-theme="halloween"] .dock-meter i { background: #ffac5e; }
+body[data-theme="halloween"] .dock-workload-car .dock-meter i { background: #b99ae6; }
+body[data-theme="halloween"] .dock-workload-shuttle .dock-meter i { background: #9bd8bb; }
+
+/* Shared internal page surfaces. */
+body[data-theme="halloween"] .page-hero,
+body[data-theme="halloween"] .ops-overview,
+body[data-theme="halloween"] .report-hero,
+body[data-theme="halloween"] .emp-profile-header {
+  background: var(--theme-hero-background);
+  border: var(--theme-frame-width) solid var(--theme-frame-line);
+  color: #fff5eb;
+  box-shadow: var(--theme-frame-shadow);
+}
+body[data-theme="halloween"] .booking-notice::before { content: none; }
+body[data-theme="halloween"] .page-hero-eyebrow,
+body[data-theme="halloween"] .ops-eyebrow,
+body[data-theme="halloween"] .report-hero-copy > p:first-child { color: #ffcd9c; }
+body[data-theme="halloween"] .page-hero-title,
+body[data-theme="halloween"] .page-hero-subtitle,
+body[data-theme="halloween"] .ops-overview h1,
+body[data-theme="halloween"] .ops-overview-text,
+body[data-theme="halloween"] .report-hero-copy h2,
+body[data-theme="halloween"] .report-hero-copy > p:last-child { color: #fff5ee; }
+body[data-theme="halloween"] .page-hero-stat,
+body[data-theme="halloween"] .ops-overview-meta-item {
+  background: rgba(28, 17, 37, .72);
+  border-color: #7b5c72;
+  backdrop-filter: none;
+}
+body[data-theme="halloween"] .page-hero-stat span,
+body[data-theme="halloween"] .ops-overview-meta-item span { color: #ffc992; }
+body[data-theme="halloween"] .report-hero-eng,
+body[data-theme="halloween"] .report-hero-hr { border-left: 1px solid #674b63; }
+body[data-theme="halloween"] .report-hero-icon { background: #5b3747; color: #ffbd79; }
+body[data-theme="halloween"] .page-note {
+  background: #38273c;
+  border: 1px solid #664961;
+  color: #f1e2e9;
+  box-shadow: none;
+}
+body[data-theme="halloween"] .page-note strong { color: #fff4e9; }
+body[data-theme="halloween"] .page-note i { color: #ffb16f; }
+body[data-theme="halloween"] .form-card,
+body[data-theme="halloween"] .card {
+  background: var(--theme-surface);
+  border-color: var(--theme-frame-line);
+  color: var(--theme-surface-ink);
+  box-shadow: var(--theme-frame-shadow);
+}
+body[data-theme="halloween"] .form-card h2,
+body[data-theme="halloween"] .card h2,
+body[data-theme="halloween"] .form-header-text h2 { color: #302336; }
+body[data-theme="halloween"] .form-header { border-bottom-color: #eadbd1; }
+body[data-theme="halloween"] .form-header-text p,
+body[data-theme="halloween"] .form-group label,
+body[data-theme="halloween"] .filter-item label { color: #62515f; }
+body[data-theme="halloween"] .form-header-icon,
+body[data-theme="halloween"] .ops-header-icon {
+  background: #ffe4c9 !important;
+  border-color: #f0c89f !important;
+  color: #a65320 !important;
+}
+body[data-theme="halloween"] .form-header-badge,
+body[data-theme="halloween"] .ops-panel-chip,
+body[data-theme="halloween"] .report-static-pill {
+  background: #fff0df;
+  border-color: #eac39e;
+  color: #80502f;
+  box-shadow: none;
+}
+body[data-theme="halloween"] .form-header-badge i,
+body[data-theme="halloween"] .ops-panel-chip i { color: #b35e26; }
+body[data-theme="halloween"] .form-control,
+body[data-theme="halloween"] .modal-input,
+body[data-theme="halloween"] .modal-select,
+body[data-theme="halloween"] .modal-textarea {
+  background-color: var(--theme-field);
+  border-color: var(--theme-field-line);
+  color: var(--theme-field-ink);
+}
+body[data-theme="halloween"] .form-control::placeholder,
+body[data-theme="halloween"] .modal-input::placeholder,
+body[data-theme="halloween"] .modal-textarea::placeholder { color: #8a7783; }
+body[data-theme="halloween"] .form-control:hover { background-color: #fffefa; border-color: #b99583; }
+body[data-theme="halloween"] .form-control:focus,
+body[data-theme="halloween"] .modal-input:focus,
+body[data-theme="halloween"] .modal-select:focus,
+body[data-theme="halloween"] .modal-textarea:focus {
+  background-color: #fffefa;
+  border-color: var(--theme-field-focus);
+  box-shadow: 0 0 0 3px rgba(231, 143, 69, .2);
+}
+body[data-theme="halloween"] .form-control[readonly] { background: #f3e8df; color: #6c5a66; }
+body[data-theme="halloween"] .form-section-divider,
+body[data-theme="halloween"] .ops-section-note,
+body[data-theme="halloween"] .ops-filter-bar,
+body[data-theme="halloween"] .report-filter-bar,
+body[data-theme="halloween"] .filter-summary,
+body[data-theme="halloween"] .shift-employee-summary {
+  background: #f8ede2;
+  border-color: #e5d3c4;
+  color: #594958;
+  box-shadow: none;
+}
+body[data-theme="halloween"] .form-section-divider i,
+body[data-theme="halloween"] .ops-section-note i { color: #b4662c; }
+body[data-theme="halloween"] .file-upload-area { background: #fff5e9; border-color: #d6aa80; }
+body[data-theme="halloween"] .file-upload-area:hover { background: #fff0dc; border-color: #c77531; }
+body[data-theme="halloween"] .file-upload-icon,
+body[data-theme="halloween"] .file-upload-text span { color: #ae622b; }
+body[data-theme="halloween"] .form-actions { border-top-color: #e7d8cd; }
+body[data-theme="halloween"] .btn-primary,
+body[data-theme="halloween"] .btn-ocean {
+  background: var(--theme-button);
+  color: var(--theme-button-ink);
+  border: 1px solid #d7823e;
+  box-shadow: 0 5px 14px rgba(115, 52, 22, .17);
+}
+body[data-theme="halloween"] .btn-primary:hover,
+body[data-theme="halloween"] .btn-ocean:hover { background: var(--theme-button-hover); color: #241620; }
+body[data-theme="halloween"] .btn-secondary { background: var(--theme-secondary); border-color: #d9c6bd; color: var(--theme-secondary-ink); }
+body[data-theme="halloween"] .btn-secondary:hover { background: var(--theme-secondary-hover); color: #2e2134; }
+body[data-theme="halloween"] .ops-kpi-card {
+  border-color: var(--theme-inset-line);
+  box-shadow: 0 4px 12px rgba(44, 26, 44, .08);
+}
+body[data-theme="halloween"] .ops-kpi-copy span,
+body[data-theme="halloween"] .ops-kpi-copy small { color: #6a5968; }
+body[data-theme="halloween"] .ops-kpi-copy strong { color: #34263b; }
+body[data-theme="halloween"] .ops-kpi-icon { background: #ffe5c8; color: #a75b27; }
+body[data-theme="halloween"] .ops-kpi-indigo .ops-kpi-icon { background: #e8ddf1; color: #704e91; }
+body[data-theme="halloween"] .ops-kpi-green .ops-kpi-icon { background: #e0ede4; color: #356e52; }
+body[data-theme="halloween"] .ops-filter-bar .filter-summary,
+body[data-theme="halloween"] .ops-count-inline { background: #fffaf3; border-color: #dfcec1; color: #514052; }
+body[data-theme="halloween"] .ops-selection-summary { background: #fff0dc; border-color: #e9be93; color: #43313d; }
+body[data-theme="halloween"] .ops-selection-summary strong { color: #a95a22; }
+
+/* Tables remain light for dense data, with a plum header and warm row states. */
+body[data-theme="halloween"] .table-wrapper,
+body[data-theme="halloween"] .ops-table-wrapper,
+body[data-theme="halloween"] .report-table-wrapper {
+  background: #fffaf4;
+  border-color: #dfcbbd;
+  scrollbar-color: #b88a69 #f5e9df;
+}
+body[data-theme="halloween"] .table-wrapper::before { background: #d58948; }
+body[data-theme="halloween"] .data-table th,
+body[data-theme="halloween"] .ops-table-wrapper .data-table th,
+body[data-theme="halloween"] .report-table-wrapper .data-table th {
+  background: var(--theme-table-header);
+  color: var(--theme-table-header-ink);
+  border-bottom-color: #bd7c4b;
+  box-shadow: none;
+}
+body[data-theme="halloween"] .data-table td { color: #3e3042; }
+body[data-theme="halloween"] .data-table tbody tr.clickable-row:hover td { background: var(--theme-table-row-hover) !important; }
+body[data-theme="halloween"] .table-loading,
+body[data-theme="halloween"] .table-empty { background: #fffaf4; color: #6a5865; }
+body[data-theme="halloween"] .badge-keyword,
+body[data-theme="halloween"] .doc-links-type { background: #fce6cf; border-color: #eac296; color: #85491f; }
+body[data-theme="halloween"] .ops-table-wrapper .admin-access-select { background: #fffdfa; }
+
+/* Reports, documents, account and administration. */
+body[data-theme="halloween"] .report-card-header h3,
+body[data-theme="halloween"] .admin-card-head h3 { color: #342538; }
+body[data-theme="halloween"] .report-card-header h3 i,
+body[data-theme="halloween"] .report-page-hr .report-card-header h3 i { color: #bd6e31; }
+body[data-theme="halloween"] .report-card-header p,
+body[data-theme="halloween"] .admin-card-head p,
+body[data-theme="halloween"] .report-metric-card span:last-child { color: #6e5d68; }
+body[data-theme="halloween"] .report-metric-card {
+  background: #fff2e5;
+  border-color: var(--theme-inset-line);
+  box-shadow: 0 4px 12px rgba(44, 26, 44, .08);
+}
+body[data-theme="halloween"] .report-metric-icon { background: #f4dfcc; color: #9e5829; }
+body[data-theme="halloween"] .report-metric-card strong { color: #7b3e24; }
+body[data-theme="halloween"] .report-chart-box { background: #fffdfa; }
+body[data-theme="halloween"] .emp-profile-header { border: 0; }
+body[data-theme="halloween"] .emp-profile-header .emp-profile-name { color: #fff5e9; }
+body[data-theme="halloween"] .emp-profile-header .emp-profile-id { color: #e9d9e6; }
+body[data-theme="halloween"] .emp-info-section,
+body[data-theme="halloween"] .doc-links-stat,
+body[data-theme="halloween"] .doc-links-card {
+  background: var(--theme-inset-surface);
+  border-color: var(--theme-inset-line);
+}
+body[data-theme="halloween"] .emp-info-section h4,
+body[data-theme="halloween"] .emp-level-value,
+body[data-theme="halloween"] .doc-links-card-icon,
+body[data-theme="halloween"] .doc-links-open { color: #a45a29; }
+body[data-theme="halloween"] .emp-info-section h4 { border-bottom-color: #ead6c4; }
+body[data-theme="halloween"] .doc-links-stat-icon,
+body[data-theme="halloween"] .doc-links-card-icon { background: #fbe3cb; }
+body[data-theme="halloween"] .doc-links-card:hover { border-color: #ce8c5c; background: #fff5e9; }
+body[data-theme="halloween"] .doc-links-card h3 { color: #36283b; }
+body[data-theme="halloween"] .doc-links-card p,
+body[data-theme="halloween"] .doc-links-url { color: #6c5a68; }
+body[data-theme="halloween"] .danger-note { background: #fff0e5; border-color: #e9b28b; color: #874227; }
+body[data-theme="halloween"] .shift-employee-chip { background: #f9e9d7; border-color: #e1c4a9; color: #553c46; }
+body[data-theme="halloween"] .shift-employee-chip:hover { background: #ffefd9; border-color: #c88d5b; }
+body[data-theme="halloween"] .shift-signature-pad canvas { background: #fffdfa; border-color: #d9c6ba; }
+
+/* Confirm and alert dialogs use a dark card; record details stay on warm paper. */
+body[data-theme="halloween"] .modal-overlay,
+body[data-theme="halloween"] .swal-overlay {
+  background: var(--theme-dialog-overlay);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+body[data-theme="halloween"] .modal-overlay:has(> .modal-card) {
+  z-index: 9999;
+  align-items: center;
+  padding: 20px;
+}
+body[data-theme="halloween"] .modal-card,
+body[data-theme="halloween"] .swal-modal {
+  border: 1px solid var(--theme-dialog-line);
+  border-radius: 20px;
+  background: var(--theme-dialog);
+  color: var(--theme-dialog-ink);
+  box-shadow: 0 24px 60px rgba(8, 4, 15, .46);
+}
+body[data-theme="halloween"] .modal-card .modal-icon {
+  background: #57382e !important;
+  border: 1px solid #a36746 !important;
+  color: #ffc17d !important;
+}
+body[data-theme="halloween"] .modal-title,
+body[data-theme="halloween"] .swal-title { color: var(--theme-dialog-ink); }
+body[data-theme="halloween"] .modal-message,
+body[data-theme="halloween"] .modal-rich-content,
+body[data-theme="halloween"] .swal-text { color: var(--theme-dialog-muted); }
+body[data-theme="halloween"] .modal-btn-cancel {
+  border: 1px solid var(--theme-dialog-line);
+  background: var(--theme-dialog-cancel);
+  color: var(--theme-dialog-cancel-ink);
+}
+body[data-theme="halloween"] .modal-btn-cancel:hover { background: var(--theme-dialog-cancel-hover); color: #fff4eb; }
+body[data-theme="halloween"] .modal-btn-primary,
+body[data-theme="halloween"] .swal-button {
+  border: 1px solid #dc8b4c;
+  background: var(--theme-dialog-button);
+  color: var(--theme-dialog-button-ink);
+  box-shadow: none;
+}
+body[data-theme="halloween"] .modal-btn-primary:hover,
+body[data-theme="halloween"] .swal-button:hover { background: var(--theme-dialog-button-hover); box-shadow: none; }
+body[data-theme="halloween"] .modal-btn-confirm { background: #a85144; color: #fff7ef; box-shadow: none; }
+body[data-theme="halloween"] .modal-btn-confirm:hover { background: #bd6150; box-shadow: none; }
+
+body[data-theme="halloween"] .modal-container {
+  border: 1px solid var(--theme-dialog-line);
+  border-radius: 20px;
+  background: var(--theme-surface);
+  color: var(--theme-surface-ink);
+  box-shadow: 0 28px 64px rgba(8, 4, 15, .44);
+}
+body[data-theme="halloween"] .modal-header {
+  background: var(--theme-modal-header-background);
+  color: #fff5eb;
+}
+body[data-theme="halloween"] .modal-header h3 { color: #fff5eb; }
+body[data-theme="halloween"] .modal-header h3 i { color: #ffbe7c; opacity: 1; }
+body[data-theme="halloween"] .modal-title-block p { color: #e4d2df; }
+body[data-theme="halloween"] .modal-status-panel {
+  border-color: #876780;
+  background: rgba(33, 19, 42, .76);
+  box-shadow: none;
+}
+body[data-theme="halloween"] .modal-status-label { color: #ffd09e; }
+body[data-theme="halloween"] .modal-close { border: 1px solid #80617b; background: #3d2a4a; color: #fff1e7; }
+body[data-theme="halloween"] .modal-close:hover { background: #61405a; }
+body[data-theme="halloween"] .modal-body {
+  background: #f2e7dc;
+  scrollbar-color: #b48369 #f2e7dc;
+}
+body[data-theme="halloween"] .detail-section {
+  border-color: #dfcdbf;
+  background: #fffaf4;
+  box-shadow: none;
+}
+body[data-theme="halloween"] .detail-section-header { border-bottom-color: #e6d5c9; }
+body[data-theme="halloween"] .section-blue .detail-section-header { background: #ede4ed; color: #5a3e6a; }
+body[data-theme="halloween"] .section-blue .detail-section-header i { background: #ded0e4; color: #664873; }
+body[data-theme="halloween"] .section-amber .detail-section-header { background: #fae8d5; color: #8d4d25; }
+body[data-theme="halloween"] .section-amber .detail-section-header i { background: #f3d3b3; color: #9f592b; }
+body[data-theme="halloween"] .section-purple .detail-section-header { background: #eee5f0; color: #684a72; }
+body[data-theme="halloween"] .section-purple .detail-section-header i { background: #e2d2e6; color: #775383; }
+body[data-theme="halloween"] .section-green .detail-section-header { background: #e3eee4; color: #35674e; }
+body[data-theme="halloween"] .section-green .detail-section-header i { background: #d0e6d4; color: #3b7755; }
+body[data-theme="halloween"] .detail-label { color: #705c68; }
+body[data-theme="halloween"] .detail-value {
+  border-color: #e5d4c8;
+  background: #fffdfa;
+  color: #382b3b;
+}
+body[data-theme="halloween"] .detail-gallery a { border-color: #d5b9a4; }
+body[data-theme="halloween"] .detail-gallery a:hover { border-color: #c67e48; box-shadow: none; }
+body[data-theme="halloween"] .tech-slot,
+body[data-theme="halloween"] .radio-group { border-color: #e2d0c4; background: #fbf1e7; }
+body[data-theme="halloween"] .radio-item { color: #493949; }
+body[data-theme="halloween"] .modal-footer {
+  border-top-color: #e3d1c4;
+  background: #fff8f0;
+}
+body[data-theme="halloween"] .modal-footer .btn { box-shadow: none; }
+body[data-theme="halloween"] .modal-footer .btn-edit,
+body[data-theme="halloween"] .modal-footer .btn-work,
+body[data-theme="halloween"] .modal-footer .btn-report {
+  border: 1px solid #755a76;
+  background: #51405b;
+  color: #fff4ec;
+}
+body[data-theme="halloween"] .modal-footer .btn-edit:hover,
+body[data-theme="halloween"] .modal-footer .btn-work:hover,
+body[data-theme="halloween"] .modal-footer .btn-report:hover { background: #664d68; box-shadow: none; }
+body[data-theme="halloween"] .modal-footer .btn-approve {
+  border: 1px solid #d78445;
+  background: #efa45f;
+  color: #2d1b2a;
+}
+body[data-theme="halloween"] .modal-footer .btn-approve:hover { background: #ffbb7b; box-shadow: none; }
+body[data-theme="halloween"] .modal-footer .btn-cancel-action {
+  border: 1px solid #9f4f43;
+  background: #ad594b;
+  color: #fff6f0;
+}
+body[data-theme="halloween"] .modal-footer .btn-cancel-action:hover { background: #bf6958; box-shadow: none; }
+body[data-theme="halloween"] .toast-info { background: #6a456c; }
+
+/* Login and registration use the same night harbor as the application. */
+body[data-theme="halloween"] #login-screen.mini-harbor { background: var(--theme-login-background); }
+body[data-theme="halloween"] .mini-harbor .harbor-backdrop { object-position: center; }
+body[data-theme="halloween"] .mini-harbor .harbor-cloud,
+body[data-theme="halloween"] .mini-harbor .harbor-vessel { display: none; }
+body[data-theme="halloween"] .mini-harbor .login-card,
+body[data-theme="halloween"] .mini-harbor .login-card:hover {
+  background: var(--theme-login-card);
+  border-color: #6c5268;
+  border-radius: 18px;
+  box-shadow: 0 22px 55px rgba(8, 4, 15, .38);
+}
+body[data-theme="halloween"] .mini-harbor .login-card::before { content: none; }
+body[data-theme="halloween"] .mini-harbor .login-logo-frame {
+  background: #fff3e4;
+  border-color: #e9d7c5;
+  border-radius: 14px;
+  box-shadow: none;
+}
+body[data-theme="halloween"] .mini-harbor .login-header h2 { color: #fff5ed; }
+body[data-theme="halloween"] .mini-harbor .login-header p { color: #cdb9cf; }
+body[data-theme="halloween"] .mini-harbor .auth-mode-switch { background: #24192f; border-color: #5a4560; box-shadow: none; }
+body[data-theme="halloween"] .mini-harbor .auth-mode-btn { color: #c5b1c9; }
+body[data-theme="halloween"] .mini-harbor .auth-mode-btn:hover { color: #fff0e4; }
+body[data-theme="halloween"] .mini-harbor .auth-mode-btn.is-active,
+body[data-theme="halloween"] .mini-harbor .btn-submit { background: #ffac5e; color: #291828; box-shadow: none; }
+body[data-theme="halloween"] .mini-harbor .btn-submit:hover { background: #ffbf7f; box-shadow: 0 7px 18px rgba(19, 8, 22, .25); }
+body[data-theme="halloween"] .mini-harbor .input-group label { color: #ecdae9; }
+body[data-theme="halloween"] .mini-harbor .input-group small,
+body[data-theme="halloween"] .mini-harbor .checkbox-container,
+body[data-theme="halloween"] .mini-harbor .login-footer,
+body[data-theme="halloween"] .mini-harbor .auth-inline-switch { color: #c9b9cf; }
+body[data-theme="halloween"] .mini-harbor .input-group input,
+body[data-theme="halloween"] .mini-harbor .input-group select {
+  background-color: #30243a;
+  border-color: #705879;
+  color: #fff5ed;
+  border-radius: 10px;
+}
+body[data-theme="halloween"] .mini-harbor .input-group input::placeholder { color: #b19db9; }
+body[data-theme="halloween"] .mini-harbor .input-group input:hover,
+body[data-theme="halloween"] .mini-harbor .input-group select:hover { background-color: #382a43; border-color: #a27780; }
+body[data-theme="halloween"] .mini-harbor .input-group input:focus,
+body[data-theme="halloween"] .mini-harbor .input-group select:focus {
+  background-color: #382a43;
+  border-color: #ffac5e;
+  box-shadow: 0 0 0 3px rgba(255, 172, 94, .18);
+}
+body[data-theme="halloween"] .mini-harbor .checkbox-container input[type='checkbox'] { border-color: #b194a9; }
+body[data-theme="halloween"] .mini-harbor .checkbox-container input[type='checkbox']:checked { background: #ffac5e; border-color: #ffac5e; }
+body[data-theme="halloween"] .mini-harbor .checkbox-container input[type='checkbox']:checked::after { color: #261729; }
+body[data-theme="halloween"] .mini-harbor .register-note { background: #392b40; border-color: #6b516b; color: #f1d7c1; }
+body[data-theme="halloween"] .mini-harbor .login-footer { border-top-color: #57405f; }
+body[data-theme="halloween"] .mini-harbor .auth-inline-btn { color: #ffbf83; }
+body[data-theme="halloween"] .mini-harbor .auth-inline-btn:hover { color: #ffd4aa; }
+body[data-theme="halloween"] .mini-harbor .error-msg { color: #ffac9e; }
+body[data-theme="halloween"] .brand-loader { background: var(--theme-loader); }
+body[data-theme="halloween"] .brand-loader-card { background: var(--theme-loader-card); color: #fff2e9; border-color: #6d4f68; }
+
+/* Preserve the company mark and give its frame a seasonal moon and bat. */
+body[data-theme="halloween"] .sidebar-logo-frame.halloween-logo-frame,
+body[data-theme="halloween"] .mini-harbor .login-logo-frame.halloween-logo-frame,
+body[data-theme="halloween"] .brand-loader-emblem.halloween-logo-frame {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+  background: var(--theme-logo-background);
+  border: var(--theme-frame-width) solid var(--theme-logo-border);
+  box-shadow: var(--theme-frame-shadow);
+}
+body[data-theme="halloween"] .sidebar-logo-frame.halloween-logo-frame::before,
+body[data-theme="halloween"] .mini-harbor .login-logo-frame.halloween-logo-frame::before,
+body[data-theme="halloween"] .brand-loader-emblem.halloween-logo-frame::before {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  top: -12px;
+  right: -12px;
+  bottom: auto;
+  left: auto;
+  width: 25px;
+  height: 25px;
+  border: 3px solid #2b1d33;
+  border-radius: 50%;
+  background: #ffca83;
+  box-shadow: inset -6px -2px 0 #e89450;
+  animation: none;
+}
+body[data-theme="halloween"] .sidebar-logo-frame.halloween-logo-frame::after,
+body[data-theme="halloween"] .mini-harbor .login-logo-frame.halloween-logo-frame::after,
+body[data-theme="halloween"] .brand-loader-emblem.halloween-logo-frame::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  top: -10px;
+  left: -15px;
+  width: 31px;
+  height: 18px;
+  background: #261b32;
+  clip-path: polygon(50% 48%, 57% 15%, 64% 46%, 82% 24%, 100% 30%, 91% 61%, 100% 83%, 71% 72%, 50% 96%, 29% 72%, 0 83%, 9% 61%, 0 30%, 18% 24%, 36% 46%, 43% 15%);
+}
+body[data-theme="halloween"] .sidebar-logo-frame.halloween-logo-frame img,
+body[data-theme="halloween"] .mini-harbor .login-logo-frame.halloween-logo-frame img,
+body[data-theme="halloween"] .brand-loader-emblem.halloween-logo-frame img {
+  position: relative;
+  z-index: 1;
+  mix-blend-mode: multiply;
+  filter: none;
+}
+
+/* The same harbor artwork anchors the actual loading state. */
+body[data-theme="halloween"] .brand-loader {
+  background: linear-gradient(rgba(19, 10, 28, .79), rgba(19, 10, 28, .89)),
+    url('../img/halloween/harbor-night.png') center / cover;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+body[data-theme="halloween"] .brand-loader-card {
+  width: min(100%, 342px);
+  padding: 28px 30px 30px;
+  border: 1px solid #765c6f;
+  border-radius: 20px;
+  background: var(--theme-loader-card);
+  box-shadow: 0 22px 52px rgba(8, 4, 15, .42);
+}
+body[data-theme="halloween"] .brand-loader-card::before {
+  content: 'CSM SERVICE · HALLOWEEN EDITION';
+  display: block;
+  color: #ffbd7b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+body[data-theme="halloween"] .brand-loader-emblem.halloween-logo-frame {
+  width: 138px;
+  height: 122px;
+  margin: 25px auto 24px;
+  border-radius: 17px;
+}
+body[data-theme="halloween"] .brand-loader-mark {
+  width: 110px;
+  height: 94px;
+  animation: none;
+}
+body[data-theme="halloween"] .brand-loader-message { color: #fff4e9; font-size: 17px; }
+body[data-theme="halloween"] .brand-loader-caption { color: #d4c0d0; font-size: 13px; }
+body[data-theme="halloween"] .brand-loader-dots {
+  display: block;
+  width: 182px;
+  height: 5px;
+  margin: 22px auto 0;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #59425d;
+}
+body[data-theme="halloween"] .brand-loader-dots span:first-child {
+  display: block;
+  width: 48%;
+  height: 100%;
+  border-radius: 5px;
+  background: #ffac5e;
+  animation: halloween-loader-progress 1.5s ease-in-out infinite alternate;
+}
+body[data-theme="halloween"] .brand-loader-dots span:nth-child(n+2) { display: none; }
+@keyframes halloween-loader-progress {
+  from { transform: translateX(0); }
+  to { transform: translateX(198%); }
+}
+
+/* Keep the outside frame consistent; use quieter borders for details inside. */
+body[data-theme="halloween"] .app-page .form-card:not(.ops-kpi-card):not(.report-metric-card),
+body[data-theme="halloween"] .app-page .card {
+  border: var(--theme-frame-width) solid var(--theme-frame-line);
+  box-shadow: var(--theme-frame-shadow);
+}
+body[data-theme="halloween"] .dock-greeting::before,
+body[data-theme="halloween"] .page-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 57% 67%, rgba(255, 193, 119, .65) 0 2px, transparent 3px),
+    radial-gradient(circle at 72% 20%, rgba(255, 218, 155, .8) 0 2px, transparent 3px),
+    radial-gradient(circle at 88% 54%, rgba(255, 176, 95, .7) 0 2px, transparent 3px),
+    radial-gradient(circle at 80% 82%, rgba(255, 184, 100, .22), transparent 18%);
+  animation: halloween-ember-drift 7s ease-in-out infinite alternate;
+}
+body[data-theme="halloween"] .table-wrapper,
+body[data-theme="halloween"] .ops-table-wrapper,
+body[data-theme="halloween"] .report-table-wrapper,
+body[data-theme="halloween"] .detail-section,
+body[data-theme="halloween"] .report-chart-box {
+  border-color: var(--theme-inset-line);
+}
+body[data-theme="halloween"] .booking-notice {
+  background: #f5e8dd;
+  border: 1px solid var(--theme-inset-line);
+  box-shadow: none;
+}
+body[data-theme="halloween"] .booking-notice-header h4,
+body[data-theme="halloween"] .booking-notice-contact { color: #593c58; }
+body[data-theme="halloween"] .booking-notice-list li { color: #4f4050; }
+body[data-theme="halloween"] .booking-notice-header i,
+body[data-theme="halloween"] .booking-notice-contact i,
+body[data-theme="halloween"] .booking-notice-contact strong { color: #a95c2a; }
+body[data-theme="halloween"] .booking-notice-list li::before {
+  background: #d88744;
+  box-shadow: 0 0 0 3px rgba(216, 135, 68, .16);
+}
+body[data-theme="halloween"] .booking-notice-contact { border-top-color: var(--theme-inset-line); }
+
+/* Slow decorative motion, scoped to the seasonal theme. */
+@keyframes halloween-pumpkin-bob {
+  0%, 100% { transform: translateY(1px) rotate(-7deg); }
+  50% { transform: translateY(-4px) rotate(7deg); }
+}
+@keyframes halloween-menu-spark {
+  0%, 100% { opacity: .5; transform: translateY(-50%) scale(.8); }
+  50% { opacity: 1; transform: translateY(-50%) scale(1.2); }
+}
+@keyframes halloween-star-twinkle {
+  0%, 100% { opacity: .35; transform: scale(.82) rotate(-12deg); }
+  45% { opacity: 1; transform: scale(1.12) rotate(10deg); }
+}
+@keyframes halloween-ember-drift {
+  from { opacity: .5; transform: translate3d(0, 6px, 0); }
+  to { opacity: .9; transform: translate3d(-10px, -6px, 0); }
+}
+@media (hover: hover) and (pointer: fine) {
+  body[data-theme="halloween"] .dock-service {
+    transition: border-color 260ms ease, box-shadow 260ms ease;
+  }
+  body[data-theme="halloween"] .dock-service:hover {
+    border-color: #ffc184;
+    box-shadow: 0 0 0 4px rgba(255, 172, 94, .2), 0 16px 30px rgba(12, 6, 19, .3);
+  }
+}
+
+@media (max-width: 768px) {
+  body[data-theme="halloween"] .top-nav-eyebrow { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  body[data-theme="halloween"] .top-nav-eyebrow::before { width: 19px; height: 19px; }
+  body[data-theme="halloween"] .top-nav-eyebrow::after { display: none; }
+  body[data-theme="halloween"] .dock-greeting { min-height: 205px; padding: 22px; background-position: 51% center; }
+  body[data-theme="halloween"] .dock-art img { height: auto; aspect-ratio: 3 / 2; max-height: 320px; }
+  body[data-theme="halloween"] .dock-service { padding: 18px 16px 16px; }
+  body[data-theme="halloween"] .dock-workload-item + .dock-workload-item { border-left: 0; }
+  body[data-theme="halloween"] .mobile-sidebar-backdrop.is-open { background: rgba(10, 5, 18, .72); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-theme="halloween"] .dock-greeting,
+  body[data-theme="halloween"] .page-hero,
+  body[data-theme="halloween"] .dock-greeting::before,
+  body[data-theme="halloween"] .page-hero::before,
+  body[data-theme="halloween"] .top-nav-eyebrow::before,
+  body[data-theme="halloween"] .top-nav-eyebrow::after { animation: none; }
+  body[data-theme="halloween"] .dock-service { transition: none; }
+  body[data-theme="halloween"] .menu-item,
+  body[data-theme="halloween"] .menu-icon,
+  body[data-theme="halloween"] .dropdown-container,
+  body[data-theme="halloween"] .dropdown-btn .arrow-icon { transition: none; }
+  body[data-theme="halloween"] .menu-item.active::before { animation: none; }
+  body[data-theme="halloween"] .menu-item:not(.logout-btn):hover .menu-icon,
+  body[data-theme="halloween"] .menu-item:not(.logout-btn):focus-visible .menu-icon { transform: none; }
+}

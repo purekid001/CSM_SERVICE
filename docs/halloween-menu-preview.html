@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ตัวอย่างเอฟเฟกต์เมนู Halloween | CSM SERVICE</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/theme-components.css">
+  <link rel="stylesheet" href="../assets/css/halloween-theme.css">
+  <style>
+    #dashboard-layout { display: flex; }
+    .preview-copy { max-width: 760px; }
+    .preview-copy p { margin: 12px 0 0; color: #e3d2df; line-height: 1.7; }
+    .preview-note { margin-top: 22px; padding: 22px 26px; }
+    .preview-note h2 { margin: 0 0 8px; }
+    .preview-note p { margin: 0; color: #62515f; line-height: 1.7; }
+    @media (max-width: 768px) {
+      #dashboard-layout .sidebar { position: relative; transform: none; width: min(330px, 100%); height: 100vh; }
+      #dashboard-layout .main-content { display: none; }
+    }
+  </style>
+</head>
+<body data-theme="halloween">
+  <div id="dashboard-layout">
+    <aside class="sidebar" aria-label="ตัวอย่างเมนูหลัก">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="sidebar-logo-frame halloween-logo-frame"><img src="../assets/img/CSM_New_logo1.png" class="sidebar-logo" alt="CSM SERVICE"></div>
+          <div class="sidebar-brand-copy"><span class="sidebar-brand-eyebrow">CSM SERVICE</span><h2>Operations Workspace</h2></div>
+        </div>
+      </div>
+      <nav class="sidebar-menu" aria-label="เมนูตัวอย่าง">
+        <span class="sidebar-section-label">General</span>
+        <button type="button" class="menu-item active"><i class="fa-solid fa-house menu-icon" aria-hidden="true"></i><span class="menu-text">หน้าหลัก</span></button>
+        <button type="button" class="menu-item"><i class="fa-solid fa-user menu-icon" aria-hidden="true"></i><span class="menu-text">ข้อมูลพนักงาน</span></button>
+        <button type="button" class="menu-item"><i class="fa-solid fa-globe menu-icon" aria-hidden="true"></i><span class="menu-text">Web Chocksamut</span></button>
+
+        <span class="sidebar-section-label">Departments</span>
+        <div class="dropdown-group">
+          <button type="button" class="menu-item dropdown-btn" aria-expanded="false"><i class="fa-solid fa-screwdriver-wrench menu-icon" aria-hidden="true"></i><span class="menu-text">Engineer</span><i class="fa-solid fa-chevron-down arrow-icon" aria-hidden="true"></i></button>
+          <div class="dropdown-container">
+            <button type="button" class="menu-item sub-item"><span class="menu-text">ระบบแจ้งซ่อม ( EN )</span></button>
+            <button type="button" class="menu-item sub-item"><span class="menu-text">รายการแจ้งซ่อม</span></button>
+            <button type="button" class="menu-item sub-item"><span class="menu-text">เอกสาร</span></button>
+          </div>
+        </div>
+        <div class="dropdown-group">
+          <button type="button" class="menu-item dropdown-btn" aria-expanded="false"><i class="fa-solid fa-people-group menu-icon" aria-hidden="true"></i><span class="menu-text">Human Resources</span><i class="fa-solid fa-chevron-down arrow-icon" aria-hidden="true"></i></button>
+          <div class="dropdown-container">
+            <button type="button" class="menu-item sub-item"><span class="menu-text">ระบบยื่นใบลาออนไลน์</span></button>
+            <button type="button" class="menu-item sub-item"><span class="menu-text">ระบบจองรถ</span></button>
+            <button type="button" class="menu-item sub-item"><span class="menu-text">ระบบจองรถ ( รับ-ส่ง )</span></button>
+            <button type="button" class="menu-item sub-item"><span class="menu-text">รายการจองรถ</span></button>
+            <button type="button" class="menu-item sub-item"><span class="menu-text">ระบบเปลี่ยนเวร</span></button>
+            <button type="button" class="menu-item sub-item"><span class="menu-text">ระบบเปลี่ยนกะงาน</span></button>
+            <button type="button" class="menu-item sub-item"><span class="menu-text">ระบบประเมินพนักงาน</span></button>
+            <button type="button" class="menu-item sub-item"><span class="menu-text">เอกสาร HR</span></button>
+            <button type="button" class="menu-item sub-item"><span class="menu-text">รายงาน</span></button>
+          </div>
+        </div>
+      </nav>
+    </aside>
+    <main class="main-content">
+      <header class="top-nav"><div class="top-nav-context"><span class="top-nav-eyebrow">Internal Service Platform</span><div class="user-display"><span>ผู้ใช้งาน</span><span>ตัวอย่างผู้ใช้งาน</span></div></div></header>
+      <div class="content-body">
+        <section class="page-hero"><div class="page-hero-copy preview-copy"><p class="page-hero-eyebrow">Halloween Navigation</p><h1 class="page-hero-title">ตัวอย่างเอฟเฟกต์เมนู</h1><p class="page-hero-subtitle">ลองชี้หรือคลิกเมนูด้านซ้ายเพื่อดูแสง ไอคอน และการเปิดเมนูย่อย</p></div></section>
+        <section class="form-card preview-note"><h2>ลองกดแต่ละหมวด</h2><p>General แสดงอยู่เสมอ ส่วนเมนูย่อยของแต่ละฝ่ายจะเลื่อนเปิดและปิดอย่างนุ่มนวล</p></section>
+      </div>
+    </main>
+  </div>
+  <script type="module">
+    import '../assets/js/ui.js';
+    const previewMenu = document.querySelector('.sidebar-menu');
+    previewMenu.addEventListener('click', (event) => {
+      const button = event.target.closest('button.menu-item');
+      if (!button) return;
+      if (button.classList.contains('dropdown-btn')) {
+        window.toggleDropdown(button);
+        return;
+      }
+      previewMenu.querySelectorAll('.menu-item.active').forEach((item) => item.classList.remove('active'));
+      button.classList.add('active');
+    });
+  </script>
+</body>
+</html>

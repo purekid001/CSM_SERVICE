@@ -37,14 +37,16 @@
   <link rel="stylesheet" href="assets/css/login-harbor.css">
   <link rel="stylesheet" href="assets/css/brand-loader.css">
   <link rel="stylesheet" href="assets/css/home-dock.css">
+  <link rel="stylesheet" href="assets/css/theme-components.css">
+  <link rel="stylesheet" href="assets/css/halloween-theme.css">
 </head>
 
-<body>
+<body data-theme="halloween">
 
   <div id="brand-loader" class="brand-loader" role="status" aria-live="polite"
     aria-atomic="true" tabindex="-1" hidden>
     <div class="brand-loader-card">
-      <div class="brand-loader-emblem" aria-hidden="true">
+      <div class="brand-loader-emblem halloween-logo-frame" aria-hidden="true">
         <img class="brand-loader-mark" src="assets/img/CSM_New_logo1.png" alt="" width="104" height="88">
       </div>
       <p id="brand-loader-message" class="brand-loader-message">กำลังเตรียมระบบ...</p>
@@ -55,7 +57,7 @@
 
   <div id="login-screen" class="mini-harbor">
     <div class="harbor-scene" aria-hidden="true">
-      <img class="harbor-backdrop" src="assets/img/login/mini-harbor.webp" alt=""
+      <img class="harbor-backdrop" src="assets/img/halloween/harbor-night.png" alt=""
         width="1672" height="941" fetchpriority="high" decoding="async">
       <span class="harbor-cloud harbor-cloud-left"></span>
       <span class="harbor-cloud harbor-cloud-right"></span>
@@ -80,7 +82,7 @@
         <div class="login-card">
           <div class="login-header">
             <div class="login-logo">
-              <div class="login-logo-frame">
+              <div class="login-logo-frame halloween-logo-frame">
                 <img src="assets/img/CSM_New_logo1.png" alt="CSM SERVICE Logo">
               </div>
             </div>
@@ -169,7 +171,7 @@
     <aside id="app-sidebar" class="sidebar" aria-label="เมนูหลัก">
       <div class="sidebar-header">
         <div class="sidebar-brand">
-          <div class="sidebar-logo-frame">
+          <div class="sidebar-logo-frame halloween-logo-frame">
             <img src="assets/img/CSM_New_logo1.png" class="sidebar-logo" alt="Logo">
           </div>
           <div class="sidebar-brand-copy">
@@ -193,7 +195,7 @@
 
         <span class="sidebar-section-label">Departments</span>
         <div class="dropdown-group">
-          <button class="menu-item dropdown-btn" onclick="toggleDropdown(this)" title="Engineer" aria-label="Engineer">
+          <button class="menu-item dropdown-btn" onclick="toggleDropdown(this)" title="Engineer" aria-label="Engineer" aria-expanded="false">
             <i class="fa-solid fa-screwdriver-wrench menu-icon"></i><span class="menu-text">Engineer</span>
             <i class="fa-solid fa-chevron-down arrow-icon"></i>
           </button>
@@ -209,7 +211,7 @@
 
         <div class="dropdown-group">
           <button class="menu-item dropdown-btn" onclick="toggleDropdown(this)" title="Human Resources"
-            aria-label="Human Resources">
+            aria-label="Human Resources" aria-expanded="false">
             <i class="fa-solid fa-people-group menu-icon"></i><span class="menu-text">Human Resources</span>
             <i class="fa-solid fa-chevron-down arrow-icon"></i>
           </button>
@@ -235,7 +237,7 @@
 
         <div class="dropdown-group">
           <button class="menu-item dropdown-btn" onclick="toggleDropdown(this)" title="Information Technology"
-            aria-label="Information Technology">
+            aria-label="Information Technology" aria-expanded="false">
             <i class="fa-solid fa-laptop-code menu-icon"></i><span class="menu-text">Information Technology</span>
             <i class="fa-solid fa-chevron-down arrow-icon"></i>
           </button>
@@ -247,7 +249,7 @@
 
         <div class="dropdown-group">
           <button class="menu-item dropdown-btn" onclick="toggleDropdown(this)" title="Warehouse"
-            aria-label="Warehouse">
+            aria-label="Warehouse" aria-expanded="false">
             <i class="fa-solid fa-warehouse menu-icon"></i><span class="menu-text">Warehouse</span>
             <i class="fa-solid fa-chevron-down arrow-icon"></i>
           </button>
@@ -260,7 +262,7 @@
 
         <div class="dropdown-group" id="admin-menu-group" style="display: none;">
           <button class="menu-item dropdown-btn" onclick="toggleDropdown(this)" title="Administrator"
-            aria-label="Administrator">
+            aria-label="Administrator" aria-expanded="false">
             <i class="fa-solid fa-shield-halved menu-icon"></i><span class="menu-text">Administrator</span>
             <i class="fa-solid fa-chevron-down arrow-icon"></i>
           </button>
