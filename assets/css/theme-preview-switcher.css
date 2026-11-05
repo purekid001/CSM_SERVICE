@@ -1,0 +1,101 @@
+.theme-preview-switcher {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 10050;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid rgba(148, 163, 184, .45);
+  border-radius: 14px;
+  color: #dbe7f4;
+  background: #071a31;
+  box-shadow: 0 14px 36px rgba(1, 8, 19, .3);
+  font-family: "Noto Sans Thai", Inter, sans-serif;
+}
+
+.theme-preview-switcher__label {
+  padding-inline: 5px 2px;
+  color: #9fb3c8;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.theme-preview-switcher__options {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 10px;
+  background: #0d2947;
+}
+
+.theme-preview-switcher button,
+.theme-preview-switcher a {
+  min-height: 34px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.theme-preview-switcher button {
+  padding: 7px 11px;
+  border: 1px solid transparent;
+  color: #bfd0e0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.theme-preview-switcher button:hover {
+  color: #fff;
+  background: #163957;
+}
+
+.theme-preview-switcher button.is-active {
+  border-color: #e1bb68;
+  color: #07162b;
+  background: #d9ad55;
+}
+
+.theme-preview-switcher a {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 9px;
+  color: #a9bbcd;
+  text-decoration: none;
+}
+
+.theme-preview-switcher a:hover {
+  color: #fff;
+  background: #102f4e;
+}
+
+.theme-preview-switcher button:focus-visible,
+.theme-preview-switcher a:focus-visible {
+  outline: 3px solid rgba(93, 173, 226, .55);
+  outline-offset: 2px;
+}
+
+@media (max-width: 620px) {
+  .theme-preview-switcher {
+    right: 10px;
+    bottom: 10px;
+    left: 10px;
+    justify-content: center;
+  }
+
+  .theme-preview-switcher__label {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-preview-switcher *,
+  .theme-preview-switcher *::before,
+  .theme-preview-switcher *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}

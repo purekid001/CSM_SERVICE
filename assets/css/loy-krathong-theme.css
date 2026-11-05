@@ -1,0 +1,1190 @@
+/*
+ * Loy Krathong theme for CSM SERVICE.
+ * Shared tokens drive Home, navigation, forms, dialogs, authentication and loading states.
+ */
+body[data-theme="loy-krathong"] {
+  --theme-font: "Noto Sans Thai", "Inter", system-ui, sans-serif;
+  --theme-card-radius: 16px;
+  --theme-home-radius: 18px;
+  --theme-dialog-radius: 18px;
+  --theme-button-radius: 10px;
+  --theme-canvas: oklch(19% .05 255);
+  --theme-sidebar: oklch(17% .045 255);
+  --theme-sidebar-header: oklch(21% .052 255);
+  --theme-nav: oklch(21% .052 255);
+  --theme-nav-border: oklch(34% .045 250);
+  --theme-text: oklch(96% .012 255);
+  --theme-muted: oklch(74% .035 250);
+  --theme-heading: oklch(96% .06 90);
+  --theme-line: oklch(38% .045 250);
+  --theme-accent: oklch(76% .12 85);
+  --theme-accent-hover: oklch(87% .10 88);
+  --theme-accent-ink: oklch(20% .05 255);
+  --theme-sidebar-text: oklch(93% .018 255);
+  --theme-sidebar-muted: oklch(65% .04 250);
+  --theme-sidebar-hover: oklch(28% .06 250);
+  --theme-sidebar-active: oklch(32% .045 210);
+  --theme-surface: oklch(23% .055 255);
+  --theme-surface-ink: oklch(96% .012 255);
+  --theme-surface-muted: oklch(76% .03 250);
+  --theme-surface-line: oklch(40% .045 250);
+  --theme-frame-width: 1px;
+  --theme-home-frame-width: 1px;
+  --theme-frame-line: oklch(67% .10 82);
+  --theme-frame-shadow: 0 18px 45px rgba(1, 8, 18, .28);
+  --theme-inset-line: oklch(43% .045 250);
+  --theme-inset-surface: oklch(26% .06 250);
+  --theme-field: oklch(21% .052 255);
+  --theme-field-ink: oklch(96% .012 255);
+  --theme-field-line: oklch(45% .045 250);
+  --theme-field-focus: oklch(81% .11 87);
+  --theme-button: oklch(76% .12 85);
+  --theme-button-hover: oklch(87% .10 88);
+  --theme-button-ink: oklch(20% .05 255);
+  --theme-secondary: oklch(29% .06 250);
+  --theme-secondary-hover: oklch(35% .065 250);
+  --theme-secondary-ink: oklch(93% .018 255);
+  --theme-table-header: oklch(27% .06 250);
+  --theme-table-header-ink: oklch(92% .06 88);
+  --theme-table-row: oklch(22% .052 255);
+  --theme-table-row-alt: oklch(25% .052 250);
+  --theme-table-row-hover: oklch(31% .06 250);
+  --theme-dialog-overlay: rgba(1, 9, 21, .78);
+  --theme-dialog: oklch(23% .055 255);
+  --theme-dialog-ink: oklch(96% .012 255);
+  --theme-dialog-muted: oklch(76% .03 250);
+  --theme-dialog-line: oklch(67% .10 82);
+  --theme-dialog-cancel: oklch(29% .06 250);
+  --theme-dialog-cancel-hover: oklch(35% .065 250);
+  --theme-dialog-cancel-ink: oklch(93% .018 255);
+  --theme-dialog-button: oklch(76% .12 85);
+  --theme-dialog-button-hover: oklch(87% .10 88);
+  --theme-dialog-button-ink: oklch(20% .05 255);
+  --theme-home-card: oklch(22% .055 255);
+  --theme-home-card-line: oklch(58% .09 82);
+  --theme-home-action: oklch(27% .06 250);
+  --theme-home-action-hover: oklch(34% .065 250);
+  --theme-home-action-line: oklch(42% .05 250);
+  --theme-home-action-ink: oklch(96% .012 255);
+  --theme-login-card: oklch(21% .052 255);
+  --theme-login-ink: oklch(96% .012 255);
+  --theme-login-background: oklch(15% .045 255);
+  --theme-logo-background: oklch(93% .06 88);
+  --theme-logo-border: oklch(76% .12 85);
+  --theme-loader: oklch(14% .045 255);
+  --theme-loader-card: oklch(21% .052 255);
+  --theme-hero-background: oklch(24% .065 250);
+  --theme-home-hero-background: oklch(24% .065 250);
+  --theme-modal-header-background: oklch(27% .06 250);
+  --lk-gold-soft: oklch(88% .095 88);
+  --lk-blue-bright: oklch(69% .085 225);
+  --lk-success: oklch(79% .11 165);
+  --lk-danger: oklch(74% .15 25);
+  color: var(--theme-text);
+  background: var(--theme-canvas);
+  font-family: var(--theme-font);
+}
+
+body[data-theme="loy-krathong"] ::selection {
+  color: #051326;
+  background: var(--lk-gold-soft);
+}
+
+body[data-theme="loy-krathong"] :focus-visible {
+  outline: 3px solid var(--lk-gold-soft);
+  outline-offset: 3px;
+}
+
+body[data-theme="loy-krathong"] .lk-logo-frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: visible;
+  isolation: isolate;
+  border: 1px solid var(--theme-logo-border);
+  background: linear-gradient(145deg, #fff8dc, #e8d29c);
+  box-shadow: 0 0 0 4px rgba(217, 173, 85, .1), 0 10px 28px rgba(1, 8, 18, .28);
+}
+
+body[data-theme="loy-krathong"] .lk-logo-frame::after {
+  content: "";
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  bottom: -9px;
+  height: 7px;
+  border: 1px solid rgba(242, 215, 141, .8);
+  border-top: 0;
+  border-radius: 0 0 50% 50%;
+}
+
+body[data-theme="loy-krathong"] .lk-water-lines {
+  position: absolute;
+  inset: auto 0 0;
+  height: 110px;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: .55;
+}
+
+body[data-theme="loy-krathong"] .lk-water-lines::before,
+body[data-theme="loy-krathong"] .lk-water-lines::after {
+  content: "";
+  position: absolute;
+  left: -15%;
+  width: 130%;
+  height: 40px;
+  border: 1px solid rgba(217, 173, 85, .3);
+  border-color: rgba(217, 173, 85, .3) transparent transparent;
+  border-radius: 50%;
+  transform: rotate(-2deg);
+  animation: lk-water-drift 8s cubic-bezier(.22, 1, .36, 1) infinite alternate;
+}
+
+body[data-theme="loy-krathong"] .lk-water-lines::before { bottom: 10px; }
+body[data-theme="loy-krathong"] .lk-water-lines::after { bottom: -12px; animation-delay: -3s; }
+
+body[data-theme="loy-krathong"] .lk-light-specks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+body[data-theme="loy-krathong"] .lk-light-specks i {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--lk-gold-soft);
+  box-shadow: 0 0 12px rgba(242, 215, 141, .8);
+  opacity: .45;
+  animation: lk-speck-float 6s cubic-bezier(.16, 1, .3, 1) infinite alternate;
+}
+
+body[data-theme="loy-krathong"] .lk-light-specks i:nth-child(1) { left: 10%; top: 28%; }
+body[data-theme="loy-krathong"] .lk-light-specks i:nth-child(2) { left: 32%; top: 14%; animation-delay: -2s; }
+body[data-theme="loy-krathong"] .lk-light-specks i:nth-child(3) { right: 26%; top: 22%; animation-delay: -4s; }
+body[data-theme="loy-krathong"] .lk-light-specks i:nth-child(4) { right: 12%; top: 42%; animation-delay: -1s; }
+
+@keyframes lk-water-drift {
+  from { transform: translate3d(-2%, 0, 0) rotate(-2deg) scaleX(.98); }
+  to { transform: translate3d(2%, -3px, 0) rotate(1deg) scaleX(1.02); }
+}
+
+@keyframes lk-speck-float {
+  from { transform: translate3d(0, 8px, 0) scale(.8); opacity: .25; }
+  to { transform: translate3d(8px, -10px, 0) scale(1.15); opacity: .75; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-theme="loy-krathong"] *,
+  body[data-theme="loy-krathong"] *::before,
+  body[data-theme="loy-krathong"] *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+}
+
+body[data-theme="loy-krathong"].reduce-motion *,
+body[data-theme="loy-krathong"].reduce-motion *::before,
+body[data-theme="loy-krathong"].reduce-motion *::after {
+  scroll-behavior: auto !important;
+  animation-duration: .001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: .001ms !important;
+}
+
+/* Production shell ------------------------------------------------------- */
+body[data-theme="loy-krathong"] {
+  color-scheme: dark;
+}
+
+body[data-theme="loy-krathong"] #dashboard-layout,
+body[data-theme="loy-krathong"] #dashboard-layout .main-content,
+body[data-theme="loy-krathong"] #dashboard-layout:has(.home-dock) .main-content {
+  background: var(--theme-canvas);
+}
+
+body[data-theme="loy-krathong"] #dashboard-layout .main-content {
+  scrollbar-color: oklch(49% .06 245) var(--theme-canvas);
+}
+
+body[data-theme="loy-krathong"] #dashboard-layout .sidebar {
+  color: var(--theme-sidebar-text);
+  border-right-color: var(--theme-nav-border);
+  background: linear-gradient(180deg, var(--theme-sidebar), oklch(15% .045 255));
+  box-shadow: none;
+}
+
+body[data-theme="loy-krathong"] .sidebar-krathong-pattern {
+  position: absolute;
+  z-index: 0;
+  left: 0;
+  right: 0;
+  bottom: 72px;
+  width: 100%;
+  height: min(32vh, 240px);
+  min-height: 0;
+  pointer-events: none;
+  opacity: .64;
+  background:
+    linear-gradient(180deg, oklch(15% .045 255), transparent 34%, oklch(12% .04 255 / .28)),
+    url('../img/loy-krathong/sidebar-krathong-water.png') center bottom / 100% auto no-repeat;
+}
+
+body[data-theme="loy-krathong"] #dashboard-layout .sidebar-header,
+body[data-theme="loy-krathong"] #dashboard-layout .sidebar-menu,
+body[data-theme="loy-krathong"] .app-shell .brand-block,
+body[data-theme="loy-krathong"] .app-shell .sidebar-nav,
+body[data-theme="loy-krathong"] .app-shell .season-note {
+  position: relative;
+  z-index: 1;
+}
+
+body[data-theme="loy-krathong"] .sidebar-header {
+  border-bottom-color: var(--theme-nav-border);
+  background: var(--theme-sidebar-header);
+}
+
+body[data-theme="loy-krathong"] .sidebar-logo-frame {
+  width: 76px;
+  min-width: 76px;
+  height: 68px;
+  padding: 7px;
+  border-radius: 13px;
+}
+
+body[data-theme="loy-krathong"] .sidebar-logo {
+  width: 100%;
+  max-width: 66px;
+  height: 100%;
+  object-fit: contain;
+}
+
+body[data-theme="loy-krathong"] .sidebar-brand-eyebrow {
+  color: var(--lk-gold-soft);
+}
+
+body[data-theme="loy-krathong"] .sidebar-brand-copy h2 {
+  color: var(--theme-sidebar-text);
+}
+
+body[data-theme="loy-krathong"] .sidebar-section-label {
+  color: var(--theme-sidebar-muted);
+}
+
+body[data-theme="loy-krathong"] .menu-item {
+  color: var(--theme-sidebar-text);
+  transition: color 180ms cubic-bezier(.22, 1, .36, 1), background 180ms cubic-bezier(.22, 1, .36, 1), border-color 180ms cubic-bezier(.22, 1, .36, 1);
+}
+
+body[data-theme="loy-krathong"] .menu-icon {
+  color: oklch(72% .04 245);
+  transition: color 180ms cubic-bezier(.22, 1, .36, 1), transform 180ms cubic-bezier(.22, 1, .36, 1);
+}
+
+body[data-theme="loy-krathong"] .menu-item:hover,
+body[data-theme="loy-krathong"] .dropdown-container .menu-item:hover {
+  color: var(--theme-text);
+  border-color: oklch(52% .075 80);
+  background: var(--theme-sidebar-hover);
+  box-shadow: none;
+}
+
+body[data-theme="loy-krathong"] .menu-item:not(.logout-btn):hover .menu-icon,
+body[data-theme="loy-krathong"] .menu-item:not(.logout-btn):focus-visible .menu-icon {
+  color: var(--lk-gold-soft);
+  transform: translateY(-1px);
+}
+
+body[data-theme="loy-krathong"] .menu-item.active {
+  padding-right: 28px;
+  color: oklch(95% .065 90);
+  border-color: var(--theme-accent);
+  background: oklch(31% .035 200);
+  box-shadow: none;
+}
+
+body[data-theme="loy-krathong"] .menu-item.active .menu-icon {
+  color: var(--theme-accent);
+}
+
+body[data-theme="loy-krathong"] .menu-item.active::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--theme-accent);
+  box-shadow: 0 0 0 4px oklch(76% .12 85 / .12);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+body[data-theme="loy-krathong"] .dropdown-container {
+  color: var(--theme-sidebar-text);
+  background: oklch(18% .045 255);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-5px);
+  transition: max-height 220ms cubic-bezier(.22, 1, .36, 1), margin 180ms cubic-bezier(.22, 1, .36, 1), padding 180ms cubic-bezier(.22, 1, .36, 1), opacity 160ms cubic-bezier(.22, 1, .36, 1), transform 200ms cubic-bezier(.22, 1, .36, 1), visibility 0s linear 220ms;
+}
+
+body[data-theme="loy-krathong"] .dropdown-group.show .dropdown-container {
+  max-height: 620px;
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition-delay: 0s;
+}
+
+body[data-theme="loy-krathong"] .dropdown-btn .arrow-icon {
+  transition: color 180ms cubic-bezier(.22, 1, .36, 1), transform 180ms cubic-bezier(.22, 1, .36, 1);
+}
+
+body[data-theme="loy-krathong"] .dropdown-group.show .dropdown-btn .arrow-icon {
+  color: var(--theme-accent);
+  transform: rotate(180deg);
+}
+
+body[data-theme="loy-krathong"] .sidebar-menu {
+  scrollbar-color: oklch(43% .05 245) oklch(18% .045 255);
+}
+
+body[data-theme="loy-krathong"] #dashboard-layout .top-nav,
+body[data-theme="loy-krathong"] #dashboard-layout:has(.home-dock) .top-nav {
+  min-height: 66px;
+  color: var(--theme-text);
+  border-bottom: 1px solid var(--theme-nav-border);
+  background: var(--theme-nav);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+body[data-theme="loy-krathong"] .top-nav-eyebrow {
+  color: var(--lk-gold-soft);
+}
+
+body[data-theme="loy-krathong"] .top-nav-eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 22px;
+  height: 14px;
+  margin-right: 9px;
+  vertical-align: -2px;
+  border: 1px solid var(--theme-accent);
+  border-top: 0;
+  border-radius: 0 0 50% 50%;
+  box-shadow: inset 0 -4px 0 oklch(76% .12 85 / .08);
+  animation: lk-topbar-ripple 5.5s cubic-bezier(.22, 1, .36, 1) infinite alternate;
+}
+
+body[data-theme="loy-krathong"] .user-display {
+  color: var(--theme-muted);
+}
+
+body[data-theme="loy-krathong"] .user-display span:last-child {
+  color: var(--theme-text);
+  border-color: oklch(47% .05 245);
+  background: oklch(26% .055 250);
+  box-shadow: none;
+}
+
+body[data-theme="loy-krathong"] .top-nav-icon-btn,
+body[data-theme="loy-krathong"] .status-indicator,
+body[data-theme="loy-krathong"] .mobile-menu-toggle {
+  color: var(--theme-text);
+  border-color: oklch(43% .05 245);
+  background: oklch(27% .06 250);
+  box-shadow: none;
+}
+
+body[data-theme="loy-krathong"] .top-nav-icon-btn:hover,
+body[data-theme="loy-krathong"] .status-indicator:hover:not(:disabled),
+body[data-theme="loy-krathong"] .mobile-menu-toggle:hover {
+  color: var(--lk-gold-soft);
+  border-color: var(--theme-accent);
+  background: oklch(32% .06 250);
+}
+
+body[data-theme="loy-krathong"] .content-body {
+  color: var(--theme-text);
+}
+
+body[data-theme="loy-krathong"] .waves-container {
+  display: block;
+  opacity: .34;
+}
+
+body[data-theme="loy-krathong"] .waves-container .parallax > use:nth-child(1) { fill: oklch(76% .12 85 / .12); }
+body[data-theme="loy-krathong"] .waves-container .parallax > use:nth-child(2) { fill: oklch(69% .085 225 / .10); }
+body[data-theme="loy-krathong"] .waves-container .parallax > use:nth-child(3) { fill: oklch(76% .12 85 / .07); }
+body[data-theme="loy-krathong"] .waves-container .parallax > use:nth-child(4) { fill: oklch(96% .012 255 / .04); }
+
+/* Approved Home composition --------------------------------------------- */
+body[data-theme="loy-krathong"] #dashboard-layout:has(.home-dock) .main-content::before,
+body[data-theme="loy-krathong"] #dashboard-layout:has(.home-dock) .main-content::after {
+  content: none;
+}
+
+body[data-theme="loy-krathong"] #dashboard-layout:has(.home-dock) .content-body {
+  padding: 20px 26px 34px;
+}
+
+body[data-theme="loy-krathong"] .home-dock {
+  --dock-ink: var(--theme-text);
+  --dock-muted: var(--theme-muted);
+  --dock-line: var(--theme-line);
+  max-width: 1520px;
+  gap: 16px;
+}
+
+body[data-theme="loy-krathong"] .dock-greeting {
+  position: relative;
+  min-height: 226px;
+  align-content: center;
+  align-items: center;
+  padding: 28px 36px;
+  overflow: hidden;
+  border: var(--theme-home-frame-width) solid var(--theme-frame-line);
+  border-radius: var(--theme-home-radius);
+  background: linear-gradient(90deg, oklch(14% .045 255 / .95), oklch(14% .045 255 / .68) 35%, oklch(14% .045 255 / .08) 68%), url('../img/loy-krathong/hero-water-v2.png') center 52% / cover;
+  box-shadow: var(--theme-frame-shadow);
+  isolation: isolate;
+}
+
+body[data-theme="loy-krathong"] .dock-greeting::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 32% 17%, var(--lk-gold-soft) 0 2px, transparent 3px),
+    radial-gradient(circle at 58% 31%, var(--theme-accent) 0 2px, transparent 3px),
+    radial-gradient(circle at 77% 19%, var(--lk-gold-soft) 0 1px, transparent 2px),
+    radial-gradient(circle at 92% 42%, var(--theme-accent) 0 2px, transparent 3px);
+  opacity: .48;
+  animation: lk-light-drift 7s cubic-bezier(.22, 1, .36, 1) infinite alternate;
+}
+
+body[data-theme="loy-krathong"] .dock-greeting h1,
+body[data-theme="loy-krathong"] .dock-user-meta {
+  position: relative;
+  z-index: 1;
+}
+
+body[data-theme="loy-krathong"] .dock-greeting h1 {
+  max-width: 560px;
+  color: var(--theme-heading);
+  font-size: 32px;
+}
+
+body[data-theme="loy-krathong"] .dock-user-meta {
+  max-width: 630px;
+  color: oklch(86% .025 250);
+}
+
+body[data-theme="loy-krathong"] .dock-health[data-state="ready"] .dock-health-dot {
+  background: var(--lk-success);
+  box-shadow: 0 0 0 4px oklch(79% .11 165 / .13);
+}
+
+body[data-theme="loy-krathong"] .dock-kpis {
+  padding: 17px 0;
+  border: var(--theme-home-frame-width) solid var(--theme-home-card-line);
+  border-radius: 14px;
+  color: var(--theme-text);
+  background: var(--theme-home-card);
+  box-shadow: var(--theme-frame-shadow);
+}
+
+body[data-theme="loy-krathong"] .dock-kpi {
+  gap: 12px;
+  padding: 0 20px;
+}
+
+body[data-theme="loy-krathong"] .dock-kpi + .dock-kpi {
+  border-left-color: var(--theme-line);
+}
+
+body[data-theme="loy-krathong"] .dock-kpi-icon,
+body[data-theme="loy-krathong"] .dock-kpi-teal .dock-kpi-icon,
+body[data-theme="loy-krathong"] .dock-kpi-green .dock-kpi-icon {
+  width: 42px;
+  height: 42px;
+  color: var(--theme-accent);
+  border-radius: 10px;
+  background: oklch(29% .055 245);
+  font-size: 19px;
+}
+
+body[data-theme="loy-krathong"] .dock-kpi p { color: var(--theme-muted); font-size: 12px; }
+body[data-theme="loy-krathong"] .dock-kpi-value { color: var(--theme-text); font-size: 30px; }
+
+body[data-theme="loy-krathong"] .dock-services {
+  gap: 14px;
+}
+
+body[data-theme="loy-krathong"] .dock-service {
+  --service-accent: var(--theme-accent);
+  --service-icon-bg: oklch(29% .055 245);
+  padding: 0;
+  overflow: hidden;
+  color: var(--theme-text);
+  border: var(--theme-home-frame-width) solid var(--theme-home-card-line);
+  border-radius: 15px;
+  background: var(--theme-home-card);
+  box-shadow: var(--theme-frame-shadow);
+  transition: border-color 200ms cubic-bezier(.22, 1, .36, 1), transform 200ms cubic-bezier(.22, 1, .36, 1);
+}
+
+body[data-theme="loy-krathong"] .dock-service-mobility,
+body[data-theme="loy-krathong"] .dock-service-hr {
+  --service-accent: var(--theme-accent);
+  --service-icon-bg: oklch(29% .055 245);
+}
+
+body[data-theme="loy-krathong"] .dock-service-heading {
+  order: 2;
+  min-height: 72px;
+  margin: 0;
+  padding: 13px 15px 10px;
+  border: 0;
+}
+
+body[data-theme="loy-krathong"] .dock-service-icon {
+  width: 40px;
+  height: 40px;
+  color: var(--theme-accent);
+  border-radius: 10px;
+  background: var(--service-icon-bg);
+  font-size: 18px;
+}
+
+body[data-theme="loy-krathong"] .dock-service-heading h2 { color: var(--theme-text); font-size: 17px; }
+body[data-theme="loy-krathong"] .dock-service-heading p { color: var(--theme-muted); font-size: 11px; }
+
+body[data-theme="loy-krathong"] .dock-art {
+  order: 1;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  margin: 0;
+  overflow: hidden;
+  border: 0;
+  border-bottom: 1px solid var(--theme-home-card-line);
+  border-radius: 0;
+  background: var(--theme-canvas);
+}
+
+body[data-theme="loy-krathong"] .dock-art img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  aspect-ratio: auto;
+  object-fit: cover;
+  mask-image: none;
+  -webkit-mask-image: none;
+  transform: none;
+  transition: transform 400ms cubic-bezier(.16, 1, .3, 1);
+}
+
+body[data-theme="loy-krathong"] .dock-actions {
+  order: 3;
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-rows: auto;
+  align-content: center;
+  gap: 7px;
+  min-height: 0;
+  padding: 0 14px 14px;
+}
+
+body[data-theme="loy-krathong"] .dock-action {
+  justify-content: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 7px 9px;
+  border-color: var(--theme-home-card-line);
+  border-radius: 8px;
+  color: var(--theme-home-action-ink);
+  background: var(--theme-home-action);
+  box-shadow: none;
+  font-size: 11px;
+  text-align: center;
+}
+
+body[data-theme="loy-krathong"] .dock-action-icon { width: auto; color: var(--theme-accent); font-size: 12px; }
+body[data-theme="loy-krathong"] .dock-action-arrow { display: none; }
+body[data-theme="loy-krathong"] .dock-action:hover { border-color: var(--theme-accent); background: var(--theme-home-action-hover); }
+
+body[data-theme="loy-krathong"] .dock-workload {
+  padding: 12px 18px;
+  border: var(--theme-home-frame-width) solid var(--theme-home-card-line);
+  border-radius: 13px;
+  color: var(--theme-text);
+  background: oklch(21% .052 255);
+  box-shadow: var(--theme-frame-shadow);
+}
+
+body[data-theme="loy-krathong"] .dock-workload-heading { margin-bottom: 10px; }
+body[data-theme="loy-krathong"] .dock-workload-heading h2 { color: var(--theme-text); font-size: 16px; }
+body[data-theme="loy-krathong"] .dock-workload-heading h2 i { color: var(--theme-accent); }
+body[data-theme="loy-krathong"] .dock-workload-heading p,
+body[data-theme="loy-krathong"] .dock-workload-item > span { color: var(--theme-muted); }
+body[data-theme="loy-krathong"] .dock-workload-item strong { color: var(--theme-heading); }
+body[data-theme="loy-krathong"] .dock-workload-item + .dock-workload-item { border-left-color: var(--theme-line); }
+body[data-theme="loy-krathong"] .dock-meter { height: 7px; background: oklch(34% .045 250); }
+body[data-theme="loy-krathong"] .dock-meter i,
+body[data-theme="loy-krathong"] .dock-workload-car .dock-meter i,
+body[data-theme="loy-krathong"] .dock-workload-shuttle .dock-meter i { background: var(--theme-accent); }
+
+@media (hover: hover) and (pointer: fine) {
+  body[data-theme="loy-krathong"] .dock-service:hover {
+    border-color: var(--theme-accent);
+    transform: translateY(-3px);
+  }
+  body[data-theme="loy-krathong"] .dock-service:hover .dock-art img { transform: scale(1.025); }
+}
+
+/* Shared forms, tables and page framing --------------------------------- */
+body[data-theme="loy-krathong"] .page-hero,
+body[data-theme="loy-krathong"] .ops-overview,
+body[data-theme="loy-krathong"] .report-hero,
+body[data-theme="loy-krathong"] .emp-profile-header {
+  color: var(--theme-text);
+  border: var(--theme-frame-width) solid var(--theme-frame-line);
+  background: linear-gradient(90deg, oklch(17% .05 255 / .96), oklch(20% .055 255 / .76) 56%, oklch(20% .055 255 / .30)), url('../img/loy-krathong/hero-water-v2.png') center / cover;
+  box-shadow: var(--theme-frame-shadow);
+}
+
+body[data-theme="loy-krathong"] .booking-notice::before { content: none; }
+body[data-theme="loy-krathong"] .page-hero-eyebrow,
+body[data-theme="loy-krathong"] .ops-eyebrow,
+body[data-theme="loy-krathong"] .report-hero-copy > p:first-child { color: var(--lk-gold-soft); }
+body[data-theme="loy-krathong"] .page-hero-title,
+body[data-theme="loy-krathong"] .page-hero-subtitle,
+body[data-theme="loy-krathong"] .ops-overview h1,
+body[data-theme="loy-krathong"] .ops-overview-text,
+body[data-theme="loy-krathong"] .report-hero-copy h2,
+body[data-theme="loy-krathong"] .report-hero-copy > p:last-child,
+body[data-theme="loy-krathong"] .emp-profile-name,
+body[data-theme="loy-krathong"] .emp-profile-id { color: var(--theme-text); }
+
+body[data-theme="loy-krathong"] .page-hero-stat,
+body[data-theme="loy-krathong"] .ops-overview-meta-item,
+body[data-theme="loy-krathong"] .modal-status-panel {
+  color: var(--theme-text);
+  border-color: oklch(48% .06 245);
+  background: oklch(19% .05 255 / .88);
+  backdrop-filter: none;
+}
+
+body[data-theme="loy-krathong"] .page-hero-stat span,
+body[data-theme="loy-krathong"] .ops-overview-meta-item span,
+body[data-theme="loy-krathong"] .modal-status-label { color: var(--lk-gold-soft); }
+
+body[data-theme="loy-krathong"] .report-hero-eng,
+body[data-theme="loy-krathong"] .report-hero-hr { border-left: 1px solid var(--theme-line); }
+body[data-theme="loy-krathong"] .report-hero-icon { color: var(--theme-accent); background: oklch(31% .055 245); }
+
+body[data-theme="loy-krathong"] .page-note,
+body[data-theme="loy-krathong"] .booking-notice,
+body[data-theme="loy-krathong"] .form-section-divider,
+body[data-theme="loy-krathong"] .ops-section-note,
+body[data-theme="loy-krathong"] .ops-filter-bar,
+body[data-theme="loy-krathong"] .report-filter-bar,
+body[data-theme="loy-krathong"] .filter-summary,
+body[data-theme="loy-krathong"] .shift-employee-summary {
+  color: var(--theme-surface-ink);
+  border-color: var(--theme-inset-line);
+  background: var(--theme-inset-surface);
+  box-shadow: none;
+}
+
+body[data-theme="loy-krathong"] .page-note strong,
+body[data-theme="loy-krathong"] .booking-notice-header h4,
+body[data-theme="loy-krathong"] .booking-notice-contact { color: var(--theme-text); }
+body[data-theme="loy-krathong"] .page-note i,
+body[data-theme="loy-krathong"] .booking-notice-header i,
+body[data-theme="loy-krathong"] .booking-notice-contact i,
+body[data-theme="loy-krathong"] .booking-notice-contact strong { color: var(--theme-accent); }
+body[data-theme="loy-krathong"] .booking-notice-list li { color: var(--theme-surface-muted); }
+body[data-theme="loy-krathong"] .booking-notice-list li::before { background: var(--theme-accent); box-shadow: 0 0 0 3px oklch(76% .12 85 / .14); }
+
+body[data-theme="loy-krathong"] .form-card,
+body[data-theme="loy-krathong"] .card,
+body[data-theme="loy-krathong"] .app-page .form-card:not(.ops-kpi-card):not(.report-metric-card),
+body[data-theme="loy-krathong"] .app-page .card {
+  color: var(--theme-surface-ink);
+  border: var(--theme-frame-width) solid var(--theme-frame-line);
+  background: var(--theme-surface);
+  box-shadow: var(--theme-frame-shadow);
+}
+
+body[data-theme="loy-krathong"] .form-card h2,
+body[data-theme="loy-krathong"] .card h2,
+body[data-theme="loy-krathong"] .form-header-text h2,
+body[data-theme="loy-krathong"] .report-card-header h3,
+body[data-theme="loy-krathong"] .admin-card-head h3 { color: var(--theme-surface-ink); }
+body[data-theme="loy-krathong"] .form-header { border-bottom-color: var(--theme-inset-line); }
+body[data-theme="loy-krathong"] .form-header-text p,
+body[data-theme="loy-krathong"] .form-group label,
+body[data-theme="loy-krathong"] .filter-item label,
+body[data-theme="loy-krathong"] .report-card-header p,
+body[data-theme="loy-krathong"] .admin-card-head p { color: var(--theme-surface-muted); }
+
+body[data-theme="loy-krathong"] .form-header-icon,
+body[data-theme="loy-krathong"] .ops-header-icon,
+body[data-theme="loy-krathong"] .report-metric-icon,
+body[data-theme="loy-krathong"] .doc-links-stat-icon,
+body[data-theme="loy-krathong"] .doc-links-card-icon {
+  color: var(--theme-accent) !important;
+  border-color: oklch(54% .075 80) !important;
+  background: oklch(30% .055 245) !important;
+}
+
+body[data-theme="loy-krathong"] .form-header-badge,
+body[data-theme="loy-krathong"] .ops-panel-chip,
+body[data-theme="loy-krathong"] .report-static-pill,
+body[data-theme="loy-krathong"] .badge-keyword,
+body[data-theme="loy-krathong"] .doc-links-type {
+  color: var(--lk-gold-soft);
+  border-color: oklch(55% .08 82);
+  background: oklch(29% .055 245);
+  box-shadow: none;
+}
+
+body[data-theme="loy-krathong"] .form-control,
+body[data-theme="loy-krathong"] .modal-input,
+body[data-theme="loy-krathong"] .modal-select,
+body[data-theme="loy-krathong"] .modal-textarea,
+body[data-theme="loy-krathong"] .ops-table-wrapper .admin-access-select {
+  color: var(--theme-field-ink);
+  border-color: var(--theme-field-line);
+  background-color: var(--theme-field);
+}
+
+body[data-theme="loy-krathong"] .form-control::placeholder,
+body[data-theme="loy-krathong"] .modal-input::placeholder,
+body[data-theme="loy-krathong"] .modal-textarea::placeholder { color: oklch(61% .035 250); }
+body[data-theme="loy-krathong"] .form-control:hover { border-color: oklch(57% .065 245); background-color: oklch(24% .055 255); }
+body[data-theme="loy-krathong"] .form-control:focus,
+body[data-theme="loy-krathong"] .modal-input:focus,
+body[data-theme="loy-krathong"] .modal-select:focus,
+body[data-theme="loy-krathong"] .modal-textarea:focus {
+  border-color: var(--theme-field-focus);
+  background-color: var(--theme-field);
+  box-shadow: 0 0 0 3px oklch(76% .12 85 / .16);
+}
+body[data-theme="loy-krathong"] .form-control[readonly] { color: oklch(70% .03 250); background: oklch(25% .04 250); }
+
+body[data-theme="loy-krathong"] .file-upload-area {
+  color: var(--theme-surface-muted);
+  border-color: oklch(51% .06 245);
+  background: oklch(25% .055 250);
+}
+body[data-theme="loy-krathong"] .file-upload-area:hover { border-color: var(--theme-accent); background: oklch(29% .055 245); }
+body[data-theme="loy-krathong"] .file-upload-icon,
+body[data-theme="loy-krathong"] .file-upload-text span { color: var(--theme-accent); }
+body[data-theme="loy-krathong"] .form-actions { border-top-color: var(--theme-inset-line); }
+
+body[data-theme="loy-krathong"] .btn-primary,
+body[data-theme="loy-krathong"] .btn-ocean {
+  color: var(--theme-button-ink);
+  border: 1px solid var(--theme-accent);
+  background: var(--theme-button);
+  box-shadow: none;
+}
+body[data-theme="loy-krathong"] .btn-primary:hover,
+body[data-theme="loy-krathong"] .btn-ocean:hover { color: var(--theme-button-ink); background: var(--theme-button-hover); }
+body[data-theme="loy-krathong"] .btn-secondary { color: var(--theme-secondary-ink); border-color: var(--theme-inset-line); background: var(--theme-secondary); }
+body[data-theme="loy-krathong"] .btn-secondary:hover { color: var(--theme-text); background: var(--theme-secondary-hover); }
+
+body[data-theme="loy-krathong"] .ops-kpi-card,
+body[data-theme="loy-krathong"] .report-metric-card,
+body[data-theme="loy-krathong"] .emp-info-section,
+body[data-theme="loy-krathong"] .doc-links-stat,
+body[data-theme="loy-krathong"] .doc-links-card,
+body[data-theme="loy-krathong"] .report-chart-box {
+  color: var(--theme-surface-ink);
+  border-color: var(--theme-inset-line);
+  background: var(--theme-inset-surface);
+  box-shadow: none;
+}
+body[data-theme="loy-krathong"] .ops-kpi-copy span,
+body[data-theme="loy-krathong"] .ops-kpi-copy small,
+body[data-theme="loy-krathong"] .report-metric-card span:last-child,
+body[data-theme="loy-krathong"] .doc-links-card p,
+body[data-theme="loy-krathong"] .doc-links-url { color: var(--theme-surface-muted); }
+body[data-theme="loy-krathong"] .ops-kpi-copy strong,
+body[data-theme="loy-krathong"] .report-metric-card strong,
+body[data-theme="loy-krathong"] .doc-links-card h3,
+body[data-theme="loy-krathong"] .emp-level-value,
+body[data-theme="loy-krathong"] .doc-links-open { color: var(--theme-surface-ink); }
+body[data-theme="loy-krathong"] .doc-links-card:hover { border-color: var(--theme-accent); background: oklch(29% .055 245); }
+
+body[data-theme="loy-krathong"] .table-wrapper,
+body[data-theme="loy-krathong"] .ops-table-wrapper,
+body[data-theme="loy-krathong"] .report-table-wrapper,
+body[data-theme="loy-krathong"] .detail-section {
+  border-color: var(--theme-inset-line);
+  background: var(--theme-surface);
+  box-shadow: none;
+}
+body[data-theme="loy-krathong"] .table-wrapper::before { background: var(--theme-accent); }
+body[data-theme="loy-krathong"] .data-table th,
+body[data-theme="loy-krathong"] .ops-table-wrapper .data-table th,
+body[data-theme="loy-krathong"] .report-table-wrapper .data-table th {
+  color: var(--theme-table-header-ink);
+  border-color: var(--theme-line);
+  background: var(--theme-table-header);
+}
+body[data-theme="loy-krathong"] .data-table td {
+  color: var(--theme-surface-ink);
+  border-color: var(--theme-inset-line);
+  background: var(--theme-table-row);
+}
+body[data-theme="loy-krathong"] .data-table tbody tr:nth-child(even) td {
+  color: var(--theme-surface-ink);
+  background: var(--theme-table-row-alt);
+}
+body[data-theme="loy-krathong"] .data-table tbody tr:hover td,
+body[data-theme="loy-krathong"] .data-table tbody tr:nth-child(even):hover td,
+body[data-theme="loy-krathong"] .data-table tbody tr.clickable-row:hover td {
+  color: var(--theme-text);
+  background: var(--theme-table-row-hover) !important;
+}
+body[data-theme="loy-krathong"] .table-loading,
+body[data-theme="loy-krathong"] .table-empty { color: var(--theme-surface-muted); background: var(--theme-surface); }
+
+body[data-theme="loy-krathong"] .danger-note { color: oklch(90% .06 25); border-color: oklch(58% .12 25); background: oklch(29% .07 25); }
+body[data-theme="loy-krathong"] .shift-employee-chip { color: var(--theme-text); border-color: var(--theme-inset-line); background: var(--theme-inset-surface); }
+body[data-theme="loy-krathong"] .shift-employee-chip:hover { border-color: var(--theme-accent); background: oklch(30% .055 245); }
+body[data-theme="loy-krathong"] .shift-signature-pad canvas { border-color: var(--theme-inset-line); background: oklch(92% .015 250); }
+
+/* Dialogs --------------------------------------------------------------- */
+body[data-theme="loy-krathong"] .modal-overlay,
+body[data-theme="loy-krathong"] .swal-overlay {
+  background: var(--theme-dialog-overlay);
+  backdrop-filter: none;
+}
+
+body[data-theme="loy-krathong"] .modal-overlay:has(> .modal-card) {
+  z-index: 9999;
+  align-items: center;
+  padding: 20px;
+}
+
+body[data-theme="loy-krathong"] .modal-card,
+body[data-theme="loy-krathong"] .swal-modal,
+body[data-theme="loy-krathong"] .modal-container {
+  color: var(--theme-dialog-ink);
+  border: 1px solid var(--theme-dialog-line);
+  border-radius: var(--theme-dialog-radius);
+  background: var(--theme-dialog);
+  box-shadow: 0 28px 70px rgba(1, 8, 18, .5);
+}
+
+body[data-theme="loy-krathong"] .modal-card .modal-icon {
+  color: var(--theme-accent) !important;
+  border: 1px solid oklch(55% .08 82) !important;
+  background: oklch(30% .055 245) !important;
+}
+body[data-theme="loy-krathong"] .modal-title,
+body[data-theme="loy-krathong"] .swal-title { color: var(--theme-dialog-ink); }
+body[data-theme="loy-krathong"] .modal-message,
+body[data-theme="loy-krathong"] .modal-rich-content,
+body[data-theme="loy-krathong"] .swal-text { color: var(--theme-dialog-muted); }
+body[data-theme="loy-krathong"] .modal-btn-cancel { color: var(--theme-dialog-cancel-ink); border: 1px solid var(--theme-inset-line); background: var(--theme-dialog-cancel); }
+body[data-theme="loy-krathong"] .modal-btn-cancel:hover { color: var(--theme-text); background: var(--theme-dialog-cancel-hover); }
+body[data-theme="loy-krathong"] .modal-btn-primary,
+body[data-theme="loy-krathong"] .swal-button { color: var(--theme-dialog-button-ink); border: 1px solid var(--theme-accent); background: var(--theme-dialog-button); box-shadow: none; }
+body[data-theme="loy-krathong"] .modal-btn-primary:hover,
+body[data-theme="loy-krathong"] .swal-button:hover { background: var(--theme-dialog-button-hover); box-shadow: none; }
+body[data-theme="loy-krathong"] .modal-btn-confirm { color: oklch(96% .02 25); background: oklch(53% .14 25); }
+body[data-theme="loy-krathong"] .modal-btn-confirm:hover { background: oklch(60% .15 25); }
+
+body[data-theme="loy-krathong"] .modal-header {
+  color: var(--theme-text);
+  background: linear-gradient(90deg, oklch(20% .055 255 / .98), oklch(24% .06 250 / .84)), url('../img/loy-krathong/hero-water-v2.png') center / cover;
+}
+body[data-theme="loy-krathong"] .modal-header h3 { color: var(--theme-heading); }
+body[data-theme="loy-krathong"] .modal-header h3 i { color: var(--theme-accent); opacity: 1; }
+body[data-theme="loy-krathong"] .modal-title-block p { color: var(--theme-muted); }
+body[data-theme="loy-krathong"] .modal-close { color: var(--theme-text); border: 1px solid oklch(49% .055 245); background: oklch(28% .055 245); }
+body[data-theme="loy-krathong"] .modal-close:hover { color: var(--theme-heading); background: oklch(34% .06 245); }
+body[data-theme="loy-krathong"] .modal-body { background: oklch(19% .045 255); scrollbar-color: oklch(49% .06 245) oklch(19% .045 255); }
+body[data-theme="loy-krathong"] .detail-section { color: var(--theme-surface-ink); background: var(--theme-surface); }
+body[data-theme="loy-krathong"] .detail-section-header { border-bottom-color: var(--theme-inset-line); }
+body[data-theme="loy-krathong"] .section-blue .detail-section-header,
+body[data-theme="loy-krathong"] .section-amber .detail-section-header,
+body[data-theme="loy-krathong"] .section-purple .detail-section-header,
+body[data-theme="loy-krathong"] .section-green .detail-section-header { color: var(--theme-heading); background: var(--theme-inset-surface); }
+body[data-theme="loy-krathong"] .section-blue .detail-section-header i,
+body[data-theme="loy-krathong"] .section-amber .detail-section-header i,
+body[data-theme="loy-krathong"] .section-purple .detail-section-header i,
+body[data-theme="loy-krathong"] .section-green .detail-section-header i { color: var(--theme-accent); background: oklch(31% .055 245); }
+body[data-theme="loy-krathong"] .detail-label { color: var(--theme-surface-muted); }
+body[data-theme="loy-krathong"] .detail-value,
+body[data-theme="loy-krathong"] .tech-slot,
+body[data-theme="loy-krathong"] .radio-group { color: var(--theme-surface-ink); border-color: var(--theme-inset-line); background: var(--theme-inset-surface); }
+body[data-theme="loy-krathong"] .radio-item { color: var(--theme-surface-ink); }
+body[data-theme="loy-krathong"] .detail-gallery a { border-color: var(--theme-inset-line); }
+body[data-theme="loy-krathong"] .detail-gallery a:hover { border-color: var(--theme-accent); box-shadow: none; }
+body[data-theme="loy-krathong"] .modal-footer { border-top-color: var(--theme-inset-line); background: var(--theme-surface); }
+body[data-theme="loy-krathong"] .modal-footer .btn { box-shadow: none; }
+body[data-theme="loy-krathong"] .modal-footer .btn-edit,
+body[data-theme="loy-krathong"] .modal-footer .btn-work,
+body[data-theme="loy-krathong"] .modal-footer .btn-report { color: var(--theme-text); border: 1px solid var(--theme-inset-line); background: var(--theme-secondary); }
+body[data-theme="loy-krathong"] .modal-footer .btn-edit:hover,
+body[data-theme="loy-krathong"] .modal-footer .btn-work:hover,
+body[data-theme="loy-krathong"] .modal-footer .btn-report:hover { background: var(--theme-secondary-hover); box-shadow: none; }
+body[data-theme="loy-krathong"] .modal-footer .btn-approve { color: var(--theme-button-ink); border: 1px solid var(--theme-accent); background: var(--theme-button); }
+body[data-theme="loy-krathong"] .modal-footer .btn-approve:hover { background: var(--theme-button-hover); box-shadow: none; }
+body[data-theme="loy-krathong"] .modal-footer .btn-cancel-action { color: oklch(96% .02 25); border: 1px solid oklch(58% .14 25); background: oklch(52% .14 25); }
+body[data-theme="loy-krathong"] .modal-footer .btn-cancel-action:hover { background: oklch(59% .15 25); box-shadow: none; }
+body[data-theme="loy-krathong"] .toast-info { background: oklch(29% .06 245); }
+
+/* Login, logo and loader ------------------------------------------------- */
+body[data-theme="loy-krathong"] #login-screen.mini-harbor { background: var(--theme-login-background); }
+body[data-theme="loy-krathong"] .mini-harbor .harbor-backdrop {
+  position: absolute;
+  top: -5%;
+  left: 0;
+  width: 100%;
+  height: 110%;
+  object-fit: cover;
+  object-position: center;
+}
+body[data-theme="loy-krathong"] .mini-harbor .harbor-cloud,
+body[data-theme="loy-krathong"] .mini-harbor .harbor-vessel { display: none; }
+body[data-theme="loy-krathong"] .mini-harbor .login-wrapper { justify-content: flex-start; padding-left: clamp(24px, 7vw, 110px); }
+body[data-theme="loy-krathong"] .mini-harbor .login-stage { margin-left: 0; }
+body[data-theme="loy-krathong"] .mini-harbor .login-card,
+body[data-theme="loy-krathong"] .mini-harbor .login-card:hover {
+  color: var(--theme-login-ink);
+  border-color: var(--theme-frame-line);
+  border-radius: 18px;
+  background: oklch(21% .052 255 / .97);
+  box-shadow: 0 28px 70px rgba(1, 8, 18, .46);
+}
+body[data-theme="loy-krathong"] .mini-harbor .login-card::before { content: none; }
+body[data-theme="loy-krathong"] .mini-harbor .login-header h2 { color: var(--theme-text); }
+body[data-theme="loy-krathong"] .mini-harbor .login-header p { color: var(--theme-muted); }
+body[data-theme="loy-krathong"] .mini-harbor .auth-mode-switch { border-color: var(--theme-inset-line); background: oklch(18% .045 255); box-shadow: none; }
+body[data-theme="loy-krathong"] .mini-harbor .auth-mode-btn { color: var(--theme-muted); }
+body[data-theme="loy-krathong"] .mini-harbor .auth-mode-btn:hover { color: var(--theme-text); }
+body[data-theme="loy-krathong"] .mini-harbor .auth-mode-btn.is-active,
+body[data-theme="loy-krathong"] .mini-harbor .btn-submit { color: var(--theme-button-ink); background: var(--theme-button); box-shadow: none; }
+body[data-theme="loy-krathong"] .mini-harbor .btn-submit:hover { background: var(--theme-button-hover); box-shadow: none; }
+body[data-theme="loy-krathong"] .mini-harbor .input-group label { color: var(--theme-text); }
+body[data-theme="loy-krathong"] .mini-harbor .input-group small,
+body[data-theme="loy-krathong"] .mini-harbor .checkbox-container,
+body[data-theme="loy-krathong"] .mini-harbor .login-footer,
+body[data-theme="loy-krathong"] .mini-harbor .auth-inline-switch { color: var(--theme-muted); }
+body[data-theme="loy-krathong"] .mini-harbor .input-group input,
+body[data-theme="loy-krathong"] .mini-harbor .input-group select { color: var(--theme-field-ink); border-color: var(--theme-field-line); border-radius: 10px; background-color: var(--theme-field); }
+body[data-theme="loy-krathong"] .mini-harbor .input-group input::placeholder { color: oklch(61% .035 250); }
+body[data-theme="loy-krathong"] .mini-harbor .input-group input:hover,
+body[data-theme="loy-krathong"] .mini-harbor .input-group select:hover { border-color: oklch(57% .065 245); background-color: oklch(24% .055 255); }
+body[data-theme="loy-krathong"] .mini-harbor .input-group input:focus,
+body[data-theme="loy-krathong"] .mini-harbor .input-group select:focus { border-color: var(--theme-field-focus); background-color: var(--theme-field); box-shadow: 0 0 0 3px oklch(76% .12 85 / .16); }
+body[data-theme="loy-krathong"] .mini-harbor .checkbox-container input[type="checkbox"] { border-color: oklch(57% .055 245); }
+body[data-theme="loy-krathong"] .mini-harbor .checkbox-container input[type="checkbox"]:checked { border-color: var(--theme-accent); background: var(--theme-accent); }
+body[data-theme="loy-krathong"] .mini-harbor .checkbox-container input[type="checkbox"]:checked::after { color: var(--theme-accent-ink); }
+body[data-theme="loy-krathong"] .mini-harbor .register-note { color: var(--theme-text); border-color: var(--theme-inset-line); background: var(--theme-inset-surface); }
+body[data-theme="loy-krathong"] .mini-harbor .login-footer { border-top-color: var(--theme-inset-line); }
+body[data-theme="loy-krathong"] .mini-harbor .auth-inline-btn { color: var(--lk-gold-soft); }
+body[data-theme="loy-krathong"] .mini-harbor .auth-inline-btn:hover { color: var(--theme-heading); }
+body[data-theme="loy-krathong"] .mini-harbor .error-msg { color: var(--lk-danger); }
+
+body[data-theme="loy-krathong"] .sidebar-logo-frame.loy-krathong-logo-frame,
+body[data-theme="loy-krathong"] .mini-harbor .login-logo-frame.loy-krathong-logo-frame,
+body[data-theme="loy-krathong"] .brand-loader-emblem.loy-krathong-logo-frame {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+  border: var(--theme-frame-width) solid var(--theme-logo-border);
+  background: linear-gradient(145deg, oklch(98% .035 88), var(--theme-logo-background));
+  box-shadow: 0 0 0 4px oklch(76% .12 85 / .10), 0 10px 28px rgba(1, 8, 18, .28);
+}
+
+body[data-theme="loy-krathong"] .sidebar-logo-frame.loy-krathong-logo-frame::after,
+body[data-theme="loy-krathong"] .mini-harbor .login-logo-frame.loy-krathong-logo-frame::after,
+body[data-theme="loy-krathong"] .brand-loader-emblem.loy-krathong-logo-frame::after {
+  content: "";
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  bottom: -9px;
+  height: 7px;
+  border: 1px solid var(--lk-gold-soft);
+  border-top: 0;
+  border-radius: 0 0 50% 50%;
+  opacity: .9;
+}
+
+body[data-theme="loy-krathong"] .sidebar-logo-frame.loy-krathong-logo-frame img,
+body[data-theme="loy-krathong"] .mini-harbor .login-logo-frame.loy-krathong-logo-frame img,
+body[data-theme="loy-krathong"] .brand-loader-emblem.loy-krathong-logo-frame img {
+  position: relative;
+  z-index: 1;
+  filter: none;
+  mix-blend-mode: multiply;
+}
+
+body[data-theme="loy-krathong"] .brand-loader {
+  background:
+    radial-gradient(circle at 50% 42%, oklch(31% .07 235 / .30), transparent 34%),
+    linear-gradient(oklch(12% .04 255 / .80), oklch(12% .04 255 / .92)),
+    url('../img/loy-krathong/hero-water-v2.png') center / cover;
+  backdrop-filter: none;
+}
+
+body[data-theme="loy-krathong"] .brand-loader-card {
+  width: min(100%, 380px);
+  padding: 28px 24px 34px;
+  color: var(--theme-text);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  text-shadow: 0 3px 18px rgba(1, 8, 18, .8);
+}
+
+body[data-theme="loy-krathong"] .brand-loader-card::before {
+  content: "CSM SERVICE · LOY KRATHONG";
+  display: block;
+  color: var(--lk-gold-soft);
+  font: 700 11px/1.4 "Inter", sans-serif;
+  letter-spacing: .1em;
+}
+
+body[data-theme="loy-krathong"] .brand-loader-emblem.loy-krathong-logo-frame {
+  width: 104px;
+  height: 92px;
+  margin: 21px auto 20px;
+  border-radius: 15px;
+  animation: lk-loader-float 2.8s cubic-bezier(.22, 1, .36, 1) infinite alternate;
+}
+body[data-theme="loy-krathong"] .brand-loader-emblem.loy-krathong-logo-frame::before { content: none; }
+
+body[data-theme="loy-krathong"] .brand-loader-mark { width: 84px; height: 72px; animation: none; }
+body[data-theme="loy-krathong"] .brand-loader-message { color: var(--theme-text); font-size: 17px; }
+body[data-theme="loy-krathong"] .brand-loader-caption { color: var(--theme-muted); font-size: 13px; }
+body[data-theme="loy-krathong"] .brand-loader-dots {
+  position: relative;
+  display: block;
+  width: 210px;
+  height: 42px;
+  margin: 13px auto 0;
+  overflow: visible;
+  background: transparent;
+}
+body[data-theme="loy-krathong"] .brand-loader-dots span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: 46px;
+  height: 14px;
+  margin: -7px 0 0 -23px;
+  border: 1px solid var(--theme-accent);
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: 0 0 12px oklch(76% .12 85 / .12);
+  animation: lk-loader-ripple 2.7s cubic-bezier(.16, 1, .3, 1) infinite;
+}
+body[data-theme="loy-krathong"] .brand-loader-dots span:nth-child(2) { animation-delay: -.9s; }
+body[data-theme="loy-krathong"] .brand-loader-dots span:nth-child(3) { animation-delay: -1.8s; }
+
+@keyframes lk-topbar-ripple {
+  from { transform: translateX(-2px) scaleX(.94); opacity: .62; }
+  to { transform: translateX(3px) scaleX(1.08); opacity: 1; }
+}
+
+@keyframes lk-light-drift {
+  from { opacity: .28; transform: translate3d(0, 5px, 0); }
+  to { opacity: .62; transform: translate3d(8px, -5px, 0); }
+}
+
+@keyframes lk-loader-float {
+  from { transform: translateY(2px); }
+  to { transform: translateY(-6px); }
+}
+
+@keyframes lk-loader-ripple {
+  from { opacity: .9; transform: scale(.45); }
+  to { opacity: 0; transform: scale(4); }
+}
+
+@media (max-width: 1250px) {
+  body[data-theme="loy-krathong"] .dock-service-heading { min-height: 80px; }
+  body[data-theme="loy-krathong"] .dock-action { justify-content: flex-start; text-align: left; }
+}
+
+@media (min-width: 769px) and (max-width: 1050px) {
+  body[data-theme="loy-krathong"] .dock-service { display: flex; }
+  body[data-theme="loy-krathong"] .dock-art { height: auto; }
+}
+
+@media (max-width: 768px) {
+  body[data-theme="loy-krathong"] #dashboard-layout:has(.home-dock) .content-body { padding: 16px 14px calc(28px + var(--app-safe-bottom)); }
+  body[data-theme="loy-krathong"] .top-nav-eyebrow { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  body[data-theme="loy-krathong"] .top-nav-eyebrow::before { width: 18px; height: 11px; }
+  body[data-theme="loy-krathong"] .dock-greeting { min-height: 212px; padding: 22px; background-position: 62% center; }
+  body[data-theme="loy-krathong"] .dock-greeting h1 { font-size: 27px; }
+  body[data-theme="loy-krathong"] .dock-art { height: auto; }
+  body[data-theme="loy-krathong"] .dock-art img { height: auto; aspect-ratio: 3 / 2; }
+  body[data-theme="loy-krathong"] .dock-service { padding: 0; }
+  body[data-theme="loy-krathong"] .dock-actions {
+    grid-template-columns: 1fr;
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+  }
+  body[data-theme="loy-krathong"] .dock-action { justify-content: flex-start; min-height: 44px; padding: 9px 12px; font-size: 13px; text-align: left; }
+  body[data-theme="loy-krathong"] .dock-workload-item + .dock-workload-item { border-left: 0; }
+  body[data-theme="loy-krathong"] .mini-harbor .login-wrapper { justify-content: center; padding: 72px 16px 170px; }
+  body[data-theme="loy-krathong"] .mini-harbor .login-stage { margin: auto; }
+  body[data-theme="loy-krathong"] .mini-harbor .harbor-backdrop { object-position: 61% center; }
+  body[data-theme="loy-krathong"] .mobile-sidebar-backdrop.is-open { background: oklch(11% .035 255 / .78); }
+  body[data-theme="loy-krathong"] .sidebar-krathong-pattern {
+    bottom: 70px;
+    height: 120px;
+    min-height: 0;
+    background-position: center 76%;
+  }
+}
+
+@media (max-width: 768px) and (max-height: 520px) {
+  body[data-theme="loy-krathong"] .sidebar-krathong-pattern {
+    height: 72px;
+    min-height: 0;
+    background-position: center 72%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-theme="loy-krathong"] .dock-greeting::before,
+  body[data-theme="loy-krathong"] .top-nav-eyebrow::before,
+  body[data-theme="loy-krathong"] .brand-loader-emblem.loy-krathong-logo-frame,
+  body[data-theme="loy-krathong"] .brand-loader-dots span { animation: none; }
+  body[data-theme="loy-krathong"] .dock-service,
+  body[data-theme="loy-krathong"] .dock-art img,
+  body[data-theme="loy-krathong"] .menu-item,
+  body[data-theme="loy-krathong"] .menu-icon,
+  body[data-theme="loy-krathong"] .dropdown-container,
+  body[data-theme="loy-krathong"] .dropdown-btn .arrow-icon { transition: none; }
+  body[data-theme="loy-krathong"] .dock-service:hover,
+  body[data-theme="loy-krathong"] .dock-service:hover .dock-art img,
+  body[data-theme="loy-krathong"] .menu-item:not(.logout-btn):hover .menu-icon,
+  body[data-theme="loy-krathong"] .menu-item:not(.logout-btn):focus-visible .menu-icon { transform: none; }
+  body[data-theme="loy-krathong"] .waves-container .parallax > use { animation: none; }
+}

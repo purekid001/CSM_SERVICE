@@ -341,7 +341,7 @@
     }
   </style>
   <link rel="stylesheet" href="../../assets/css/report-theme.css">
-  <link rel="stylesheet" href="../../assets/css/halloween-report.css">
+  <link rel="stylesheet" href="../../assets/css/loy-krathong-report.css">
 </head>
 
 <body>
@@ -466,7 +466,10 @@
   </div>
 
   <script type="module">
+    import { applyScheduledTheme } from '../../assets/js/theme-schedule.js';
     import { hrDatabase, ref, get } from '../../assets/js/firebase-hr.js';
+
+    applyScheduledTheme(document.body, 'loy-krathong');
 
     const urlParams = new URLSearchParams(window.location.search);
     const idURL = urlParams.get('id');

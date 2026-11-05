@@ -5,7 +5,7 @@
   --dock-line: #d8e6ef;
   --dock-radius: 22px;
   color: var(--dock-ink);
-  max-width: 1360px;
+  max-width: 1680px;
   margin: 0 auto;
   display: grid;
   gap: 18px;

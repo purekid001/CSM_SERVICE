@@ -38,15 +38,16 @@
   <link rel="stylesheet" href="assets/css/brand-loader.css">
   <link rel="stylesheet" href="assets/css/home-dock.css">
   <link rel="stylesheet" href="assets/css/theme-components.css">
-  <link rel="stylesheet" href="assets/css/halloween-theme.css">
+  <link rel="stylesheet" href="assets/css/loy-krathong-theme.css">
+  <link rel="stylesheet" href="assets/css/theme-preview-switcher.css">
 </head>
 
-<body data-theme="halloween">
+<body data-theme="loy-krathong" data-theme-requested="loy-krathong">
 
   <div id="brand-loader" class="brand-loader" role="status" aria-live="polite"
     aria-atomic="true" tabindex="-1" hidden>
     <div class="brand-loader-card">
-      <div class="brand-loader-emblem halloween-logo-frame" aria-hidden="true">
+      <div class="brand-loader-emblem loy-krathong-logo-frame" aria-hidden="true">
         <img class="brand-loader-mark" src="assets/img/CSM_New_logo1.png" alt="" width="104" height="88">
       </div>
       <p id="brand-loader-message" class="brand-loader-message">กำลังเตรียมระบบ...</p>
@@ -57,8 +58,8 @@
 
   <div id="login-screen" class="mini-harbor">
     <div class="harbor-scene" aria-hidden="true">
-      <img class="harbor-backdrop" src="assets/img/halloween/harbor-night.png" alt=""
-        width="1672" height="941" fetchpriority="high" decoding="async">
+      <img class="harbor-backdrop" src="assets/img/loy-krathong/hero-water-v2.png" alt=""
+        width="2176" height="708" fetchpriority="high" decoding="async">
       <span class="harbor-cloud harbor-cloud-left"></span>
       <span class="harbor-cloud harbor-cloud-right"></span>
       <span class="harbor-cloud harbor-cloud-distant"></span>
@@ -82,7 +83,7 @@
         <div class="login-card">
           <div class="login-header">
             <div class="login-logo">
-              <div class="login-logo-frame halloween-logo-frame">
+              <div class="login-logo-frame loy-krathong-logo-frame">
                 <img src="assets/img/CSM_New_logo1.png" alt="CSM SERVICE Logo">
               </div>
             </div>
@@ -171,7 +172,7 @@
     <aside id="app-sidebar" class="sidebar" aria-label="เมนูหลัก">
       <div class="sidebar-header">
         <div class="sidebar-brand">
-          <div class="sidebar-logo-frame halloween-logo-frame">
+          <div class="sidebar-logo-frame loy-krathong-logo-frame">
             <img src="assets/img/CSM_New_logo1.png" class="sidebar-logo" alt="Logo">
           </div>
           <div class="sidebar-brand-copy">
@@ -276,10 +277,13 @@
           </div>
         </div>
 
+      </nav>
+      <div class="sidebar-krathong-pattern" aria-hidden="true"></div>
+      <div class="sidebar-footer">
         <button class="menu-item logout-btn" onclick="logout()" title="ออกจากระบบ" aria-label="ออกจากระบบ">
           <i class="fa-solid fa-right-from-bracket menu-icon"></i><span class="menu-text">ออกจากระบบ</span>
         </button>
-      </nav>
+      </div>
     </aside>
 
     <button type="button" id="mobile-sidebar-backdrop" class="mobile-sidebar-backdrop"
@@ -325,6 +329,7 @@
     </svg>
   </div>
 
+  <script type="module" src="assets/js/theme.js"></script>
   <script type="module" src="assets/js/main.js"></script>
 </body>
 
