@@ -2,6 +2,7 @@ import { callWorkspaceFunction } from '../firebase.js';
 
 const RESULT_MAX_SCORE_PER_ITEM = 5;
 const RESULT_SECTION_BREAKPOINT = 3;
+const EVALUATION_REFERENCE_CACHE_TTL_MS = 30_000;
 const LABOUR_GRIEVANCE_HEADERS = [
   'วันที่และเวลาที่ส่ง',
   'การเปิดเผยตัวตน',
@@ -19,6 +20,8 @@ const LABOUR_GRIEVANCE_HEADERS = [
 ];
 
 const metadataCache = new Map();
+let evaluationReferenceCache = null;
+let evaluationReferencePromise = null;
 
 function getSheetConfig(key) {
   const maps = {
@@ -195,6 +198,22 @@ function buildObjectsFromHeaderRow(rows) {
   });
 }
 
+function buildObjectsFromSheet(columns = [], rows = []) {
+  const normalizedSheet = normalizeHeaderSet(columns, rows);
+
+  if (normalizedSheet.headers.length === 0) {
+    return buildObjectsFromHeaderRow(rows);
+  }
+
+  return normalizedSheet.dataRows.map(cells => {
+    const obj = {};
+    normalizedSheet.headers.forEach((header, index) => {
+      obj[header] = cells[index] ?? '';
+    });
+    return obj;
+  });
+}
+
 function isSpreadsheetColumnHeader(value) {
   return /^[A-Z]+$/.test(normalizeText(value));
 }
@@ -315,8 +334,8 @@ function normalizeEvaluatorRows(rows) {
     .filter(item => item.employeeId && item.evaluationCode);
 }
 
-function normalizeEmployeeRows(rows) {
-  return buildObjectsFromHeaderRow(rows)
+function normalizeEmployeeRows(columns, rows) {
+  return buildObjectsFromSheet(columns, rows)
     .map(raw => {
       const titlePrefix = normalizeText(raw['คำนำหน้าชื่อ']);
       const firstName = normalizeText(raw['ชื่อ']);
@@ -615,46 +634,111 @@ function enrichEvaluationResults(results, employees = [], evaluators = []) {
   });
 }
 
-export async function loadEvaluationReferenceData() {
-  const evaluatorConfig = getSheetConfig('evaluatorCodes');
-  const [evaluatorSheet, employeeSheet, topicSheet, weightSheet, resultSheet, settingsSheet] = await Promise.all([
-    fetchGvizSheet('evaluatorCodes'),
-    fetchGvizSheet('employees'),
-    fetchGvizSheet('topics'),
-    fetchGvizSheet('weights'),
-    fetchGvizSheet('results'),
-    fetchGvizSheetByTabName(evaluatorConfig.key, 'Settings'),
-  ]);
+async function fetchEvaluationReferenceSheets() {
+  try {
+    const [referenceSheets, results] = await Promise.all([
+      callWorkspaceFunction('readEvaluationReferenceData'),
+      fetchGvizSheet('results'),
+    ]);
+    return {
+      ...referenceSheets,
+      results,
+    };
+  } catch (error) {
+    const canUseLegacyRequests = /(unknown workspace action|response is not valid json object)/i.test(
+      String(error?.message || '')
+    );
+    if (!canUseLegacyRequests) throw error;
 
-  const settings = normalizeSettingsRows(settingsSheet.columns, settingsSheet.rows);
-  const normalizedResultSheet = normalizeHeaderSet(resultSheet.columns, resultSheet.rows);
-  const evaluators = normalizeEvaluatorRows(evaluatorSheet.rows);
-  const employees = normalizeEmployeeRows(employeeSheet.rows);
-  const results = enrichEvaluationResults(
-    normalizeResultRows(normalizedResultSheet.headers, normalizedResultSheet.dataRows),
-    employees,
-    evaluators
-  );
+    const evaluatorConfig = getSheetConfig('evaluatorCodes');
+    const [evaluatorCodes, employees, topics, weights, results, settings] = await Promise.all([
+      fetchGvizSheet('evaluatorCodes'),
+      fetchGvizSheet('employees'),
+      fetchGvizSheet('topics'),
+      fetchGvizSheet('weights'),
+      fetchGvizSheet('results'),
+      fetchGvizSheetByTabName(evaluatorConfig.key, 'Settings'),
+    ]);
 
-  return {
-    cycle: getCurrentEvaluationCycle(),
-    sources: {
-      evaluatorCodes: evaluatorSheet.sourceUrl,
-      settings: settingsSheet.sourceUrl,
-      employees: employeeSheet.sourceUrl,
-      topics: topicSheet.sourceUrl,
-      weights: weightSheet.sourceUrl,
-      results: resultSheet.sourceUrl,
-    },
-    settings: {
-      evaluationOpen: normalizeBoolean(settings.evaluationOpen),
-    },
-    evaluators,
-    employees,
-    topics: normalizeTopicRows(topicSheet.rows, weightSheet.rows),
-    resultHeaders: normalizedResultSheet.headers,
-    results,
-  };
+    return {
+      evaluatorCodes,
+      employees,
+      topics,
+      weights,
+      results,
+      settings,
+    };
+  }
+}
+
+export async function loadEvaluationReferenceData({ forceRefresh = false } = {}) {
+  const now = Date.now();
+  if (!forceRefresh && evaluationReferenceCache?.expiresAt > now) {
+    return evaluationReferenceCache.data;
+  }
+
+  if (!forceRefresh && evaluationReferencePromise) {
+    return evaluationReferencePromise;
+  }
+
+  const request = fetchEvaluationReferenceSheets()
+    .then(payload => {
+      const evaluatorSheet = payload.evaluatorCodes;
+      const employeeSheet = payload.employees;
+      const topicSheet = payload.topics;
+      const weightSheet = payload.weights;
+      const resultSheet = payload.results;
+      const settingsSheet = payload.settings;
+
+      const settings = normalizeSettingsRows(settingsSheet.columns, settingsSheet.rows);
+      const normalizedResultSheet = normalizeHeaderSet(resultSheet.columns, resultSheet.rows);
+      const evaluators = normalizeEvaluatorRows(evaluatorSheet.rows);
+      const employees = normalizeEmployeeRows(employeeSheet.columns, employeeSheet.rows);
+      const results = enrichEvaluationResults(
+        normalizeResultRows(normalizedResultSheet.headers, normalizedResultSheet.dataRows),
+        employees,
+        evaluators
+      );
+
+      const data = {
+        cycle: getCurrentEvaluationCycle(),
+        sources: {
+          evaluatorCodes: evaluatorSheet.sourceUrl,
+          settings: settingsSheet.sourceUrl,
+          employees: employeeSheet.sourceUrl,
+          topics: topicSheet.sourceUrl,
+          weights: weightSheet.sourceUrl,
+          results: resultSheet.sourceUrl,
+        },
+        settings: {
+          evaluationOpen: normalizeBoolean(settings.evaluationOpen),
+        },
+        evaluators,
+        employees,
+        topics: normalizeTopicRows(topicSheet.rows, weightSheet.rows),
+        resultHeaders: normalizedResultSheet.headers,
+        results,
+      };
+
+      evaluationReferenceCache = {
+        data,
+        expiresAt: Date.now() + EVALUATION_REFERENCE_CACHE_TTL_MS,
+      };
+      return data;
+    });
+
+  evaluationReferencePromise = request;
+  try {
+    return await request;
+  } finally {
+    if (evaluationReferencePromise === request) {
+      evaluationReferencePromise = null;
+    }
+  }
+}
+
+function invalidateEvaluationReferenceCache() {
+  evaluationReferenceCache = null;
 }
 
 function buildSectionScores(entries) {
@@ -1564,9 +1648,11 @@ export async function appendLabourGrievance(record = {}) {
 export async function upsertEvaluationResult(record, { existingRowIndex = null, headers = [] } = {}) {
   void existingRowIndex;
   void headers;
-  return callWorkspaceFunction('upsertEvaluationResult', {
+  const response = await callWorkspaceFunction('upsertEvaluationResult', {
     record,
   });
+  invalidateEvaluationReferenceCache();
+  return response;
 }
 
 export async function updateUserDirectoryPassword(employeeId, nextPassword, { alreadyEncoded = false } = {}) {

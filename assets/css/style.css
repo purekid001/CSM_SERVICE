@@ -7135,6 +7135,67 @@ textarea.form-control {
   margin: 0;
 }
 
+.evaluation-load-status {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border: 1px solid #bfdbfe;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #eff6ff, #f8fbff);
+  color: #1e3a8a;
+}
+
+.evaluation-load-status-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  border-radius: 12px;
+  background: rgba(37, 99, 235, 0.12);
+  color: #2563eb;
+}
+
+.evaluation-load-status strong,
+.evaluation-load-status span:not(.evaluation-load-status-icon) {
+  display: block;
+}
+
+.evaluation-load-status strong {
+  margin-bottom: 3px;
+  font-size: 14px;
+}
+
+.evaluation-load-status span:not(.evaluation-load-status-icon) {
+  color: #475569;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.evaluation-load-status.is-ready {
+  border-color: #bbf7d0;
+  background: linear-gradient(135deg, #f0fdf4, #f7fff9);
+  color: #166534;
+}
+
+.evaluation-load-status.is-ready .evaluation-load-status-icon {
+  background: rgba(22, 163, 74, 0.12);
+  color: #16a34a;
+}
+
+.evaluation-load-status.is-error {
+  border-color: #fecaca;
+  background: linear-gradient(135deg, #fef2f2, #fffafa);
+  color: #991b1b;
+}
+
+.evaluation-load-status.is-error .evaluation-load-status-icon {
+  background: rgba(220, 38, 38, 0.1);
+  color: #dc2626;
+}
+
 .evaluation-auth-grid,
 .evaluation-select-grid {
   display: grid;

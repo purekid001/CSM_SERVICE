@@ -442,6 +442,37 @@ async function readSheet(config, key, requestedTab = "") {
 }
 
 /**
+ * Reads every Sheet needed by the evaluation pages in one callable request.
+ * Google requests still run concurrently, while authentication happens once.
+ *
+ * @param {object} config Structured SHEETS_CONFIG secret.
+ * @return {Promise<object>} Evaluation reference Sheet payloads.
+ */
+async function readEvaluationReferenceSheets(config) {
+  const [
+    evaluatorCodes,
+    employees,
+    topics,
+    weights,
+    settings,
+  ] = await Promise.all([
+    readSheet(config, "evaluatorCodes"),
+    readSheet(config, "employees"),
+    readSheet(config, "topics"),
+    readSheet(config, "weights"),
+    readSheet(config, "evaluatorCodes", "Settings"),
+  ]);
+
+  return {
+    evaluatorCodes,
+    employees,
+    topics,
+    weights,
+    settings,
+  };
+}
+
+/**
  * Encodes a legacy Sheet password exactly as the existing frontend did.
  *
  * @param {unknown} value Password value.
@@ -1315,6 +1346,9 @@ async function handleWorkspaceRequest(request, config) {
   const payload = request.data?.payload || {};
 
   switch (action) {
+    case "readEvaluationReferenceData":
+      await requireActiveUser(request);
+      return readEvaluationReferenceSheets(config);
     case "read": {
       const key = normalizeText(payload.sheetKey);
       if (key !== "userDirectory") {

@@ -60,7 +60,15 @@ export function render() {
         </div>
       </div>
 
-      <section class="form-card fade-in evaluation-shell">
+      <div class="evaluation-load-status is-loading fade-in" id="evaluation-load-status" role="status" aria-live="polite" aria-busy="true">
+        <span class="evaluation-load-status-icon"><i class="fa-solid fa-spinner fa-spin"></i></span>
+        <div>
+          <strong>กำลังโหลดข้อมูลจาก Google Sheets</strong>
+          <span>กรุณารอสักครู่ ระบบกำลังเตรียมรายชื่อและหัวข้อการประเมิน</span>
+        </div>
+      </div>
+
+      <section class="form-card fade-in evaluation-shell" id="evaluation-start-panel" style="display:none;">
         <div class="evaluation-card-head">
           <div class="form-header">
             <div class="form-header-icon ops-header-icon ops-icon-ocean">
@@ -76,7 +84,7 @@ export function render() {
               <i class="fa-solid fa-chart-column"></i>
               Evaluation Report
             </button>
-            <button class="btn btn-secondary btn-compact" type="button" id="evaluation-reload-ref-btn">
+            <button class="btn btn-secondary btn-compact" type="button" id="evaluation-reload-ref-btn" disabled aria-busy="true">
               <i class="fa-solid fa-rotate-right"></i>
               รีโหลดชีต
             </button>
@@ -86,14 +94,14 @@ export function render() {
         <div class="evaluation-auth-grid">
           <div class="input-group">
             <label for="evaluation-code-input">รหัสเข้าประเมิน</label>
-            <input type="password" id="evaluation-code-input" class="form-control" placeholder="กรอกรหัสเข้าประเมิน" autocomplete="off">
+            <input type="password" id="evaluation-code-input" class="form-control" placeholder="กรอกรหัสเข้าประเมิน" autocomplete="off" disabled>
           </div>
           <div class="input-group">
             <label for="evaluation-cycle-input">รอบ / ปีประเมิน</label>
             <input type="text" id="evaluation-cycle-input" class="form-control" value="${escapeAttr(state.selectedCycle)}" placeholder="เช่น 2026/1" autocomplete="off" readonly aria-readonly="true">
           </div>
           <div class="evaluation-auth-actions">
-            <button class="btn btn-primary" type="button" id="evaluation-verify-btn">
+            <button class="btn btn-primary" type="button" id="evaluation-verify-btn" disabled>
               <i class="fa-solid fa-unlock-keyhole"></i>
               ยืนยันรหัส
             </button>
@@ -139,7 +147,9 @@ export function init() {
 
 function bindStaticEvents() {
   document.getElementById('evaluation-verify-btn')?.addEventListener('click', verifyEvaluationCode);
-  document.getElementById('evaluation-reload-ref-btn')?.addEventListener('click', () => loadReferenceData({ silent: false }));
+  document.getElementById('evaluation-reload-ref-btn')?.addEventListener('click', () => {
+    loadReferenceData({ silent: false, forceRefresh: true });
+  });
   document.getElementById('evaluation-open-report-btn')?.addEventListener('click', () => {
     if (typeof window.showPage === 'function') {
       window.showPage('hr-evaluation-report');
@@ -170,12 +180,69 @@ function syncReportButtonVisibility() {
   button.style.display = isPrivileged || isEvaluator ? 'inline-flex' : 'none';
 }
 
-async function loadReferenceData({ silent = true } = {}) {
+function setEvaluationControlsLoading(isLoading) {
+  const codeInput = document.getElementById('evaluation-code-input');
+  const verifyButton = document.getElementById('evaluation-verify-btn');
+  const reloadButton = document.getElementById('evaluation-reload-ref-btn');
+
+  if (codeInput) codeInput.disabled = isLoading;
+  if (verifyButton) verifyButton.disabled = isLoading || !state.refs;
+  if (reloadButton) {
+    reloadButton.disabled = isLoading;
+    reloadButton.setAttribute('aria-busy', String(isLoading));
+    reloadButton.innerHTML = isLoading
+      ? '<i class="fa-solid fa-spinner fa-spin"></i> กำลังโหลด...'
+      : '<i class="fa-solid fa-rotate-right"></i> รีโหลดชีต';
+  }
+}
+
+function setEvaluationLoadStatus(status) {
+  const panel = document.getElementById('evaluation-load-status');
+  const startPanel = document.getElementById('evaluation-start-panel');
+  if (!panel) return;
+
+  if (startPanel) {
+    startPanel.style.display = status === 'ready' ? 'block' : 'none';
+  }
+
+  const statusConfig = {
+    loading: {
+      icon: 'fa-spinner fa-spin',
+      title: 'กำลังโหลดข้อมูลจาก Google Sheets',
+      detail: 'กรุณารอสักครู่ ระบบกำลังเตรียมรายชื่อและหัวข้อการประเมิน',
+    },
+    ready: {
+      icon: 'fa-circle-check',
+      title: 'โหลดข้อมูลพร้อมใช้งานแล้ว',
+      detail: `พบผู้ประเมิน ${state.refs?.evaluators?.length || 0} คน • ผู้ถูกประเมิน ${state.refs?.employees?.length || 0} คน • รอบ ${state.selectedCycle}`,
+    },
+    error: {
+      icon: 'fa-circle-exclamation',
+      title: 'โหลดข้อมูลไม่สำเร็จ',
+      detail: 'กดปุ่ม “รีโหลดชีต” เพื่อลองใหม่อีกครั้ง',
+    },
+  };
+  const config = statusConfig[status] || statusConfig.loading;
+
+  panel.className = `evaluation-load-status is-${status}`;
+  panel.setAttribute('aria-busy', String(status === 'loading'));
+  panel.innerHTML = `
+    <span class="evaluation-load-status-icon"><i class="fa-solid ${config.icon}"></i></span>
+    <div>
+      <strong>${escapeHTML(config.title)}</strong>
+      <span>${escapeHTML(config.detail)}</span>
+    </div>
+  `;
+}
+
+async function loadReferenceData({ silent = true, forceRefresh = false } = {}) {
   if (state.loading) return;
   state.loading = true;
+  setEvaluationControlsLoading(true);
+  setEvaluationLoadStatus('loading');
 
   try {
-    state.refs = await loadEvaluationReferenceData();
+    state.refs = await loadEvaluationReferenceData({ forceRefresh });
     state.selectedCycle = state.selectedCycle || state.refs.cycle;
     const cycleInput = document.getElementById('evaluation-cycle-input');
     if (cycleInput) cycleInput.value = state.selectedCycle;
@@ -183,15 +250,18 @@ async function loadReferenceData({ silent = true } = {}) {
     syncReportButtonVisibility();
     refreshAssignments();
     renderEvaluatorPanel();
+    setEvaluationLoadStatus('ready');
 
     if (!silent) {
       showToast('รีโหลดข้อมูลจาก Google Sheets แล้ว', 'success');
     }
   } catch (error) {
     console.error('loadReferenceData failed:', error);
+    setEvaluationLoadStatus('error');
     showToast(`โหลดข้อมูลอ้างอิงไม่สำเร็จ: ${error.message}`, 'error');
   } finally {
     state.loading = false;
+    setEvaluationControlsLoading(false);
   }
 }
 
