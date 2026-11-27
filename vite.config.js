@@ -34,6 +34,7 @@ const rootDir = process.cwd()
 const reportHtmlInputs = collectHtmlInputs(resolve(rootDir, 'reports'))
 const buildInputs = [
   resolve(rootDir, 'index.html'),
+  resolve(rootDir, 'christmas-2028-preview.html'),
   resolve(rootDir, 'labour-grievance.html'),
   ...reportHtmlInputs,
 ]

@@ -1,0 +1,26 @@
+/* Screen-only seasonal surround. Printed document content remains unchanged. */
+body[data-theme="christmas-2028"] {
+  --report-background: #0b1220;
+  --report-overlay: radial-gradient(circle at 82% 0%, rgba(255,194,105,.16), transparent 42%);
+  --report-button: #b72c3d;
+  --report-button-hover: #8f2030;
+  --report-button-ink: #fff;
+  --report-button-line: #842a32;
+  --report-paper: #fff;
+  --report-paper-frame: 0 0 0 1px #8d5d68, 0 0 0 5px rgba(255,240,235,.08), 0 22px 56px rgba(0,0,0,.4);
+  --report-value: #8d343c;
+  --report-loading: #111827;
+  --report-loading-ink: #fff;
+  --report-spinner-track: #d6929a;
+  --report-spinner: #e2b8ac;
+}
+@media screen {
+  body[data-theme="christmas-2028"] .actions-bar {
+    padding: 10px 12px;
+    border: 1px solid #806b68;
+    border-radius: 12px;
+    background: radial-gradient(circle at 90% 0, rgba(255,191,102,.12), transparent 32%), #1a2030;
+    box-shadow: 0 12px 30px rgba(2,7,17,.32), 0 0 17px rgba(255,185,98,.08);
+  }
+  body[data-theme="christmas-2028"] .btn-print { border-radius: 9px; box-shadow: none; }
+}

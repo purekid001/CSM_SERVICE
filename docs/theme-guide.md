@@ -1,5 +1,11 @@
 # ระบบธีมของ CSM SERVICE
 
+## Christmas Day 2028
+
+ธีมที่เลือกใช้อยู่คือ `christmas-2028` โดยใช้พื้นหลังแดงเข้มและสีแดง ขาว เขียวเป็นสีเน้น ภาพ SVG ใน `assets/img/christmas-2028/` ใช้กับฉาก Login และการ์ด Home ทั้ง 3 ใบ เปิด `christmas-2028-preview.html` เพื่อดู Home, Login, ฟอร์มและ Modal ตัวอย่างโดยไม่ต้องเข้าสู่ระบบ สีหน้าแอปใช้ token ใน `assets/css/christmas-2028-theme.css` ร่วมกับ `theme-components.css` ส่วนรายงานที่เปิดแยกใช้ `assets/css/christmas-2028-report.css` สำหรับการแสดงบนหน้าจอเท่านั้น งานพิมพ์และข้อมูลรายงานยังคงเดิม
+
+ธีมนี้เปิดตามการเลือกใน `index.html` ทันทีผ่าน `ON_DEMAND_THEMES` ใน `theme-schedule.js` ไม่ต้องรอถึงวันที่ 25 ธันวาคม 2028 ใช้ `?theme-preview=default` หรือ `?theme-preview=loy-krathong` เพื่อตรวจธีมอื่นชั่วคราว เอฟเฟกต์หิมะหยุดเมื่อเปิดการตั้งค่าลดการเคลื่อนไหว หน้า `hr-evaluation`, `hr-evaluation-report` และ `labour-grievance` ไม่รับธีมนี้
+
 โครงสร้างธีมแบ่งเป็น 3 ส่วน:
 
 1. `assets/css/theme-components.css` กำหนดรูปแบบร่วมของเมนู การ์ด ฟอร์ม ปุ่ม ตาราง Modal หน้า Login และ Loader ผ่านตัวแปร `--theme-*` โดยไม่แตะหน้าที่ไม่มี `data-theme`.

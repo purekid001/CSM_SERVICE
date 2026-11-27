@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="192" viewBox="0 0 640 192" fill="none">
+  <defs>
+    <g id="flake" stroke="white" stroke-width="1.6" stroke-linecap="round">
+      <path d="M0-8V8M-8 0H8M-5.7-5.7 5.7 5.7M5.7-5.7-5.7 5.7"/>
+      <circle r="1.5" fill="white" stroke="none"/>
+    </g>
+  </defs>
+  <g opacity=".8">
+    <use href="#flake" transform="translate(31 29) scale(.8)"/>
+    <use href="#flake" transform="translate(119 126) scale(.65)"/>
+    <use href="#flake" transform="translate(208 57) scale(1.15)"/>
+    <use href="#flake" transform="translate(302 161) scale(.8)"/>
+    <use href="#flake" transform="translate(387 26) scale(.7)"/>
+    <use href="#flake" transform="translate(481 105) scale(1.05)"/>
+    <use href="#flake" transform="translate(581 44) scale(.75)"/>
+  </g>
+  <g fill="white" opacity=".65">
+    <circle cx="74" cy="88" r="2"/><circle cx="169" cy="17" r="1.5"/>
+    <circle cx="259" cy="114" r="2.2"/><circle cx="340" cy="75" r="1.6"/>
+    <circle cx="436" cy="172" r="2"/><circle cx="533" cy="13" r="2"/>
+    <circle cx="614" cy="148" r="1.7"/><circle cx="9" cy="176" r="1.5"/>
+    <circle cx="151" cy="169" r="1.5"/><circle cx="554" cy="143" r="1.4"/>
+  </g>
+</svg>

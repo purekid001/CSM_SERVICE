@@ -183,9 +183,12 @@ export function showAlert(title, message, icon = 'fa-circle-info', btnText = '�
     const overlay = document.createElement('div');
     overlay.className = 'modal-overlay';
     const safeIcon = sanitizeIcon(icon, 'fa-circle-info');
+    const mascotMood = /fa-(circle-xmark|triangle-exclamation|circle-exclamation|ban)/.test(safeIcon)
+      ? 'error'
+      : /fa-(inbox|magnifying-glass|search)/.test(safeIcon) ? 'empty' : 'happy';
 
     overlay.innerHTML = `
-      <div class="modal-card">
+      <div class="modal-card theme-alert theme-alert-${mascotMood}">
         <div class="modal-icon">
           <i class="fa-solid ${safeIcon}"></i>
         </div>
@@ -251,22 +254,25 @@ window.showToast = showToast;
 window.toggleWaves = () => {
   const waves = document.querySelector('.waves-container');
   const btn = document.querySelector('#toggle-waves-btn');
+  const effectName = document.body.dataset.theme === 'christmas-2028' ? 'หิมะ' : 'คลื่นพื้นหลัง';
   if (!waves) return;
   
   if (waves.style.display === 'none') {
     waves.style.display = 'block';
+    document.body.classList.remove('christmas-snow-disabled');
     localStorage.setItem('csm_waves_disabled', 'false');
     if (btn) {
       btn.style.color = 'var(--neutral-400)';
     }
-    showToast('เปิดคลื่นพื้นหลังแล้ว', 'success');
+    showToast(`เปิด${effectName}แล้ว`, 'success');
   } else {
     waves.style.display = 'none';
+    document.body.classList.add('christmas-snow-disabled');
     localStorage.setItem('csm_waves_disabled', 'true');
     if (btn) {
       btn.style.color = '#ef4444'; // สีแดงเมื่อปิด
     }
-    showToast('ปิดคลื่นพื้นหลังแล้ว', 'info');
+    showToast(`ปิด${effectName}แล้ว`, 'info');
   }
 };
 
@@ -275,6 +281,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (localStorage.getItem('csm_waves_disabled') === 'true') {
     const waves = document.querySelector('.waves-container');
     const btn = document.querySelector('#toggle-waves-btn');
+    document.body.classList.add('christmas-snow-disabled');
     if (waves) waves.style.display = 'none';
     if (btn) btn.style.color = '#ef4444';
   }

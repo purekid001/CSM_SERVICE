@@ -1,9 +1,10 @@
 import { applyScheduledTheme, DEFAULT_THEME } from './theme-schedule.js';
+import { installChristmasPointerTrail } from './christmas-pointer-trail.js';
 
 // index.html selects the requested theme. The schedule decides whether it is active today.
 // Pages in this set always use the original application design.
 export const REQUESTED_THEME = document.body.dataset.themeRequested || document.body.dataset.theme || DEFAULT_THEME;
-const THEME_PREVIEW_OPTIONS = new Set([DEFAULT_THEME, 'loy-krathong']);
+const THEME_PREVIEW_OPTIONS = new Set([DEFAULT_THEME, 'loy-krathong', 'christmas-2028']);
 const previewThemeParam = new URLSearchParams(window.location.search).get('theme-preview');
 export const PREVIEW_THEME = THEME_PREVIEW_OPTIONS.has(previewThemeParam) ? previewThemeParam : null;
 
@@ -25,6 +26,7 @@ export const ACTIVE_THEME = PREVIEW_THEME
 export const THEME_EXCLUDED_PAGES = new Set([
   'hr-evaluation',
   'hr-evaluation-report',
+  'labour-grievance',
 ]);
 
 const serviceImages = {
@@ -43,11 +45,17 @@ const serviceImages = {
     mobility: new URL('../img/loy-krathong/service-mobility-isometric-clean.png', import.meta.url).href,
     hr: new URL('../img/loy-krathong/service-hr-isometric.png', import.meta.url).href,
   },
+  'christmas-2028': {
+    engineering: new URL('../img/christmas-2028/service-engineering-christmas-2028-ice.png', import.meta.url).href,
+    mobility: new URL('../img/christmas-2028/service-mobility-christmas-2028-ice.png', import.meta.url).href,
+    hr: new URL('../img/christmas-2028/service-hr-christmas-2028-ice-fixed.png', import.meta.url).href,
+  },
 };
 
 const loginBackgrounds = {
   default: new URL('../img/login/mini-harbor.webp', import.meta.url).href,
   'loy-krathong': new URL('../img/loy-krathong/hero-water-v2.png', import.meta.url).href,
+  'christmas-2028': new URL('../img/christmas-2028/chibi-winter-scene.jpg', import.meta.url).href,
 };
 
 function applyThemeAssets() {
@@ -71,6 +79,7 @@ function mountThemePreviewSwitcher() {
     <div class="theme-preview-switcher__options" role="group" aria-label="เลือกธีมตัวอย่าง">
       <button type="button" data-preview-theme="default">มาตรฐาน</button>
       <button type="button" data-preview-theme="loy-krathong">ลอยกระทง</button>
+      <button type="button" data-preview-theme="christmas-2028">Christmas 2028</button>
     </div>
     <a href="${window.location.pathname}${window.location.hash}" title="กลับไปใช้โหมดตามกำหนดเวลา">อัตโนมัติ</a>
   `;
@@ -90,9 +99,23 @@ function mountThemePreviewSwitcher() {
 }
 
 mountThemePreviewSwitcher();
+installChristmasPointerTrail();
 
 export function getServiceImage(section) {
   return (serviceImages[ACTIVE_THEME] || serviceImages.default)[section];
+}
+
+function updateBackgroundEffectToggle(theme) {
+  const button = document.getElementById('toggle-waves-btn');
+  if (!button) return;
+  const snowy = theme === 'christmas-2028';
+  const title = snowy ? 'เปิด/ปิด หิมะพื้นหลัง' : 'เปิด/ปิด คลื่นพื้นหลัง';
+  button.title = title;
+  button.setAttribute('aria-label', title);
+  button.querySelector('i')?.classList.toggle('fa-water', !snowy);
+  button.querySelector('i')?.classList.toggle('fa-snowflake', snowy);
+  const label = button.querySelector('.top-nav-btn-text');
+  if (label) label.textContent = snowy ? 'หิมะ' : 'คลื่นพื้นหลัง';
 }
 
 export function applyThemeForPage(page) {
@@ -102,4 +125,7 @@ export function applyThemeForPage(page) {
   } else {
     delete document.body.dataset.theme;
   }
+  updateBackgroundEffectToggle(theme);
 }
+
+updateBackgroundEffectToggle(ACTIVE_THEME);

@@ -72,6 +72,10 @@
   background: #102f4e;
 }
 
+body[data-theme="christmas-2028"] .theme-preview-switcher { background: #21131d; border-color: #78515a; }
+body[data-theme="christmas-2028"] .theme-preview-switcher__options { background: #392632; }
+body[data-theme="christmas-2028"] .theme-preview-switcher button.is-active { background: #ca4353; border-color: #f2a5aa; color: #fff; }
+
 .theme-preview-switcher button:focus-visible,
 .theme-preview-switcher a:focus-visible {
   outline: 3px solid rgba(93, 173, 226, .55);
@@ -89,6 +93,13 @@
   .theme-preview-switcher__label {
     display: none;
   }
+
+  .theme-preview-switcher__options {
+    min-width: 0;
+    overflow-x: auto;
+  }
+
+  .theme-preview-switcher button { white-space: nowrap; }
 }
 
 @media (prefers-reduced-motion: reduce) {

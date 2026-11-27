@@ -6538,6 +6538,8 @@ textarea.form-control {
   margin-left: 5px;
   display: inline-block;
 }
+.emp-status-badge.is-active { background: #40c057; }
+.emp-status-badge.is-inactive { background: #fa5252; }
 
 .emp-level-row {
   display: flex;

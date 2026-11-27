@@ -1,4 +1,6 @@
 export const DEFAULT_THEME = 'default';
+// Explicitly selected long-running campaigns stay active until the requested theme changes.
+const ON_DEMAND_THEMES = new Set(['christmas-2028']);
 
 // Seasonal windows use explicit Bangkok offsets. Update this one list each year.
 export const THEME_SCHEDULES = Object.freeze({
@@ -15,7 +17,7 @@ function toTimestamp(value) {
 
 export function isThemeScheduled(theme, at = new Date()) {
   const schedule = THEME_SCHEDULES[theme];
-  if (!schedule) return theme === DEFAULT_THEME;
+  if (!schedule) return theme === DEFAULT_THEME || ON_DEMAND_THEMES.has(theme);
 
   const current = toTimestamp(at);
   const start = toTimestamp(schedule.start);

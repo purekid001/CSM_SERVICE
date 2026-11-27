@@ -12,7 +12,7 @@ function getFullName() {
 export function render() {
   // ตรวจสอบสถานะเพื่อทำสีป้าย (Badge)
   const isActive = sessionStorage.getItem('empActive') === 'true';
-  const statusColor = isActive ? '#40c057' : '#fa5252';
+  const statusClass = isActive ? 'is-active' : 'is-inactive';
   const statusText = isActive ? 'กำลังใช้งาน (Active)' : 'ระงับการใช้งาน (Inactive)';
   const fullName = getFullName();
   const employeeId = sessionStorage.getItem('empId') || '-';
@@ -24,7 +24,7 @@ export function render() {
 
   return `
     <div class="app-page app-page-tight">
-      <section class="page-hero page-hero-eng fade-in">
+      <section class="page-hero page-hero-eng emp-page-hero fade-in">
         <div class="page-hero-copy">
           <p class="page-hero-eyebrow">Account Profile</p>
           <h1 class="page-hero-title">${escapeHTML(fullName || '-')}</h1>
@@ -62,7 +62,7 @@ export function render() {
               <p><strong>แผนก:</strong> ${escapeHTML(department)}</p>
               <p><strong>อีเมล:</strong> ${escapeHTML(email)}</p>
               <p><strong>สถานะ:</strong> 
-                <span class="emp-status-badge" style="background: ${statusColor};">
+                <span class="emp-status-badge ${statusClass}">
                   ${escapeHTML(statusText)}
                 </span>
               </p>
