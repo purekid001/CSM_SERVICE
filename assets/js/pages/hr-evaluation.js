@@ -60,7 +60,15 @@ export function render() {
         </div>
       </div>
 
-      <section class="form-card fade-in evaluation-shell">
+      <div class="evaluation-load-status is-loading fade-in" id="evaluation-load-status" role="status" aria-live="polite" aria-busy="true">
+        <span class="evaluation-load-status-icon"><i class="fa-solid fa-spinner fa-spin"></i></span>
+        <div>
+          <strong>กำลังโหลดข้อมูลจาก Google Sheets</strong>
+          <span>กรุณารอสักครู่ ระบบกำลังเตรียมรายชื่อและหัวข้อการประเมิน</span>
+        </div>
+      </div>
+
+      <section class="form-card fade-in evaluation-shell" id="evaluation-start-panel" style="display:none;">
         <div class="evaluation-card-head">
           <div class="form-header">
             <div class="form-header-icon ops-header-icon ops-icon-ocean">
@@ -76,7 +84,7 @@ export function render() {
               <i class="fa-solid fa-chart-column"></i>
               Evaluation Report
             </button>
-            <button class="btn btn-secondary btn-compact" type="button" id="evaluation-reload-ref-btn">
+            <button class="btn btn-secondary btn-compact" type="button" id="evaluation-reload-ref-btn" disabled aria-busy="true">
               <i class="fa-solid fa-rotate-right"></i>
               รีโหลดชีต
             </button>
@@ -86,14 +94,14 @@ export function render() {
         <div class="evaluation-auth-grid">
           <div class="input-group">
             <label for="evaluation-code-input">รหัสเข้าประเมิน</label>
-            <input type="password" id="evaluation-code-input" class="form-control" placeholder="กรอกรหัสเข้าประเมิน" autocomplete="off">
+            <input type="password" id="evaluation-code-input" class="form-control" placeholder="กรอกรหัสเข้าประเมิน" autocomplete="off" disabled>
           </div>
           <div class="input-group">
             <label for="evaluation-cycle-input">รอบ / ปีประเมิน</label>
             <input type="text" id="evaluation-cycle-input" class="form-control" value="${escapeAttr(state.selectedCycle)}" placeholder="เช่น 2026/1" autocomplete="off" readonly aria-readonly="true">
           </div>
           <div class="evaluation-auth-actions">
-            <button class="btn btn-primary" type="button" id="evaluation-verify-btn">
+            <button class="btn btn-primary" type="button" id="evaluation-verify-btn" disabled>
               <i class="fa-solid fa-unlock-keyhole"></i>
               ยืนยันรหัส
             </button>
@@ -139,7 +147,9 @@ export function init() {
 
 function bindStaticEvents() {
   document.getElementById('evaluation-verify-btn')?.addEventListener('click', verifyEvaluationCode);
-  document.getElementById('evaluation-reload-ref-btn')?.addEventListener('click', () => loadReferenceData({ silent: false }));
+  document.getElementById('evaluation-reload-ref-btn')?.addEventListener('click', () => {
+    loadReferenceData({ silent: false, forceRefresh: true });
+  });
   document.getElementById('evaluation-open-report-btn')?.addEventListener('click', () => {
     if (typeof window.showPage === 'function') {
       window.showPage('hr-evaluation-report');
@@ -170,12 +180,69 @@ function syncReportButtonVisibility() {
   button.style.display = isPrivileged || isEvaluator ? 'inline-flex' : 'none';
 }
 
-async function loadReferenceData({ silent = true } = {}) {
+function setEvaluationControlsLoading(isLoading) {
+  const codeInput = document.getElementById('evaluation-code-input');
+  const verifyButton = document.getElementById('evaluation-verify-btn');
+  const reloadButton = document.getElementById('evaluation-reload-ref-btn');
+
+  if (codeInput) codeInput.disabled = isLoading;
+  if (verifyButton) verifyButton.disabled = isLoading || !state.refs;
+  if (reloadButton) {
+    reloadButton.disabled = isLoading;
+    reloadButton.setAttribute('aria-busy', String(isLoading));
+    reloadButton.innerHTML = isLoading
+      ? '<i class="fa-solid fa-spinner fa-spin"></i> กำลังโหลด...'
+      : '<i class="fa-solid fa-rotate-right"></i> รีโหลดชีต';
+  }
+}
+
+function setEvaluationLoadStatus(status) {
+  const panel = document.getElementById('evaluation-load-status');
+  const startPanel = document.getElementById('evaluation-start-panel');
+  if (!panel) return;
+
+  if (startPanel) {
+    startPanel.style.display = status === 'ready' ? 'block' : 'none';
+  }
+
+  const statusConfig = {
+    loading: {
+      icon: 'fa-spinner fa-spin',
+      title: 'กำลังโหลดข้อมูลจาก Google Sheets',
+      detail: 'กรุณารอสักครู่ ระบบกำลังเตรียมรายชื่อและหัวข้อการประเมิน',
+    },
+    ready: {
+      icon: 'fa-circle-check',
+      title: 'โหลดข้อมูลพร้อมใช้งานแล้ว',
+      detail: `พบผู้ประเมิน ${state.refs?.evaluators?.length || 0} คน • ผู้ถูกประเมิน ${state.refs?.employees?.length || 0} คน • รอบ ${state.selectedCycle}`,
+    },
+    error: {
+      icon: 'fa-circle-exclamation',
+      title: 'โหลดข้อมูลไม่สำเร็จ',
+      detail: 'กดปุ่ม “รีโหลดชีต” เพื่อลองใหม่อีกครั้ง',
+    },
+  };
+  const config = statusConfig[status] || statusConfig.loading;
+
+  panel.className = `evaluation-load-status is-${status}`;
+  panel.setAttribute('aria-busy', String(status === 'loading'));
+  panel.innerHTML = `
+    <span class="evaluation-load-status-icon"><i class="fa-solid ${config.icon}"></i></span>
+    <div>
+      <strong>${escapeHTML(config.title)}</strong>
+      <span>${escapeHTML(config.detail)}</span>
+    </div>
+  `;
+}
+
+async function loadReferenceData({ silent = true, forceRefresh = false } = {}) {
   if (state.loading) return;
   state.loading = true;
+  setEvaluationControlsLoading(true);
+  setEvaluationLoadStatus('loading');
 
   try {
-    state.refs = await loadEvaluationReferenceData();
+    state.refs = await loadEvaluationReferenceData({ forceRefresh });
     state.selectedCycle = state.selectedCycle || state.refs.cycle;
     const cycleInput = document.getElementById('evaluation-cycle-input');
     if (cycleInput) cycleInput.value = state.selectedCycle;
@@ -183,15 +250,18 @@ async function loadReferenceData({ silent = true } = {}) {
     syncReportButtonVisibility();
     refreshAssignments();
     renderEvaluatorPanel();
+    setEvaluationLoadStatus('ready');
 
     if (!silent) {
       showToast('รีโหลดข้อมูลจาก Google Sheets แล้ว', 'success');
     }
   } catch (error) {
     console.error('loadReferenceData failed:', error);
+    setEvaluationLoadStatus('error');
     showToast(`โหลดข้อมูลอ้างอิงไม่สำเร็จ: ${error.message}`, 'error');
   } finally {
     state.loading = false;
+    setEvaluationControlsLoading(false);
   }
 }
 
@@ -429,7 +499,7 @@ function renderFormPanel() {
 
   const existingEntries = new Map(
     (Array.isArray(employee.existingResult?.entries) ? employee.existingResult.entries : [])
-      .map(entry => [String(entry.key), entry])
+      .map(entry => [String(entry.key).trim(), entry])
   );
 
   const groupedTopics = groupTopicsBySection(state.refs.topics);
@@ -452,13 +522,15 @@ function renderFormPanel() {
         <p>กรอกคะแนนทุกหัวข้อจาก 1 ถึง 5 คะแนน ระบบจะคำนวณคะแนนถ่วงน้ำหนักอัตโนมัติ</p>
       </div>
       <div class="evaluation-score-preview" id="evaluation-score-preview">
-        <span>คะแนนรวม</span>
-        <strong>-</strong>
-        <small>ตอบแล้ว 0 / ${state.refs.topics.length} ข้อ</small>
+        ${renderScorePreviewMarkup(null, {
+          answered: 0,
+          totalTopics: state.refs.topics.length,
+        })}
       </div>
     </div>
 
     ${groupedTopics.map(group => `
+      ${normalizeKey(group.section) === 'ผลสัมฤทธิ์ของงาน' ? renderEvaluationInstructionNotice() : ''}
       <section class="evaluation-topic-group">
         <div class="evaluation-topic-group-head">
           <h4>${escapeHTML(group.section)}</h4>
@@ -466,7 +538,7 @@ function renderFormPanel() {
         </div>
         <div class="evaluation-topic-list">
           ${group.items.map(topic => {
-            const existing = existingEntries.get(topic.key);
+            const existing = existingEntries.get(String(topic.key).trim());
             const selectedScore = Number(existing?.score || 0);
             return `
               <div class="evaluation-topic-item">
@@ -494,6 +566,9 @@ function renderFormPanel() {
                         <span class="evaluation-score-value">${option.value}</span>
                       </button>
                     `).join('')}
+                  </div>
+                  <div class="evaluation-topic-weight-preview" id="evaluation-weight-preview-${escapeAttr(topic.key)}">
+                    ${renderTopicWeightPreview(topic, selectedScore)}
                   </div>
                 </div>
               </div>
@@ -536,12 +611,53 @@ function renderFormPanel() {
         item.setAttribute('aria-pressed', isActive ? 'true' : 'false');
       });
 
+      updateTopicWeightPreview(topicKey, Number(score || 0));
       updateScorePreview();
     });
   });
   panel.querySelector('#evaluation-submit-btn')?.addEventListener('click', submitEvaluation);
 
   updateScorePreview();
+}
+
+function renderEvaluationInstructionNotice() {
+  return `
+    <div class="booking-notice">
+      <div class="booking-notice-header">
+        <i class="fa-solid fa-circle-info"></i>
+        <h4>ขั้นตอนการประเมิน ก่อนการประเมินทุกครั้ง</h4>
+      </div>
+      <ul class="booking-notice-list">
+        <li>
+          เกณฑ์การให้คะแนน แบ่งออกเป็น 2 ส่วน
+          <ul class="booking-notice-list">
+            <li>ข้อที่ 1-3 เป็นการประเมินประสิทธิภาพการทำงาน</li>
+            <li>ข้อที่ 4-12 เป็นการประเมินทักษะการทำงานร่วมกันกับผู้อื่น</li>
+          </ul>
+        </li>
+        <li>
+          เกณฑ์การลงคะแนน แบ่งออกเป็น 5 ระดับ ใช้สำหรับการประเมิน ข้อที่ 1-3
+          <ul class="booking-notice-list">
+            <li>5 คะแนน ปฏิบัติได้ดีกว่าเป้าหมายเกิน 25%</li>
+            <li>4 คะแนน ปฏิบัติได้ดีกว่าเป้าหมาย แต่ไม่เกิน 25%</li>
+            <li>3 คะแนน ปฏิบัติได้ตามเป้าหมาย</li>
+            <li>2 คะแนน ปฏิบัติไม่ได้ตามเป้าหมาย แต่ไม่เกิน 25%</li>
+            <li>1 คะแนน ปฏิบัติไม่ได้ตามเป้าหมายเกิน 25%</li>
+          </ul>
+        </li>
+        <li>
+          เกณฑ์การลงคะแนน แบ่งออกเป็น 5 ระดับ ใช้สำหรับการประเมิน ข้อที่ 4-12
+          <ul class="booking-notice-list">
+            <li>5 คะแนน อยู่ในระดับที่ดีเลิศจนเป็นแบบอย่างได้ชัดเจน</li>
+            <li>4 คะแนน อยู่ในระดับที่ยอมรับได้เป็นอย่างดี</li>
+            <li>3 คะแนน อยู่ในระดับที่ยอมรับได้</li>
+            <li>2 คะแนน อยู่ในระดับที่มีปัญหา</li>
+            <li>1 คะแนน อยู่ในระดับที่มีปัญหาเป็นอย่างยิ่ง</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  `;
 }
 
 function groupTopicsBySection(topics) {
@@ -594,11 +710,52 @@ function updateScorePreview() {
     topics: state.refs.topics,
   });
 
-  preview.innerHTML = `
-    <span>คะแนนรวม</span>
-    <strong>${escapeHTML(draft.overallScore.toFixed(2))}</strong>
-    <small>ตอบแล้ว ${escapeHTML(String(partial.answered))} / ${escapeHTML(String(state.refs.topics.length))} ข้อ</small>
+  preview.innerHTML = renderScorePreviewMarkup(draft, {
+    answered: partial.answered,
+    totalTopics: state.refs.topics.length,
+  });
+}
+
+function renderScorePreviewMarkup(draft, { answered = 0, totalTopics = 0 } = {}) {
+  const overallScore = Number(draft?.overallScore);
+  const weightedTotal = Number(draft?.weightedTotal);
+  const hasAnswers = answered > 0;
+
+  return `
+    <div class="evaluation-score-main">
+      <span>คะแนนรวม</span>
+      <strong>${hasAnswers && Number.isFinite(overallScore) ? escapeHTML(overallScore.toFixed(2)) : '–'}</strong>
+    </div>
+    <div class="evaluation-score-subtotal">
+      <span>คะแนนรวมถ่วงน้ำหนัก</span>
+      <strong>${hasAnswers && Number.isFinite(weightedTotal) ? escapeHTML(weightedTotal.toFixed(2)) : '–'}</strong>
+    </div>
+    <small>= ผลรวม ((คะแนนที่ได้ x Weight) / 100)</small>
+    <small>ตอบแล้ว ${escapeHTML(String(answered))} / ${escapeHTML(String(totalTopics))} ข้อ</small>
+    ${hasAnswers ? '' : '<small>เลือกคะแนน 1–5 ในหัวข้อด้านล่างเพื่อเริ่มคำนวณ</small>'}
   `;
+}
+
+function renderTopicWeightPreview(topic, selectedScore = 0) {
+  return escapeHTML(buildTopicWeightPreviewText(topic, selectedScore));
+}
+
+function buildTopicWeightPreviewText(topic, selectedScore = 0) {
+  const weight = Number(topic?.weight || 0);
+  const hasSelectedScore = Number(selectedScore) > 0;
+  const score = hasSelectedScore ? Number(selectedScore) : 5;
+  const weightedScore = (score * weight) / 100;
+  const prefix = hasSelectedScore ? 'คะแนนถ่วงน้ำหนัก' : 'ตัวอย่าง';
+
+  return `${prefix}: (${score} x ${weight}) / 100 = ${weightedScore.toFixed(2)}`;
+}
+
+function updateTopicWeightPreview(topicKey, selectedScore = 0) {
+  const preview = document.getElementById(`evaluation-weight-preview-${topicKey}`);
+  const topic = state.refs?.topics?.find(item => String(item.key) === String(topicKey));
+  if (!preview || !topic) return;
+
+  preview.textContent = buildTopicWeightPreviewText(topic, selectedScore);
 }
 
 function renderAiAnalysisContent(analysis) {
@@ -635,7 +792,13 @@ function renderAiAnalysisContent(analysis) {
     `;
   }
 
-  if (status === 'skipped_limit' || status === 'skipped_error' || status === 'skipped_empty') {
+  if (
+    status === 'skipped_limit'
+    || status === 'skipped_error'
+    || status === 'skipped_empty'
+    || status === 'skipped_no_key'
+    || status === 'skipped_disabled'
+  ) {
     return `
       <div class="evaluation-ai-head">
         <div>
@@ -678,6 +841,7 @@ function updateAiAnalysisPreview(analysis) {
 
 function renderAiModalBody({ employee, record, aiAnalysis }) {
   const score = Number(record?.overallScore || 0).toFixed(2);
+  const weightedTotal = Number(record?.weightedTotal || 0).toFixed(2);
   const comment = String(record?.comment || '').trim();
   const analysis = String(aiAnalysis?.analysis || '').trim();
   const status = normalizeKey(aiAnalysis?.analysisStatus);
@@ -702,6 +866,7 @@ function renderAiModalBody({ employee, record, aiAnalysis }) {
         <div class="evaluation-ai-modal-item">
           <span>คะแนนรวม</span>
           <strong>${escapeHTML(score)}</strong>
+          <small>คะแนนรวมถ่วงน้ำหนัก ${escapeHTML(weightedTotal)}</small>
         </div>
       </div>
       <div class="evaluation-ai-modal-block">
@@ -808,7 +973,7 @@ async function submitEvaluation() {
       headers: state.refs.resultHeaders,
     });
 
-    const synced = await waitForEvaluationResultSync(record.id).catch(error => {
+    const synced = await waitForEvaluationResultSync(record).catch(error => {
       console.warn('waitForEvaluationResultSync failed:', error);
       return false;
     });

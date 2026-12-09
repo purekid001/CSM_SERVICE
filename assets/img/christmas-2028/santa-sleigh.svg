@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-label="Santa Claus riding a sleigh pulled by two reindeer">
+  <defs>
+    <linearGradient id="sleigh" x2="0" y2="1"><stop stop-color="#e95761"/><stop offset="1" stop-color="#a8263d"/></linearGradient>
+    <linearGradient id="coat" x2="0" y2="1"><stop stop-color="#f16a6b"/><stop offset="1" stop-color="#bb2e41"/></linearGradient>
+    <g id="deer" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 129q-25-9-31-31m-1 18-12-3" fill="none" stroke="#d2a478" stroke-width="9"/>
+      <ellipse cx="74" cy="129" rx="72" ry="33" fill="#ba805c" stroke="#f0c59a" stroke-width="5"/>
+      <path d="M120 132q15-18 18-47 4-28 25-27l16 18q-22 26-18 65Z" fill="#b27753" stroke="#f0c59a" stroke-width="5"/>
+      <ellipse cx="175" cy="75" rx="29" ry="19" fill="#c28b66" stroke="#f0c59a" stroke-width="5"/>
+      <path d="m153 62-7-15q-14-4-16 9m55 4 8-15q15-4 16 9" fill="#c28b66" stroke="#f0c59a" stroke-width="5"/>
+      <path d="M161 56q-11-18-8-48m1 28-20-19m20 5 11-18m25 51q11-18 8-48m-1 27 19-18m-18 4-11-18" fill="none" stroke="#eac9a2" stroke-width="8"/>
+      <path d="M36 150 22 209l-16 13m61-62-4 48 17 13m29-67 16 48-10 17m30-69 24 48 16 7" fill="none" stroke="#d9a47b" stroke-width="12"/>
+      <path d="m5 222 20 2m37-3 22 2m28-2 18-3m52-8 18 9" fill="none" stroke="#f6e3cf" stroke-width="8"/>
+      <path d="M115 104q21 6 40 6" fill="none" stroke="#f2dfc4" stroke-width="8"/>
+      <circle cx="184" cy="73" r="3" fill="#2d1d24"/><circle cx="201" cy="78" r="7" fill="#e34550"/>
+      <path d="M130 113q23 11 42-2" fill="none" stroke="#823d3a" stroke-width="4"/>
+      <circle cx="143" cy="114" r="5" fill="#efd8b5"/>
+    </g>
+  </defs>
+  <g fill="#fff8ee" opacity=".78"><circle cx="31" cy="57" r="3"/><circle cx="90" cy="16" r="2"/><circle cx="404" cy="33" r="2.5"/><circle cx="535" cy="76" r="2"/><circle cx="775" cy="29" r="3"/><circle cx="1025" cy="34" r="2"/><circle cx="1159" cy="107" r="2.5"/><circle cx="64" cy="267" r="2"/><circle cx="506" cy="276" r="2"/><circle cx="1076" cy="282" r="3"/></g>
+  <path d="M447 207q91-57 191-73m-193 74q240-76 420-97" fill="none" stroke="#f4e1c5" stroke-width="4" opacity=".86"/>
+  <g transform="translate(604 40) scale(.86)"><use href="#deer"/></g>
+  <g transform="translate(842 18) scale(.93)"><use href="#deer"/></g>
+  <g transform="translate(88 10)">
+    <path d="M31 151q-9-57 36-66 54-9 80 39l-18 91H60Z" fill="#316548" stroke="#b7d6b9" stroke-width="5"/>
+    <path d="m66 87 20-37 25 41m-4 12 22-32 26 57" fill="none" stroke="#f6ead5" stroke-width="8"/>
+    <circle cx="91" cy="125" r="5" fill="#efc27a"/><circle cx="123" cy="148" r="5" fill="#e65a60"/>
+    <path d="M168 197q-1-65 39-80 53-21 78 22l-18 91h-93Z" fill="url(#coat)" stroke="#f4e4d7" stroke-width="7"/>
+    <path d="M190 152q-17 29-38 36m112-30q24 20 40 18" fill="none" stroke="#bd3345" stroke-width="22"/>
+    <path d="M190 152q-17 29-38 36m112-30q24 20 40 18" fill="none" stroke="#fff0e1" stroke-width="7" stroke-dasharray="2 55"/>
+    <circle cx="215" cy="94" r="37" fill="#f5c5a8"/>
+    <path d="M181 91q32-25 66-3l-6 22q-4 26-27 35-24-7-29-32Z" fill="#fff5e8"/>
+    <path d="M178 70q19-65 68-47l-1 46Z" fill="#d83c4b" stroke="#fff2e7" stroke-width="7"/>
+    <circle cx="250" cy="22" r="11" fill="#fff2e7"/>
+    <path d="M193 88q20-10 43-3" fill="none" stroke="#fff6ee" stroke-width="8"/>
+    <circle cx="204" cy="95" r="2.5" fill="#53343c"/><circle cx="226" cy="95" r="2.5" fill="#53343c"/><ellipse cx="215" cy="108" rx="5" ry="4" fill="#da806e"/>
+    <path d="M86 229h302q7 0 16-10l34-41q-2 68-52 84H99q-33-6-38-36Z" fill="url(#sleigh)" stroke="#f7d8bf" stroke-width="7"/>
+    <path d="M129 226h197m-174 15h140" fill="none" stroke="#f4ccad" stroke-width="5" opacity=".6"/>
+    <path d="M39 266q8 32 53 35h300q44 0 64-37M96 262l11 29m251-29-7 29" fill="none" stroke="#f3d9b4" stroke-width="9" stroke-linecap="round"/>
+    <path d="M28 306h428" fill="none" stroke="#fff1d9" stroke-width="5" stroke-linecap="round" opacity=".83"/>
+  </g>
+</svg>

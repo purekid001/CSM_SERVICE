@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ตัวอย่างกรอบและเอฟเฟกต์ Halloween | CSM SERVICE</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/home-dock.css">
+  <link rel="stylesheet" href="../assets/css/theme-components.css">
+  <link rel="stylesheet" href="../assets/css/halloween-theme.css">
+  <style>
+    #dashboard-layout { min-height: 100vh; }
+    #dashboard-layout .main-content { width: 100%; min-height: 100vh; }
+    .content-body { max-width: 1180px; margin: auto; padding: 40px 24px 80px; }
+    .frame-preview-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+    .frame-preview-grid .form-card { margin: 0; }
+    @media (max-width: 700px) { .frame-preview-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body data-theme="halloween">
+  <div id="dashboard-layout">
+    <main class="main-content">
+      <header class="top-nav">
+        <div class="top-nav-context">
+          <span class="top-nav-eyebrow">Internal Service Platform</span>
+          <div class="user-display"><span>ผู้ใช้งาน</span><span>ตัวอย่างผู้ใช้งาน</span></div>
+        </div>
+      </header>
+      <div class="content-body">
+        <div class="app-page">
+          <section class="page-hero page-hero-eng">
+            <div class="page-hero-copy">
+              <p class="page-hero-eyebrow">Engineering Workflow</p>
+              <h1 class="page-hero-title">กรอบของหน้าภายใน</h1>
+              <p class="page-hero-subtitle">ตัวอย่างกรอบหน้าแบบฟอร์ม รายงาน และข้อมูลย่อย</p>
+            </div>
+          </section>
+          <div class="frame-preview-grid">
+            <section class="form-card">
+              <div class="form-header"><div class="form-header-text"><h2>แบบฟอร์มแจ้งซ่อม</h2><p>กรอบหลักของหน้า</p></div></div>
+              <div class="booking-notice">
+                <div class="booking-notice-header"><i>✦</i><h4>ข้อมูลที่ควรตรวจสอบ</h4></div>
+                <ul class="booking-notice-list"><li>กรอบแจ้งข้อมูลใช้สีอุ่นและตัวอักษรเข้ม</li><li>สีขอบชั้นในเบากว่ากรอบหลัก</li></ul>
+              </div>
+              <div class="form-group"><label>รายละเอียด</label><input class="form-control" placeholder="กรอกข้อมูลตัวอย่าง"></div>
+            </section>
+            <section class="form-card report-panel">
+              <div class="report-card-header"><h3>รายงาน</h3><p>กรอบหลักของข้อมูล</p></div>
+              <div class="doc-links-summary">
+                <div class="doc-links-stat"><strong>18</strong><span>รายการทั้งหมด</span></div>
+                <div class="doc-links-stat"><strong>04</strong><span>รอตรวจสอบ</span></div>
+              </div>
+              <div class="table-wrapper" style="margin-top:16px;padding:18px">พื้นที่ตารางและรายละเอียดภายใน</div>
+            </section>
+          </div>
+        </div>
+        <div class="home-dock" style="margin-top:42px">
+          <section class="dock-greeting" aria-label="ตัวอย่างกรอบหน้า Home">
+            <h1>กรอบการ์ดหน้า Home</h1>
+            <div class="dock-user-meta"><span>ตัวอย่างกรอบการ์ดบริการทั้ง 3 ฝ่าย</span></div>
+          </section>
+          <section class="dock-services" aria-label="ตัวอย่างการ์ดบริการ">
+            <article class="dock-service dock-service-engineering">
+              <header class="dock-service-heading"><span class="dock-service-icon">✦</span><div><h2>Engineering</h2><p>งานซ่อมบำรุง</p></div></header>
+              <div class="dock-art"><img src="../assets/img/halloween/service-dock-maintenance-halloween.jpg" alt=""></div>
+              <div class="dock-actions"><button type="button" class="dock-action">แจ้งซ่อม</button><button type="button" class="dock-action">ติดตามงานซ่อม</button><button type="button" class="dock-action">เอกสาร EN</button></div>
+            </article>
+            <article class="dock-service dock-service-mobility">
+              <header class="dock-service-heading"><span class="dock-service-icon">✦</span><div><h2>Mobility</h2><p>บริการยานพาหนะ</p></div></header>
+              <div class="dock-art"><img src="../assets/img/halloween/service-dock-mobility-halloween.jpg" alt=""></div>
+              <div class="dock-actions"><button type="button" class="dock-action">จองรถ</button><button type="button" class="dock-action">รถรับ-ส่ง</button><button type="button" class="dock-action">ติดตามงานรถ</button></div>
+            </article>
+            <article class="dock-service dock-service-hr">
+              <header class="dock-service-heading"><span class="dock-service-icon">✦</span><div><h2>Human Resources</h2><p>ดูแลบุคลากร</p></div></header>
+              <div class="dock-art"><img src="../assets/img/halloween/service-dock-hr-halloween.jpg" alt=""></div>
+              <div class="dock-actions"><button type="button" class="dock-action">Evaluation</button><button type="button" class="dock-action">เอกสาร HR</button></div>
+            </article>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

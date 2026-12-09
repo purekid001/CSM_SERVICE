@@ -1,0 +1,16 @@
+/* Halloween palette for the shared printable-report screen layout. */
+:root {
+  --report-background: #17111f url('../img/halloween/harbor-night.png') center top / cover fixed;
+  --report-overlay: rgba(17, 9, 25, .76);
+  --report-button: #ffac5e;
+  --report-button-hover: #ffc184;
+  --report-button-ink: #2b1b2c;
+  --report-button-line: #e4914d;
+  --report-paper: #fffaf4;
+  --report-paper-frame: 0 0 0 2px #dca16c, 0 0 0 6px rgba(255, 172, 94, .13), 0 12px 28px rgba(12, 6, 19, .25);
+  --report-value: #93521f;
+  --report-loading: #1b1425;
+  --report-loading-ink: #fff2e7;
+  --report-spinner-track: #5a465f;
+  --report-spinner: #ffac5e;
+}

@@ -5,6 +5,7 @@
  */
 import { showToast } from './ui.js';
 import { canAccessPage } from './utils.js';
+import { applyThemeForPage } from './theme.js';
 import * as home from './pages/home.js';
 import * as employee from './pages/employee.js';
 import * as engRequest from './pages/eng-request.js';
@@ -15,10 +16,15 @@ import * as engReport from './pages/eng-report.js';
 import * as hrCar from './pages/hr-car.js';
 import * as hrShuttle from './pages/hr-shuttle.js';
 import * as hrBookingList from './pages/hr-booking-list.js';
+import * as hrShiftSwap from './pages/hr-shift-swap.js';
+import * as hrShiftChange from './pages/hr-shift-change.js';
 import * as hrShuttleGroup from './pages/hr-shuttle-group.js';
 import * as hrReport from './pages/hr-report.js';
 import * as hrDoc from './pages/hr-doc.js';
+import * as hrEvaluation from './pages/hr-evaluation.js';
+import * as hrEvaluationReport from './pages/hr-evaluation-report.js';
 import * as backup from './pages/backup.js';
+import * as adminAccess from './pages/admin-access.js';
 
 // แมปชื่อหน้ากับ module
 const pages = {
@@ -34,11 +40,16 @@ const pages = {
   'hr-car':          hrCar,
   'hr-shuttle':      hrShuttle,
   'hr-list':         hrBookingList,
+  'hr-shift-swap':   hrShiftSwap,
+  'hr-shift-change': hrShiftChange,
   'hr-doc':          hrDoc,
   'hr-report':       hrReport,
   'hr-shuttle-group': hrShuttleGroup,
+  'hr-evaluation':   hrEvaluation,
+  'hr-evaluation-report': hrEvaluationReport,
 
   // Admin Routes
+  'admin-access':    adminAccess,
   'admin-backup':    backup,
 };
 
@@ -56,6 +67,8 @@ function renderPage(page, { syncHash = true, notifyOnDeny = false } = {}) {
     return;
   }
 
+  applyThemeForPage(targetPage);
+
   // 1. จัดการสถานะ Active: ลบจากทุกปุ่ม แล้วใส่ให้ปุ่มที่ถูกกด
   document.querySelectorAll('.menu-item').forEach(btn => btn.classList.remove('active'));
 
@@ -67,8 +80,8 @@ function renderPage(page, { syncHash = true, notifyOnDeny = false } = {}) {
   if (activeBtn) {
     const dropdownGroup = activeBtn.closest('.dropdown-group');
     if (dropdownGroup) {
-      const container = dropdownGroup.querySelector('.dropdown-container');
-      if (container) container.style.display = 'block';
+      dropdownGroup.classList.add('show');
+      dropdownGroup.querySelector('.dropdown-btn')?.setAttribute('aria-expanded', 'true');
     }
   }
 

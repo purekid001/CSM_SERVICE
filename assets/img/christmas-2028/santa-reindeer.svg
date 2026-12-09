@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" role="img" aria-label="Santa Claus and a reindeer in the snow">
+  <defs>
+    <linearGradient id="coat" x1="0" x2="1" y2="1"><stop stop-color="#df4650"/><stop offset="1" stop-color="#a82d3b"/></linearGradient>
+    <linearGradient id="fur" x1="0" x2="1" y2="1"><stop stop-color="#c88b62"/><stop offset="1" stop-color="#925d43"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#350e1a" flood-opacity=".25"/></filter>
+  </defs>
+  <ellipse cx="461" cy="570" rx="386" ry="35" fill="#fff" opacity=".22"/>
+  <g fill="#fff" opacity=".85"><circle cx="46" cy="260" r="5"/><circle cx="184" cy="105" r="4"/><circle cx="401" cy="77" r="6"/><circle cx="550" cy="211" r="4"/><circle cx="814" cy="68" r="5"/><circle cx="841" cy="317" r="4"/></g>
+  <!-- Reindeer: branching antlers, warm coat, white chest and red nose. -->
+  <g filter="url(#shadow)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M594 247q-38-44-36-116m8 56-39-43m36 14-3-60m57 145q43-50 46-121m-22 70 47-43m-32 3 12-68" fill="none" stroke="#eed0a1" stroke-width="18"/>
+    <path d="M576 221q-30-27-53-5l35 42m70-38q33-30 53-8l-33 44" fill="#a66b4b" stroke="#f2d3ac" stroke-width="8"/>
+    <path d="M456 365q-22-27-51-29 5 47 53 60" fill="#a46d4f" stroke="#f0c79a" stroke-width="6"/>
+    <path d="M480 327q92-61 196-8 64 32 64 99l-4 72H489q-53-31-53-90 0-45 44-73Z" fill="url(#fur)" stroke="#e8b98e" stroke-width="8"/>
+    <path d="M511 467q20 34 55 29l-10 64h-47Zm162 15q22 23 54 9l-6 69h-48Z" fill="#9c6547" stroke="#e8b98e" stroke-width="7"/>
+    <path d="M505 554h57m112 0h50" stroke="#3e3330" stroke-width="13"/>
+    <path d="M558 324q-18-65 13-104 25-28 65-6 57 31 58 92l-12 77h-97Z" fill="url(#fur)" stroke="#e8b98e" stroke-width="8"/>
+    <path d="M581 312q29 8 75-4 14 44-2 73-13 23-48 11-32-13-25-80Z" fill="#f6e7ce"/>
+    <path d="M558 346q22 74 81 80" fill="none" stroke="#f7e9d3" stroke-width="22"/>
+    <ellipse cx="651" cy="310" rx="35" ry="28" fill="#f5ddbb"/>
+    <circle cx="677" cy="301" r="15" fill="#cc3946"/><circle cx="681" cy="296" r="4" fill="#fff"/>
+    <circle cx="625" cy="264" r="7" fill="#2f2d2a"/><circle cx="623" cy="262" r="2" fill="#fff"/>
+    <path d="M601 340q15 12 32 2" fill="none" stroke="#7d4d3d" stroke-width="5"/>
+    <path d="M561 344q35 24 88 8" fill="none" stroke="#237157" stroke-width="23"/>
+    <path d="m580 356-4 64 33-9 3-49" fill="#237157" stroke="#d3efdc" stroke-width="5"/>
+  </g>
+  <!-- Santa: broad white beard, round red suit and generous cap. -->
+  <g filter="url(#shadow)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M180 331q-60-55-18-113 44-47 92 5l25 126Z" fill="#23654e" stroke="#b2d7bc" stroke-width="8"/>
+    <path d="M178 229q29-19 60-1" fill="none" stroke="#f2d2ae" stroke-width="12"/>
+    <path d="M238 472q-4 52-23 82h83l24-73m76-9q22 48 16 82h83q-25-45-23-80" fill="#2c3639" stroke="#f6e6dc" stroke-width="8"/>
+    <path d="M208 553h96m109 0h91" stroke="#fff7ed" stroke-width="16"/>
+    <path d="M222 310q59-45 160-29 77 9 97 83l22 112q-130 67-301 0l-11-88q-8-46 33-78Z" fill="url(#coat)" stroke="#f8e1cf" stroke-width="9"/>
+    <path d="M254 347q-20 45-17 115m183-126q27 46 35 121" fill="none" stroke="#fff6eb" stroke-width="28"/>
+    <path d="M198 464q148 43 303 0" fill="none" stroke="#fff6eb" stroke-width="26"/>
+    <path d="M223 482q141 36 254 1" fill="none" stroke="#3c3032" stroke-width="24"/>
+    <rect x="333" y="463" width="55" height="43" rx="6" fill="#f4ca8b" stroke="#fff2de" stroke-width="6"/>
+    <path d="M353 474h27" stroke="#513b35" stroke-width="8"/>
+    <path d="M223 321q-52 3-69 62l-12 63 59 14 43-89m214-53q44 12 65 76l14 44-58 21-47-85" fill="url(#coat)" stroke="#f8e1cf" stroke-width="8"/>
+    <path d="M146 438q20-14 59 4m270-4q34-17 64-3" fill="none" stroke="#fff6eb" stroke-width="18"/>
+    <ellipse cx="149" cy="453" rx="25" ry="27" fill="#2d3e3e" stroke="#f8e1cf" stroke-width="7"/>
+    <ellipse cx="540" cy="446" rx="25" ry="27" fill="#2d3e3e" stroke="#f8e1cf" stroke-width="7"/>
+    <ellipse cx="347" cy="228" rx="92" ry="88" fill="#ffe1c7" stroke="#f7e6d8" stroke-width="8"/>
+    <path d="M263 251q-13 83 41 117 45 39 96-2 41-42 27-116-12 42-50 28-21-12-32-10-28-4-44 15-18 10-38-32Z" fill="#fffaf0" stroke="#f1e9df" stroke-width="7"/>
+    <path d="M300 280q15 13 44-6 26 17 48 5" fill="none" stroke="#fffaf0" stroke-width="20"/>
+    <ellipse cx="347" cy="278" rx="18" ry="13" fill="#f2b8a4"/>
+    <circle cx="314" cy="235" r="6" fill="#3d3936"/><circle cx="380" cy="235" r="6" fill="#3d3936"/>
+    <path d="M328 307q18 17 38-1" fill="none" stroke="#bd7770" stroke-width="5"/>
+    <path d="M253 210q-9-112 94-127 78-8 95 95l-47 40q-44-32-142-8Z" fill="#b72c3d" stroke="#f8e1cf" stroke-width="8"/>
+    <path d="M259 197q61-31 137 9" fill="none" stroke="#fffaf0" stroke-width="29"/>
+    <path d="M430 165q27-31 43-17 19 17-2 41" fill="#b72c3d" stroke="#f8e1cf" stroke-width="7"/>
+    <circle cx="475" cy="185" r="24" fill="#fffaf0"/>
+  </g>
+  <g fill="#fff" opacity=".92"><circle cx="94" cy="525" r="6"/><circle cx="732" cy="519" r="5"/><circle cx="853" cy="478" r="8"/></g>
+</svg>

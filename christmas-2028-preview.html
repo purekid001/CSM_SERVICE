@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSM SERVICE | Christmas 2028 Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: dark; font-family: 'Noto Sans Thai', Inter, sans-serif; background: #160e17; color: #f6eeec; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; background: radial-gradient(circle at 90% 0, #442132, transparent 39%), #160e17; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #f17a82; outline-offset: 3px; }
+    .shell { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 100vh; }
+    aside { position: relative; background: #21131d; border-right: 1px solid #533640; padding: 24px 14px; }
+    aside::after { content: ''; position: absolute; inset: auto 0 0; height: 210px; pointer-events: none; opacity: .42; background: linear-gradient(#21131d, #21131d77 40%, #21131dcc), url('assets/img/christmas-2028/chibi-winter-scene.jpg') 77% bottom / cover no-repeat; }
+    aside > * { position: relative; z-index: 1; }
+    .brand { display: flex; gap: 12px; align-items: center; padding: 4px 8px 10px; }
+    .logo-crest { position: relative; display: grid; place-items: center; width: 59px; height: 59px; flex: none; padding: 5px; border: 2px solid transparent; border-radius: 14px; background: linear-gradient(145deg, #fffefa, #fff4e8) padding-box, linear-gradient(135deg, #ffe4a6, #b43d52 50%, #4c9275 78%, #ffcf86) border-box; box-shadow: 0 0 0 3px #642a38cc, 0 0 0 5px #ffcf8657, 0 0 22px #ffbf693b; animation: logo-glow 4.8s ease-in-out infinite alternate; }
+    .logo-crest::before { content: ''; position: absolute; inset: 3px; border: 1px solid #a2624247; border-radius: 9px; pointer-events: none; background: radial-gradient(circle at 9% 12%, #ffe6aa 0 1.5px, transparent 2.5px), radial-gradient(circle at 91% 88%, #7aaa91 0 1.5px, transparent 2.5px); }
+    .logo-crest::after { content: '❄'; position: absolute; top: -10px; right: -10px; display: grid; place-items: center; width: 22px; height: 22px; border: 1px solid #ffe0a8; border-radius: 50%; background: radial-gradient(circle at 35% 28%, #da6b72, #93283d 72%); color: #fff7e8; font-size: 15px; box-shadow: 0 0 0 2px #172035, 0 0 11px #ffd29299; }
+    .logo-crest > .christmas-logo-santa { position: absolute; left: -10px; bottom: -9px; z-index: 2; width: 30px; height: 30px; border: 2px solid #ffdc9d; border-radius: 50%; background: #45202c url('assets/img/christmas-2028/loader-chibi-santa-snowman.jpg') 32% 28% / 365% auto no-repeat; box-shadow: 0 0 0 2px #172035, 0 3px 9px #030712b3, 0 0 13px #ffc9799e; pointer-events: none; transform: rotate(-7deg); }
+    .brand img { width: 100%; height: 100%; object-fit: contain; }
+    .brand strong { display: block; letter-spacing: .035em; font: 800 16px Inter, sans-serif; }
+    .brand small { color: #cba6ad; font: 600 10px Inter, sans-serif; letter-spacing: .16em; }
+    nav { display: grid; gap: 7px; margin-top: 24px; }
+    nav button { position: relative; overflow: hidden; width: 100%; border: 0; border-radius: 10px; padding: 12px 14px; text-align: left; color: #f6e8e5; background: transparent; transition: background-color 220ms ease, color 220ms ease, box-shadow 220ms ease; }
+    nav button:hover { color: #fff9f3; background: #522c3d; box-shadow: inset 0 1px #ffecdc19, 0 0 10px #ee9c8324; }
+    nav button[aria-selected="true"] { background: #693044; border-left: 3px solid transparent; box-shadow: inset 0 1px #ffebd726, 0 0 14px #cf5a6633; }
+    nav button[aria-selected="true"]::before { content: ''; position: absolute; top: 7px; bottom: 7px; left: 0; width: 3px; border-radius: 3px; background: linear-gradient(#f8d69d, #c84957 48%, #f8d69d); box-shadow: 0 0 9px #f8d69d94; }
+    .aside-note { color: #cba6ad; font-size: 12px; line-height: 1.8; padding: 24px 10px; }
+    main { min-width: 0; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 76px; padding: 15px clamp(18px, 3vw, 42px); background: #231620; border-bottom: 1px solid #533640; }
+    header span { color: #f4c3c5; font-size: 12px; letter-spacing: .12em; }
+    header strong { display: block; font-size: 17px; }
+    .pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 13px; border: 1px solid #78515a; border-radius: 100px; color: #f8d4d1; font-size: 12px; white-space: nowrap; }
+    .pill::before { content: '✦'; color: #ffb9b8; }
+    .content { max-width: 1560px; margin: auto; padding: 28px clamp(18px, 3vw, 42px) 60px; }
+    .view[hidden], .modal[hidden] { display: none; }
+    .hero { position: relative; overflow: hidden; display: flex; align-items: center; min-height: 244px; border: 1px solid #965665; border-radius: 20px; padding: 36px; background: linear-gradient(90deg, #671a2de0, #671a2dad 55%, #1c122626), url('assets/img/christmas-2028/chibi-winter-scene.jpg') center top / cover no-repeat #671a2d; box-shadow: 0 18px 38px #09040a66; }
+    .hero-scene { position: absolute; top: 50%; right: 0; height: 220%; aspect-ratio: 1672 / 941; transform: translateY(-53%); pointer-events: none; background: url('assets/img/christmas-2028/chibi-winter-scene.jpg') center / cover no-repeat; -webkit-mask-image: linear-gradient(to right, transparent, #000 38%); mask-image: linear-gradient(to right, transparent, #000 38%); }
+    .hero-copy { position: relative; z-index: 1; }
+    .hero::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .48; background-image: radial-gradient(#fff 1.4px, transparent 2px), radial-gradient(#fff 1px, transparent 1.5px); background-size: 78px 72px, 125px 106px; background-position: 20px 10px, 60px 48px; animation: snow 30s linear infinite; }
+    .hero img { display: none; }
+    .hero-copy { position: relative; z-index: 1; max-width: 63%; }
+    .eyebrow { margin: 0 0 8px; color: #ffd1c9; font: 700 12px Inter, sans-serif; letter-spacing: .18em; }
+    h1 { font-size: clamp(26px, 2.7vw, 39px); line-height: 1.35; margin: 0 0 9px; }
+    h2 { font-size: 20px; margin: 0 0 8px; }
+    p { line-height: 1.75; }
+    .hero p:last-child { margin: 0; color: #f2d8d9; }
+    .section-title { margin: 28px 0 16px; font-size: 18px; }
+    .kpis, .cards { display: grid; gap: 16px; }
+    .kpis { grid-template-columns: repeat(4, 1fr); margin-top: 18px; }
+    .kpi, .card, .panel { border: 1px solid #69434e; border-radius: 18px; background: #2a1a25; box-shadow: 0 14px 28px #09040a40; }
+    .kpi { padding: 19px 21px; }
+    .kpi span { color: #cbb4b8; font-size: 13px; }
+    .kpi strong { display: block; font: 800 30px Inter, sans-serif; margin-top: 6px; }
+    .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .card { overflow: hidden; padding: 18px; border-top: 4px solid #ca4353; }
+    .card:nth-child(2) { border-top-color: #699e7c; background: #242f2b; }
+    .card:nth-child(3) { border-top-color: #df8f8a; }
+    .card h2 { min-height: 28px; padding-left: 38px; background-position: left center; background-size: 32px 28px; background-repeat: no-repeat; }
+    .card:nth-child(1) h2 { background-image: url('assets/img/christmas-2028/chibi-engineer.png'); }
+    .card:nth-child(2) h2 { background-image: url('assets/img/christmas-2028/chibi-mobility.png'); }
+    .card:nth-child(3) h2 { background-image: url('assets/img/christmas-2028/chibi-hr.png'); }
+    .card p { margin: 0 0 10px; color: #cbb4b8; font-size: 13px; }
+    .card-art { overflow: hidden; aspect-ratio: 3 / 2; border-radius: 12px; background: radial-gradient(ellipse at 50% 45%, #4a3447, #140e24 78%); }
+    .card-art img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .actions { display: grid; gap: 10px; margin-top: 16px; }
+    .actions button { display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 10px 14px; text-align: left; color: #fff7f3; background: linear-gradient(110deg, #593242, #392632); border: 1px solid #825460; border-radius: 13px; box-shadow: inset 0 1px #ffffff16, 0 4px 12px #0c050b20; font-weight: 600; }
+    .actions button::after { content: '›'; display: grid; place-items: center; width: 26px; height: 26px; flex: none; border-radius: 50%; color: #ffd5c8; background: #ffffff16; font-size: 21px; line-height: 1; }
+    .card:nth-child(2) .actions button { background: linear-gradient(110deg, #365543, #253b30); border-color: #587c69; }
+    .card:nth-child(3) .actions button { background: linear-gradient(110deg, #61404e, #3c2633); border-color: #89616a; }
+    .actions button:hover { filter: brightness(1.2); border-color: #e2aaa5; }
+    .panel { padding: 26px; max-width: 900px; }
+    .panel > p { color: #cbb4b8; margin-top: 0; }
+    .table-panel { max-width: none; }
+    .table-tools { display: flex; align-items: end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 20px 0 16px; }
+    .table-tools label { width: min(100%, 300px); }
+    .table-tools span { color: #d6bdc2; font-size: 12px; }
+    .table-shell { overflow-x: auto; border: 1px solid #69434e; border-radius: 14px; background: #261923; box-shadow: 0 16px 34px #09040a55; }
+    .demo-table { width: 100%; min-width: 680px; border-collapse: collapse; text-align: left; font-size: 13px; }
+    .demo-table th { padding: 14px 16px; color: #fff5ed; background: linear-gradient(135deg, #713141, #512738); border-bottom: 1px solid #b36d78; }
+    .demo-table td { padding: 14px 16px; color: #f4eae9; background: #2b1d29; border-bottom: 1px solid #59404a; }
+    .demo-table tbody tr:nth-child(even) td { background: #32212e; }
+    .demo-table tbody tr:hover td { background: #49303d; }
+    .demo-table tbody tr:last-child td { border-bottom: 0; }
+    .demo-table a { color: #ffc5bc; }
+    .mini-badge { display: inline-block; padding: 4px 10px; border: 1px solid; border-radius: 100px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .mini-badge.pending { color: #ffe1a3; border-color: #a98244; background: #4f3922; }
+    .mini-badge.success { color: #c9f1d5; border-color: #5d9a77; background: #254538; }
+    .mini-badge.danger { color: #ffc7c4; border-color: #b66b75; background: #502731; }
+    .mini-badge.info { color: #c2e8f2; border-color: #527f91; background: #243d49; }
+    .table-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-top: 16px; color: #d6bdc2; font-size: 12px; }
+    .pager { display: flex; gap: 5px; padding: 4px; border: 1px solid #69434e; border-radius: 10px; background: #2b1d29; }
+    .pager button { min-width: 36px; min-height: 32px; border: 0; border-radius: 7px; color: #d8c2c5; background: transparent; }
+    .pager button:hover { background: #4c2d3a; color: #fff8f3; }
+    .pager button[aria-current="page"] { color: #fff; background: #b84252; }
+    .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px; margin: 22px 0; }
+    label { display: grid; gap: 7px; font-size: 13px; }
+    input, select { width: 100%; min-height: 43px; padding: 9px 12px; color: #fff8f3; border: 1px solid #80606a; border-radius: 9px; background: #21151f; }
+    input::placeholder { color: #aa929a; }
+    .primary, .secondary { padding: 10px 20px; border-radius: 10px; border: 1px solid transparent; color: white; background: #ca4353; }
+    .primary:hover { background: #e35c69; }
+    .secondary { background: #34483e; border-color: #5e7764; }
+    .secondary:hover { background: #496552; }
+    .login-scene { display: grid; place-items: center start; min-height: min(65vh, 650px); border: 1px solid #69434e; border-radius: 20px; background: linear-gradient(90deg, #20121de8, #63263a22), url('assets/img/christmas-2028/chibi-winter-scene.jpg') center / cover; padding: 24px clamp(24px, 6vw, 90px); }
+    .login-box { width: min(100%, 410px); padding: 29px; border-radius: 20px; border: 1px solid #8a5360; border-top: 5px solid #ca4353; background: #2a1a25f8; box-shadow: 0 30px 70px #170710aa; }
+    .login-box img { display: block; width: 90px; height: 72px; object-fit: contain; margin: 0 auto 18px; padding: 5px; border-radius: 12px; background: #fff; }
+    .login-box h2, .login-box p { text-align: center; }
+    .login-box p { color: #cbb4b8; font-size: 12px; }
+    .login-box label { margin: 14px 0; }
+    .login-box .primary { width: 100%; margin-top: 9px; }
+    .modal { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 18px; background: #08050bd1; }
+    .dialog { display: flex; flex-direction: column; width: min(100%, 720px); max-height: min(90vh, 780px); overflow: hidden; border: 1px solid #80515c; border-radius: 18px; background: #2b1b26; box-shadow: 0 28px 75px #0009; }
+    .dialog-head { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 24px 25px 27px; background: radial-gradient(circle, #fff8ec70 1px, transparent 2px) 14px 8px / 89px 59px, radial-gradient(circle, #fff8ec48 1px, transparent 2px) 57px 37px / 113px 71px, linear-gradient(115deg, #3d192a, #762b3e 58%, #365342); }
+    .dialog-head::after { content: ''; position: absolute; inset: auto 0 0; height: 4px; background: linear-gradient(90deg, #c94454 0 38%, #f5e8df 38% 68%, #3d855e 68%); }
+    .dialog-head::before { content: ''; position: absolute; top: 3px; right: 48px; width: 116px; height: 38px; pointer-events: none; opacity: .46; background: url('assets/img/christmas-2028/snowflakes-band.svg') center / 160px 48px no-repeat; }
+    .view[data-panel="form"] .panel { position: relative; }
+    .view[data-panel="form"] .panel::before { content: ''; position: absolute; top: 8px; right: 16px; width: 92px; height: 29px; pointer-events: none; opacity: .38; background: url('assets/img/christmas-2028/snowflakes-band.svg') center / 134px 40px no-repeat; }
+    .dialog-title::before { content: '✦ CHRISTMAS DAY 2028'; display: block; margin-bottom: 8px; color: #f5d3c9; font: 700 10px/1.4 Inter, sans-serif; letter-spacing: .16em; }
+    .dialog-head h2 { margin: 0; color: #fff8f3; }
+    .dialog-head p { margin: 3px 0 0; color: #f1d3d1; font-size: 12px; }
+    .dialog-status { display: inline-block; padding: 5px 11px; border: 1px solid #a98244; border-radius: 100px; background: #4f3922; color: #ffe1a3; font-size: 11px; white-space: nowrap; }
+    .dialog-body { padding: 20px 24px; overflow-y: auto; background: #21151f; }
+    .detail-card { overflow: hidden; margin-bottom: 14px; border: 1px solid #69434e; border-radius: 15px; background: #2b1d29; }
+    .detail-card h3 { margin: 0; padding: 12px 16px; font-size: 13px; border-bottom: 1px solid #69434e; }
+    .detail-card.info h3 { background: #343044; color: #d9d3f9; }
+    .detail-card.work h3 { background: #274537; color: #d2efd9; }
+    .detail-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; padding: 16px; }
+    .detail-fields label { color: #d1b7bf; font-size: 11px; font-weight: 700; }
+    .detail-fields .value { display: block; min-height: 42px; padding: 10px 12px; border: 1px solid #684650; border-radius: 10px; background: #21151f; color: #f6eeec; font-size: 13px; font-weight: 500; }
+    .demo-table td[colspan="5"] { text-align: center; color: #e8d1d1; }
+    .demo-table td[colspan="5"]::before { content: ''; display: block; width: 34px; height: 34px; margin: 0 auto 8px; background: url('assets/img/christmas-2028/chibi-snowman-empty.png') center / contain no-repeat; }
+    /* Midnight blue backdrop with warm light from the Christmas illustrations. */
+    body { background: radial-gradient(ellipse 580px 390px at 91% 2%, #ffb75b21, transparent 78%), linear-gradient(#0b1220, #131625 57%, #0d1422); }
+    body::after { content: ''; position: fixed; inset: 0; z-index: 4; pointer-events: none; opacity: .31; background-image: url('assets/img/christmas-2028/snowflakes-band.svg'), url('assets/img/christmas-2028/snowflakes-band.svg'); background-size: 500px 150px, 350px 105px; background-position: 0 0, 137px 0; animation: preview-snowfall 26s linear infinite; }
+    body:not([data-preview-view="home"])::after { opacity: .12; }
+    aside { background: #111827; border-right-color: #66515a; }
+    aside::after { opacity: .73; background: linear-gradient(#111827, #11182766 40%, #111827cc), url('assets/img/christmas-2028/chibi-winter-scene.jpg') 77% bottom / cover no-repeat; }
+    header { background: radial-gradient(circle at 80% 0, #ffc17021, transparent 27%), #111827; border-bottom-color: #77605b; }
+    .hero { border-color: #a77a65; background: radial-gradient(circle at 87% 48%, #ffbd6829, transparent 28%), linear-gradient(90deg, #0b1323f0, #0b1323d1 52%, #0a112024 100%), url('assets/img/christmas-2028/chibi-winter-scene.jpg') center top / cover no-repeat #0b1323; box-shadow: 0 22px 46px #0207116b, 0 0 32px #ffb65626; }
+    .kpi, .card, .panel { background: radial-gradient(circle at 93% 0, #ffbe651a, transparent 30%), #1a2030; border-color: #625767; box-shadow: 0 18px 38px #02071152, 0 0 20px #ffb8620f; }
+    .card:nth-child(2) { background: radial-gradient(circle at 78% 3%, #ffc77029, transparent 36%), linear-gradient(160deg, #20332f, #151e2a 78%); }
+    .card:nth-child(3) { background: radial-gradient(circle at 78% 3%, #ffc16c30, transparent 36%), linear-gradient(160deg, #332536, #1b1a2b 78%); }
+    .login-scene { background: radial-gradient(circle at 82% 37%, #ffc56a1c, transparent 30%), linear-gradient(90deg, #09101dcc, #0e132116 80%), url('assets/img/christmas-2028/chibi-winter-scene.jpg') center / cover; }
+    .login-box, .dialog { background: radial-gradient(circle at 92% 0, #ffbf691c, transparent 34%), #1a2030; border-color: #806968; box-shadow: 0 28px 65px #02071180, 0 0 27px #ffbd691a; }
+    .dialog-head { background: radial-gradient(circle at 88% 18%, #ffcb7747, transparent 30%), linear-gradient(115deg, #192034, #472338 58%, #203d3b); }
+    .dialog-body { background: #121a2a; }
+    .dialog footer { display: flex; justify-content: flex-end; gap: 9px; padding: 16px 24px 20px; border-top: 1px solid #69434e; background: #2b1b26; }
+    .logo-crest:hover > .christmas-logo-santa, .logo-crest:focus-within > .christmas-logo-santa { animation: santa-greeting .72s ease-in-out 1; }
+    .card { position: relative; transition: box-shadow 240ms ease, border-color 240ms ease; }
+    .card::after { content: ''; position: absolute; top: 10px; right: 12px; width: 62px; height: 54px; pointer-events: none; opacity: 0; transform: translate3d(8px,-5px,0); transition: opacity 240ms ease, transform 320ms ease; background: radial-gradient(circle at 21% 30%, #fff 0 2px, #ccecff 3px, transparent 7px), radial-gradient(circle at 72% 66%, #fff 0 1.5px, #e0f3ff 2px, transparent 6px), radial-gradient(circle at 83% 16%, #fff8d9 0 1px, transparent 4px); }
+    .card:hover, .card:focus-within { border-color: #b99484; box-shadow: 0 16px 34px #0006, 0 0 22px #d5e9ff2b; }
+    .card:hover::after, .card:focus-within::after { opacity: .95; transform: translate3d(0,0,0); }
+    nav button[aria-selected="true"]::after { content: ''; position: absolute; inset: 0 auto 0 0; width: 42%; pointer-events: none; background: linear-gradient(100deg, transparent, #ffdca044, transparent); transform: translateX(-110%) skewX(-18deg); animation: menu-glint .85s ease-out 1 forwards; }
+    .modal:not([hidden])::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 48%, #e8f4ff45, transparent 56%); animation: modal-mist .68s ease-out 1 both; }
+    .modal:not([hidden]) > .dialog { position: relative; z-index: 1; }
+    @keyframes santa-greeting { 0%, 100% { transform: rotate(-7deg) translateY(0); } 35% { transform: rotate(9deg) translateY(-3px); } 70% { transform: rotate(-11deg) translateY(-1px); } }
+    @keyframes menu-glint { to { transform: translateX(340%) skewX(-18deg); } }
+    @keyframes modal-mist { 0%, 100% { opacity: 0; transform: translateY(12px) scale(1.03); } 45% { opacity: 1; } }
+    @keyframes snow { to { background-position: 20px 82px, 60px 154px; } }
+    @keyframes logo-glow { to { box-shadow: 0 0 0 3px #642a38dd, 0 0 0 5px #ffcf867a, 0 0 30px #ffbf695e; } }
+    @keyframes preview-snowfall { to { background-position: 0 150px, 137px 105px; } }
+    /* Christmas service card layout from the reference: scene, title, shortcuts. */
+    .cards .card, .cards .card:nth-child(2), .cards .card:nth-child(3) { display: flex; flex-direction: column; overflow: hidden; padding: 0; gap: 0; border: 1px solid #9f773e; border-radius: 16px; background: #091a33; }
+    .cards .card h2 { position: relative; min-height: 25px; margin: 12px 14px 0; padding-left: 41px; background-image: none; color: #eef3ff; font-size: 18px; }
+    .cards .card h2::before { content: '⚙'; position: absolute; top: 0; left: 0; display: grid; place-items: center; width: 34px; height: 40px; border-radius: 9px; background: #0d3045; color: #e6b64f; font-size: 21px; }
+    .cards .card:nth-child(2) h2::before { content: '▰'; }
+    .cards .card:nth-child(3) h2::before { content: '♟'; }
+    .cards .card p { min-height: 18px; margin: 0 14px; padding-left: 41px; color: #b5c1d4; font-size: 12px; line-height: 1.4; }
+    .cards .card-art { order: -1; overflow: hidden; width: 100%; aspect-ratio: 3 / 2; border-radius: 0; background: #10152f; }
+    .cards .card-art img { object-fit: contain; }
+    .cards .actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(42px, auto); gap: 7px; margin: 0; padding: 10px 14px 14px; }
+    .cards .card:nth-child(3) .actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cards .actions button, .cards .card:nth-child(2) .actions button, .cards .card:nth-child(3) .actions button { display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 42px; padding: 5px 6px; text-align: center; color: #f3f6ff; background: #0b2746; border: 1px solid #9f773e; border-radius: 9px; font-size: 11px; line-height: 1.25; }
+    .cards .actions button::after { display: none; }
+    .cards .actions button::before { content: '◆'; margin-right: 5px; color: #e9bb51; font-size: 11px; }
+    body[data-preview-view="home"] .content { max-width: none; padding-right: 12px; padding-left: 12px; }
+    body[data-preview-view="home"] .cards { width: 100%; gap: 8px; }
+    .cards .card-art { position: relative; }
+    .cards .card-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; image-rendering: auto; user-select: none; -webkit-user-drag: none; }
+    .cards .card:nth-child(1) .actions button { background: linear-gradient(145deg, #68253c, #361d37); }
+    .cards .card:nth-child(2) .actions button { background: linear-gradient(145deg, #275445, #18342f); }
+    .cards .card:nth-child(3) .actions button { background: linear-gradient(145deg, #693347, #3b2338); }
+    .cards .card .actions button { min-height: 44px; color: #fff8ed; border-color: #c69a5d; box-shadow: inset 0 1px #ffebbf29, 0 3px 9px #05081842; transition: transform 180ms ease, filter 180ms ease, box-shadow 180ms ease; }
+    .cards .card .actions button::before { color: #ffcf75; }
+    .cards .card .actions button:hover { filter: brightness(1.16); border-color: #ffe0a0; box-shadow: 0 0 17px #ffc3613b, 0 5px 14px #0508184d; }
+    .cards .card .actions button:focus-visible { outline: 3px solid #ffe2a1; outline-offset: 2px; }
+    .cards .card:nth-child(1) { --service-icon: url('assets/img/christmas-2028/icon-engineering.svg'); --header-glow: #a637484d; --action-start: #713047; --action-end: #3c2038; }
+    .cards .card:nth-child(2) { --service-icon: url('assets/img/christmas-2028/icon-mobility.svg'); --header-glow: #3e885e47; --action-start: #28634e; --action-end: #193b36; }
+    .cards .card:nth-child(3) { --service-icon: url('assets/img/christmas-2028/icon-hr.svg'); --header-glow: #bc5d644d; --action-start: #783b53; --action-end: #45253d; }
+    .cards .card:is(:nth-child(1), :nth-child(2), :nth-child(3)) { border-color: #bd955e; background: radial-gradient(ellipse at 0 86%, var(--header-glow), transparent 55%), #0c1b32; }
+    .cards .card h2 { min-height: 28px; padding-left: 52px; color: #fff5e7; }
+    .cards .card h2::selection { color: #fff8e9; background: #765342; }
+    .cards .card p { padding-left: 52px; color: #d9c9c6; }
+    .cards .card h2::before, .cards .card:nth-child(2) h2::before, .cards .card:nth-child(3) h2::before { content: ''; width: 46px; height: 46px; border: 1px solid #d2a863; border-radius: 12px; background-image: var(--service-icon), linear-gradient(150deg, #5b3544, #162c3b); background-size: 75% 75%, cover; background-position: center, center; background-repeat: no-repeat; box-shadow: inset 0 1px #fff4d652, 0 0 13px #ffc06330; }
+    .cards .card:nth-child(1) .actions button, .cards .card:nth-child(2) .actions button, .cards .card:nth-child(3) .actions button { background: linear-gradient(145deg, var(--action-start), var(--action-end)); }
+    .cards .card .actions button { border-color: #d5ab70; color: #fff8ed; font-size: 12px; font-weight: 700; box-shadow: inset 0 1px #fff0cd2e, 0 4px 11px #05081852; }
+    .cards .card .actions button::before { display: grid; place-items: center; flex: 0 0 20px; width: 20px; height: 20px; border: 1px solid #ffd58859; border-radius: 50%; background: #ffd07b21; color: #ffe0a1; font-size: 11px; }
+    .cards .card .actions button::before { content: '✦'; }
+    .christmas-pointer-flake { position: fixed; z-index: 9999; pointer-events: none; user-select: none; font: 400 var(--flake-size, 14px)/1 Arial, sans-serif; color: #effaff; text-shadow: 0 0 5px #fff, 0 0 12px #91cfff; animation: christmas-pointer-trail .8s ease-out forwards; will-change: transform, opacity; }
+    @keyframes christmas-pointer-trail { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.55); } 16% { opacity: .95; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; transform: translate(calc(-50% + var(--flake-drift)), calc(-50% - 28px)) rotate(var(--flake-turn)) scale(.65); } }
+    @media (max-width: 1000px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cards { grid-template-columns: 1fr; } .card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 20px; } .card-art { grid-column: 1; grid-row: 2 / 4; } .actions { grid-column: 2; grid-row: 1 / 4; } }
+    @media (min-width: 1200px) and (min-height: 750px) {
+      body[data-preview-view="home"] .content { height: calc(100dvh - 76px); padding: 12px 12px 14px; }
+      body[data-preview-view="home"] .view[data-panel="home"] { display: grid; height: 100%; min-height: 0; grid-template-rows: minmax(105px, 15%) minmax(68px, 9%) auto minmax(0, 1fr); gap: 10px; }
+      body[data-preview-view="home"] .hero { min-height: 0; padding: 12px 26px; }
+      body[data-preview-view="home"] .hero h1 { font-size: clamp(21px, 1.7vw, 27px); margin-bottom: 2px; }
+      body[data-preview-view="home"] .hero p { line-height: 1.3; font-size: 12px; }
+      body[data-preview-view="home"] .eyebrow { margin-bottom: 3px; }
+      body[data-preview-view="home"] .kpis { min-height: 0; margin-top: 0; gap: 10px; }
+      body[data-preview-view="home"] .kpi { padding: 8px 14px; }
+      body[data-preview-view="home"] .kpi strong { font-size: 25px; margin-top: 0; }
+      body[data-preview-view="home"] .section-title { margin: 0; font-size: 16px; line-height: 1.3; }
+      body[data-preview-view="home"] .cards { min-height: 0; gap: 8px; }
+      body[data-preview-view="home"] .card { min-height: 0; }
+      body[data-preview-view="home"] .card h2 { font-size: 17px; }
+      body[data-preview-view="home"] .card p { line-height: 1.3; }
+      body[data-preview-view="home"] .card-art { position: relative; flex: 1 1 auto; min-height: 80px; height: auto; aspect-ratio: auto; }
+      body[data-preview-view="home"] .card-art img { position: absolute; inset: 0; }
+      body[data-preview-view="home"] .actions { flex: 0 0 auto; }
+    }
+    @media (max-width: 700px) { .shell { grid-template-columns: 1fr; } aside { padding: 10px 16px; } aside::after { display: none; } .brand, .menu-banner { display: none; } nav { display: flex; overflow-x: auto; margin: 0; } .aside-note { display: none; } header { min-height: 64px; } .pill { display: none; } .hero { min-height: 210px; padding: 22px; } .hero-copy { max-width: 80%; } .hero img { right: -10%; bottom: 4%; width: 64%; opacity: .72; } .login-scene { place-items: center; padding: 24px; background-position: center, right bottom 5%, center; background-size: cover, 90% auto, cover; } .card { display: block; } .fields, .detail-fields { grid-template-columns: 1fr; } .dialog-head { flex-wrap: wrap; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } .modal:not([hidden])::before { content: none; } }
+  </style>
+</head>
+<body data-preview-view="home">
+  <div class="shell">
+    <aside>
+      <div class="brand"><div class="logo-crest"><img src="assets/img/CSM_New_logo1.png" alt=""><span class="christmas-logo-santa" aria-hidden="true"></span></div><div><strong>CSM SERVICE</strong><small>CHRISTMAS 2028</small></div></div>
+      <nav aria-label="หน้าตัวอย่าง">
+        <button type="button" data-view="home" aria-selected="true">⌂ &nbsp; Home</button>
+        <button type="button" data-view="table" aria-selected="false">▦ &nbsp; ตารางข้อมูล</button>
+        <button type="button" data-view="form" aria-selected="false">▤ &nbsp; ฟอร์มและ Modal</button>
+        <button type="button" data-view="login" aria-selected="false">✦ &nbsp; Login</button>
+      </nav>
+      <p class="aside-note">ตัวอย่างหน้าจอสำหรับตรวจรูปแบบธีม ข้อมูลและปุ่มบนหน้านี้เป็นข้อมูลสาธิต</p>
+    </aside>
+    <main>
+      <header><div><span>✦ CHRISTMAS DAY 2028</span><strong id="view-heading">ภาพรวมบริการ</strong></div><div class="pill">ตัวอย่างธีมโทนมืด</div></header>
+      <div class="content">
+        <section class="view" data-panel="home" aria-label="Home">
+          <div class="hero"><span class="hero-scene" aria-hidden="true"></span><div class="hero-copy"><p class="eyebrow">A WINTER CELEBRATION</p><h1>สุขสันต์วันคริสต์มาส</h1><p>ยินดีต้อนรับสู่ CSM SERVICE · สำรวจบริการต่าง ๆ ในบรรยากาศฤดูหนาว</p></div></div>
+          <div class="kpis"><div class="kpi"><span>งานซ่อมรอดำเนินการ</span><strong>08</strong></div><div class="kpi"><span>จองรถรออนุมัติ</span><strong>03</strong></div><div class="kpi"><span>คำขอบริการวันนี้</span><strong>12</strong></div><div class="kpi"><span>ดำเนินการแล้ว</span><strong>24</strong></div></div>
+          <h2 class="section-title">บริการของเรา</h2>
+          <div class="cards">
+            <article class="card"><h2>Engineering</h2><p>ดูแลและซ่อมบำรุง เพื่อการทำงานที่ต่อเนื่อง</p><div class="card-art"><img src="assets/img/christmas-2028/service-engineering-christmas-2028-ice.png" alt="ภาพการ์ด Engineering"></div><div class="actions"><button type="button" data-open-modal>แจ้งซ่อม</button><button type="button" data-open-modal>ติดตามงานซ่อม</button><button type="button" data-open-modal>เอกสาร EN</button></div></article>
+            <article class="card"><h2>Mobility</h2><p>บริการยานพาหนะ สะดวก ปลอดภัย พร้อมเดินทาง</p><div class="card-art"><img src="assets/img/christmas-2028/service-mobility-christmas-2028-ice.png" alt="ภาพการ์ด Mobility"></div><div class="actions"><button type="button" data-open-modal>จองรถ</button><button type="button" data-open-modal>รถรับ-ส่ง</button><button type="button" data-open-modal>ติดตามงานรถ</button></div></article>
+            <article class="card"><h2>Human Resources</h2><p>ดูแลบุคลากร สร้างองค์กรที่แข็งแรง</p><div class="card-art"><img src="assets/img/christmas-2028/service-hr-christmas-2028-ice-fixed.png" alt="ภาพการ์ด Human Resources"></div><div class="actions"><button type="button" data-open-modal>Evaluation</button><button type="button" data-open-modal>เอกสาร HR</button></div></article>
+          </div>
+        </section>
+        <section class="view" data-panel="table" aria-label="ตารางข้อมูล" hidden>
+          <div class="panel table-panel"><p class="eyebrow">SERVICE RECORDS</p><h1>ตัวอย่างตารางข้อมูล</h1><p>สีหัวตาราง แถว สถานะ ช่องค้นหา และการแบ่งหน้าในธีม Christmas 2028</p>
+            <div class="table-tools"><label>ค้นหารายการ<input id="table-search" type="search" placeholder="ค้นหาเลขที่งานหรือบริการ"></label><span>เลื่อนตารางแนวนอนได้เมื่อหน้าจอแคบ</span></div>
+            <div class="table-shell"><table class="demo-table"><thead><tr><th>เลขที่งาน</th><th>บริการ</th><th>ผู้รับผิดชอบ</th><th>วันที่</th><th>สถานะ</th></tr></thead><tbody id="demo-table-body"></tbody></table></div>
+            <div class="table-footer"><span id="table-count"></span><div class="pager" aria-label="แบ่งหน้าตาราง"><button type="button" data-page="1" aria-current="page">1</button><button type="button" data-page="2">2</button></div></div>
+          </div>
+        </section>
+        <section class="view" data-panel="form" aria-label="ฟอร์มและ Modal" hidden>
+          <div class="panel"><p class="eyebrow">SERVICE REQUEST</p><h1>ตัวอย่างฟอร์มแจ้งซ่อม</h1><p>ลองกดปุ่มเพื่อดู Modal ในธีมเดียวกัน</p><div class="fields"><label>หัวข้อ<input placeholder="ระบุหัวข้อแจ้งซ่อม"></label><label>แผนก<select><option>เลือกแผนก</option><option>Engineering</option><option>Human Resources</option></select></label><label>วันที่<input type="date"></label><label>สถานที่<input placeholder="ระบุสถานที่"></label></div><button type="button" class="primary" data-open-modal>ดูตัวอย่าง Modal</button></div>
+        </section>
+        <section class="view" data-panel="login" aria-label="Login" hidden>
+          <div class="login-scene"><div class="login-box"><img src="assets/img/CSM_New_logo1.png" alt="CSM SERVICE"><h2>เข้าสู่ระบบ</h2><p>CSM SERVICE DATABASE SYSTEM</p><label>Username<input autocomplete="off" placeholder="รหัสพนักงาน"></label><label>Password<input type="password" placeholder="รหัสผ่าน"></label><button type="button" class="primary" data-open-modal>ทดลองปุ่มเข้าสู่ระบบ</button></div></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div class="modal" id="demo-modal" hidden>
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="dialog-head"><div class="dialog-title"><h2 id="modal-title">รายละเอียดคำขอบริการ EN-2028-001</h2><p>ตรวจสอบข้อมูลและอัปเดตการดำเนินงาน</p></div><span class="dialog-status">รอดำเนินการ</span></div>
+      <div class="dialog-body">
+        <section class="detail-card info"><h3>✦ ข้อมูลคำขอ</h3><div class="detail-fields"><label>เลขที่งาน<span class="value">EN-2028-001</span></label><label>วันที่แจ้ง<span class="value">25/12/2028</span></label><label>ผู้แจ้ง<span class="value">พนักงานตัวอย่าง</span></label><label>แผนก<span class="value">Engineering</span></label></div></section>
+        <section class="detail-card work"><h3>✦ การดำเนินงาน</h3><div class="detail-fields"><label>ผู้รับผิดชอบ<select><option>เลือกผู้รับผิดชอบ</option><option>ทีมวิศวกรรม</option></select></label><label>วันที่นัดหมาย<input type="date"></label><label>หมายเหตุ<input placeholder="รายละเอียดเพิ่มเติม"></label><label>สถานะ<select><option>รอดำเนินการ</option><option>กำลังดำเนินการ</option><option>เสร็จสิ้น</option></select></label></div></section>
+      </div>
+      <footer><button type="button" class="secondary" data-close-modal>ปิด</button><button type="button" class="primary" data-close-modal>บันทึกตัวอย่าง</button></footer>
+    </div>
+  </div>
+  <script>
+    const views = { home: 'ภาพรวมบริการ', table: 'ตารางข้อมูล', form: 'ฟอร์มและ Modal', login: 'เข้าสู่ระบบ' };
+    const modal = document.getElementById('demo-modal');
+    let previousFocus;
+    document.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => {
+      const view = button.dataset.view;
+      document.body.dataset.previewView = view;
+      document.querySelectorAll('[data-view]').forEach(item => item.setAttribute('aria-selected', String(item === button)));
+      document.querySelectorAll('[data-panel]').forEach(panel => { panel.hidden = panel.dataset.panel !== view; });
+      document.getElementById('view-heading').textContent = views[view];
+    }));
+    const rows = [
+      ['EN-2028-001', 'แจ้งซ่อมอุปกรณ์', 'วิศวกรรม', '25/12/2028', 'รอดำเนินการ', 'pending'],
+      ['HR-2028-014', 'จองรถ', 'ทรัพยากรบุคคล', '25/12/2028', 'อนุมัติแล้ว', 'success'],
+      ['EN-2028-002', 'บำรุงรักษา', 'วิศวกรรม', '24/12/2028', 'กำลังดำเนินการ', 'info'],
+      ['HR-2028-015', 'เอกสารบุคลากร', 'ทรัพยากรบุคคล', '24/12/2028', 'รอดำเนินการ', 'pending'],
+      ['EN-2028-003', 'ตรวจอุปกรณ์', 'วิศวกรรม', '23/12/2028', 'เสร็จสิ้น', 'success'],
+      ['HR-2028-016', 'จองรถ', 'ทรัพยากรบุคคล', '23/12/2028', 'ยกเลิก', 'danger'],
+    ];
+    let tablePage = 1;
+    const search = document.getElementById('table-search');
+    function renderTable() {
+      const filtered = rows.filter(row => row.join(' ').toLocaleLowerCase().includes(search.value.toLocaleLowerCase()));
+      const pageCount = Math.max(1, Math.ceil(filtered.length / 3));
+      tablePage = Math.min(tablePage, pageCount);
+      const visible = filtered.slice((tablePage - 1) * 3, tablePage * 3);
+      document.getElementById('demo-table-body').innerHTML = visible.length
+        ? visible.map(row => `<tr><td>${row[0]}</td><td>${row[1]}</td><td>${row[2]}</td><td>${row[3]}</td><td><span class="mini-badge ${row[5]}">${row[4]}</span></td></tr>`).join('')
+        : '<tr><td colspan="5">ไม่พบข้อมูล</td></tr>';
+      document.getElementById('table-count').textContent = `แสดง ${visible.length} จาก ${filtered.length} รายการ`;
+      document.querySelectorAll('[data-page]').forEach(button => {
+        button.hidden = Number(button.dataset.page) > pageCount;
+        if (Number(button.dataset.page) === tablePage) button.setAttribute('aria-current', 'page');
+        else button.removeAttribute('aria-current');
+      });
+    }
+    search.addEventListener('input', () => { tablePage = 1; renderTable(); });
+    document.querySelectorAll('[data-page]').forEach(button => button.addEventListener('click', () => { tablePage = Number(button.dataset.page); renderTable(); }));
+    renderTable();
+    const initialView = new URLSearchParams(location.search).get('view');
+    if (views[initialView]) document.querySelector(`[data-view="${initialView}"]`).click();
+    document.querySelectorAll('[data-open-modal]').forEach(button => button.addEventListener('click', () => {
+      previousFocus = button; modal.hidden = false; modal.querySelector('[data-close-modal]').focus();
+    }));
+    function closeModal() { modal.hidden = true; previousFocus?.focus(); }
+    document.querySelectorAll('[data-close-modal]').forEach(button => button.addEventListener('click', closeModal));
+    modal.addEventListener('click', event => { if (event.target === modal) closeModal(); });
+    document.addEventListener('keydown', event => {
+      if (modal.hidden) return;
+      if (event.key === 'Escape') { closeModal(); return; }
+      if (event.key !== 'Tab') return;
+      const focusable = [...modal.querySelectorAll('button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+        .filter(element => element.getClientRects().length > 0);
+      if (!focusable.length) { event.preventDefault(); return; }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) {
+        event.preventDefault(); last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) {
+        event.preventDefault(); first.focus();
+      }
+    });
+    document.addEventListener('focusin', event => {
+      if (!modal.hidden && !modal.contains(event.target)) modal.querySelector('[data-close-modal]').focus();
+    });
+    if (new URLSearchParams(location.search).get('modal') === '1') document.querySelector('[data-open-modal]').click();
+    // Ice flakes follow the mouse in this standalone file preview.
+    (() => {
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      let lastTime = 0, lastX = -100, lastY = -100, active = 0;
+      document.addEventListener('pointermove', event => {
+        if (event.pointerType !== 'mouse' || reducedMotion.matches || document.hidden) return;
+        const now = performance.now();
+        if (now - lastTime < 38 || Math.hypot(event.clientX - lastX, event.clientY - lastY) < 13 || active >= 24) return;
+        lastTime = now; lastX = event.clientX; lastY = event.clientY;
+        const flake = document.createElement('span');
+        flake.className = 'christmas-pointer-flake';
+        flake.setAttribute('aria-hidden', 'true');
+        flake.textContent = '❄';
+        flake.style.left = `${event.clientX}px`;
+        flake.style.top = `${event.clientY}px`;
+        flake.style.setProperty('--flake-size', `${10 + Math.random() * 8}px`);
+        flake.style.setProperty('--flake-drift', `${Math.round((Math.random() - .5) * 38)}px`);
+        flake.style.setProperty('--flake-turn', `${Math.round((Math.random() - .5) * 90)}deg`);
+        document.body.appendChild(flake);
+        active++;
+        let removed = false;
+        const remove = () => {
+          if (removed) return;
+          removed = true;
+          flake.remove();
+          active--;
+        };
+        flake.addEventListener('animationend', remove, { once: true });
+        setTimeout(remove, 900);
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>

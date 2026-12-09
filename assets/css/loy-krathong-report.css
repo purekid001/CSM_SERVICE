@@ -1,0 +1,44 @@
+/* Loy Krathong palette for standalone printable-report screens. */
+body[data-theme="loy-krathong"] {
+  --report-background: #06152b url('../img/loy-krathong/hero-water-v2.png') center / cover fixed;
+  --report-overlay: rgba(2, 13, 30, .84);
+  --report-button: #d9ad55;
+  --report-button-hover: #efd487;
+  --report-button-ink: #07162b;
+  --report-button-line: #b99046;
+  --report-paper: #f7f8fb;
+  --report-paper-frame: 0 0 0 1px #b99046, 0 0 0 5px rgba(217, 173, 85, .12), 0 18px 48px rgba(1, 8, 18, .34);
+  --report-value: #7b5a1c;
+  --report-loading: #05162d;
+  --report-loading-ink: #eef3fb;
+  --report-spinner-track: #35506b;
+  --report-spinner: #d9ad55;
+}
+
+@media screen {
+  body[data-theme="loy-krathong"] .actions-bar {
+    padding: 10px 12px;
+    border: 1px solid rgba(185, 144, 70, .5);
+    border-radius: 12px;
+    background: #081d38;
+    box-shadow: 0 12px 32px rgba(1, 8, 18, .22);
+  }
+
+  body[data-theme="loy-krathong"] .btn-print {
+    border-radius: 9px;
+    font-weight: 700;
+    box-shadow: none;
+  }
+
+  body[data-theme="loy-krathong"] .a4-container,
+  body[data-theme="loy-krathong"] .a4-half-container {
+    border: 0;
+  }
+}
+
+@media print {
+  body[data-theme="loy-krathong"] {
+    --report-paper: #fdfdfc;
+    --report-value: #23415d;
+  }
+}

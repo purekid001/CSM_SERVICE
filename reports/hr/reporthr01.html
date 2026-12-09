@@ -340,9 +340,12 @@
       gap: 8px;
     }
   </style>
+  <link rel="stylesheet" href="../../assets/css/report-theme.css">
+  <link rel="stylesheet" href="../../assets/css/loy-krathong-report.css">
+  <link rel="stylesheet" href="../../assets/css/christmas-2028-report.css">
 </head>
 
-<body>
+<body data-theme="christmas-2028">
 
   <!-- Loading -->
   <div id="loading">
@@ -464,7 +467,10 @@
   </div>
 
   <script type="module">
+    import { applyScheduledTheme } from '../../assets/js/theme-schedule.js';
     import { hrDatabase, ref, get } from '../../assets/js/firebase-hr.js';
+
+    applyScheduledTheme(document.body, 'christmas-2028');
 
     const urlParams = new URLSearchParams(window.location.search);
     const idURL = urlParams.get('id');

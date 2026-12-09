@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 310" role="img" aria-label="Snowy Christmas landscape">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#512135"/><stop offset="1" stop-color="#2b1828"/></linearGradient>
+    <radialGradient id="moon"><stop stop-color="#ffe8d0" stop-opacity=".5"/><stop offset="1" stop-color="#ffe8d0" stop-opacity="0"/></radialGradient>
+    <g id="tree"><path d="M0 0-23 46h9l-20 34h12l-20 33H42L22 80h12L14 46h9Z" fill="#2f594a"/><path d="M-22 46q22 7 44 0M-32 80q32 9 64 0M-39 112q39 9 78 0" fill="none" stroke="#f0e8dd" stroke-opacity=".85" stroke-width="5" stroke-linecap="round"/><path d="M-5 113v16H5v-16" fill="#7c4a3e"/></g>
+  </defs>
+  <rect width="320" height="310" fill="url(#sky)"/>
+  <circle cx="251" cy="74" r="66" fill="url(#moon)"/><circle cx="251" cy="74" r="25" fill="#f4dfc9"/>
+  <g fill="#fff7ef" opacity=".83"><circle cx="28" cy="29" r="2"/><circle cx="88" cy="57" r="1.6"/><circle cx="147" cy="24" r="2"/><circle cx="194" cy="99" r="1.6"/><circle cx="286" cy="30" r="1.8"/><circle cx="57" cy="120" r="1.5"/><circle cx="123" cy="105" r="1.5"/><circle cx="306" cy="145" r="2"/></g>
+  <path d="M0 230q64-42 124-17t112-12q46-12 84 4v105H0Z" fill="#917787"/>
+  <path d="M0 251q79-22 148 5t172-18v72H0Z" fill="#e1d6d7"/>
+  <use href="#tree" transform="translate(53 126) scale(.9)"/><use href="#tree" transform="translate(126 154) scale(.67)"/><use href="#tree" transform="translate(232 147) scale(.73)"/><use href="#tree" transform="translate(294 128) scale(.98)"/>
+  <path d="M0 283q71-18 143 2t177-12v37H0Z" fill="#f6eae6"/>
+  <path d="M-8 289q43 5 78 0m64 12q62-6 126-1" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="4" stroke-linecap="round"/>
+  <g fill="#fff" opacity=".75"><circle cx="19" cy="167" r="2"/><circle cx="105" cy="188" r="2"/><circle cx="210" cy="44" r="1.6"/><circle cx="274" cy="184" r="2"/></g>
+</svg>

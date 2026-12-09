@@ -1,6 +1,6 @@
 # CSM SERVICE Work Log
 
-อัปเดตล่าสุด: 2026-05-22
+อัปเดตล่าสุด: 2026-07-30
 
 ไฟล์นี้ใช้เป็นบันทึกงานต่อเนื่องของโปรเจค
 
@@ -61,6 +61,32 @@
 - sync `driverName`, `driverName1`, `driverName2`, `detail_remark` กลับเข้า local state
 - ใช้ `canAccessPage('hr-shuttle-group')` กับปุ่มทางเข้า shuttle group
 - escape ค่า DB ก่อน render ตารางรายการ
+
+## 2026-07-30
+
+### XSS Hardening จุด Dynamic HTML เพิ่มเติม
+
+- escape ข้อความและ attribute ในตัวสลับหน้า Login/Register และสถานะโหลดแผนก
+- escape fallback label ของ Engineering/HR status badge ก่อนคืนค่าเป็น HTML
+- escape ค่าจากสถานะ Auto Close ก่อน render ประวัติและช่วงเวลาลง HTML
+
+## 2026-11-04
+
+### เปลี่ยนธีมเป็นลอยกระทง
+
+- ใช้ธีมส่วนกลางโทนน้ำเงินเข้ม–ทองแบบร่วมสมัยกับหน้า Home, เมนู, กรอบหน้า, ฟอร์ม, Modal, Login, Logo และ Loader
+- เปลี่ยนภาพการ์ดบริการ 3 ใบและภาพฉาก Login เป็นชุดภาพลอยกระทงบนผิวน้ำ
+- เพิ่มธีมสำหรับรายงานที่เปิดแยก โดยคงรูปแบบพิมพ์และข้อมูลเดิม
+- รองรับ `prefers-reduced-motion` และคงข้อยกเว้น `hr-evaluation`, `hr-evaluation-report`, `labour-grievance`
+- เก็บตัวอย่างแบบกดลองได้ไว้ที่ `docs/loy-krathong-preview.html`
+
+## 2026-11-05
+
+### ตั้งเวลาเปิด–ปิดธีม
+
+- เพิ่มตารางเวลาธีมส่วนกลางใน `assets/js/theme-schedule.js`
+- ตั้งธีมลอยกระทงให้ทำงาน 1–30 พฤศจิกายน 2026 ตามเวลาไทย และกลับธีมมาตรฐานอัตโนมัติเมื่อพ้นช่วง
+- เชื่อมตารางเวลาเข้ากับหน้าแอป ภาพ Login การ์ด Home และรายงานที่เปิดแยก
 
 ## Template
 

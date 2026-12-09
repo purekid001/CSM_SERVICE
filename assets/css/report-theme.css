@@ -1,0 +1,48 @@
+/* Shared screen styling for printable reports. Print layouts stay in each HTML page. */
+@media screen {
+  body { background: var(--report-background, #f1f5f9); }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: var(--report-overlay, transparent);
+    pointer-events: none;
+  }
+
+  .actions-bar,
+  .a4-container,
+  .a4-half-container { position: relative; }
+
+  .actions-bar {
+    width: min(210mm, calc(100% - 32px));
+    margin-top: 24px;
+  }
+
+  .btn-print {
+    background: var(--report-button, #2563eb);
+    color: var(--report-button-ink, #ffffff);
+    border: 1px solid var(--report-button-line, #1d4ed8);
+    box-shadow: 0 8px 22px rgba(9, 4, 15, .3);
+  }
+
+  .btn-print:hover { background: var(--report-button-hover, #1d4ed8); }
+
+  .a4-container,
+  .a4-half-container {
+    background: var(--report-paper, #ffffff);
+    box-shadow: var(--report-paper-frame, 0 22px 55px rgba(8, 4, 15, .4));
+  }
+
+  .val { color: var(--report-value, #1d4ed8); }
+
+  #loading {
+    background: var(--report-loading, #1e293b);
+    color: var(--report-loading-ink, #ffffff);
+  }
+
+  .spinner {
+    border-color: var(--report-spinner-track, #94a3b8);
+    border-top-color: var(--report-spinner, #2563eb);
+  }
+}

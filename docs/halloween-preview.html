@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171020">
+  <title>Halloween Theme Preview | CSM SERVICE</title>
+  <link rel="icon" href="../assets/img/CSM_New_logo1.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/brand-loader.css">
+  <link rel="stylesheet" href="../assets/css/halloween-theme.css">
+  <link rel="stylesheet" href="./halloween-preview.css">
+</head>
+<body data-theme="halloween">
+  <div class="preview-bar">
+    <div class="preview-bar-title"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i><span>ตัวอย่างธีม Halloween</span><span class="preview-note">สำหรับดูแนวทางการออกแบบ</span></div>
+    <div class="preview-switch" role="group" aria-label="เลือกหน้าตัวอย่าง">
+      <button class="preview-switch-button is-selected" type="button" data-view="dashboard" aria-pressed="true">หน้าหลัก</button>
+      <button class="preview-switch-button" type="button" data-view="login" aria-pressed="false">เข้าสู่ระบบ</button>
+      <button class="preview-switch-button" type="button" data-view="loader" aria-pressed="false">Loader</button>
+      <a class="preview-switch-button preview-switch-link" href="./halloween-modal-preview.html">Modal</a>
+    </div>
+  </div>
+
+  <div id="dashboard-view" class="app-shell">
+    <button id="sidebar-backdrop" class="sidebar-backdrop" type="button" aria-label="ปิดเมนู" hidden></button>
+    <aside id="sidebar" class="sidebar" aria-label="เมนูหลัก">
+      <div class="brand">
+        <div class="brand-mark halloween-logo-frame"><img src="../assets/img/CSM_New_logo1.png" alt=""></div>
+        <div class="brand-copy"><strong>CSM SERVICE</strong><span>Operations Workspace</span></div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="เมนูตัวอย่าง">
+        <p class="nav-label">GENERAL</p>
+        <button type="button" class="nav-item is-active" aria-current="page"><i class="fa-solid fa-house" aria-hidden="true"></i><span>หน้าหลัก</span></button>
+        <button type="button" class="nav-item" data-demo><i class="fa-regular fa-id-card" aria-hidden="true"></i><span>ข้อมูลพนักงาน</span></button>
+        <p class="nav-label nav-label-dept">DEPARTMENTS</p>
+        <button type="button" class="nav-item" data-demo><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i><span>Engineer</span><i class="fa-solid fa-chevron-right nav-chevron" aria-hidden="true"></i></button>
+        <button type="button" class="nav-item" data-demo><i class="fa-solid fa-car-side" aria-hidden="true"></i><span>Mobility</span><i class="fa-solid fa-chevron-right nav-chevron" aria-hidden="true"></i></button>
+        <button type="button" class="nav-item" data-demo><i class="fa-solid fa-users" aria-hidden="true"></i><span>Human Resources</span><i class="fa-solid fa-chevron-right nav-chevron" aria-hidden="true"></i></button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="season-seal" aria-hidden="true"><i class="fa-solid fa-ghost"></i></div>
+        <p>ค่ำคืนแห่งบริการ<br><strong>พร้อมดูแลทุกงาน</strong></p>
+        <span>HALLOWEEN EDITION 2026</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menu-toggle" class="menu-toggle" type="button" aria-label="เปิดเมนู" aria-controls="sidebar" aria-expanded="false"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+          <div class="breadcrumb"><span>CSM SERVICE</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i><strong>หน้าหลัก</strong></div>
+        </div>
+        <div class="topbar-right"><span class="sample-pill"><i class="fa-solid fa-circle" aria-hidden="true"></i>ข้อมูลตัวอย่าง</span><span class="avatar" aria-label="ผู้ใช้งานตัวอย่าง">CS</span></div>
+      </header>
+
+      <div class="dashboard-content">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-image" aria-hidden="true"></div>
+          <div class="hero-content">
+            <p class="hero-date"><i class="fa-regular fa-calendar-days" aria-hidden="true"></i> 8 ตุลาคม 2569</p>
+            <h1 id="hero-title">สวัสดี, ผู้ใช้งาน</h1>
+            <p class="hero-subtitle">เลือกบริการที่ต้องการได้จากด้านล่าง</p>
+            <span class="hero-status"><span class="status-dot"></span>ระบบพร้อมใช้งาน</span>
+          </div>
+          <span class="hero-caption">HALLOWEEN AT THE HARBOR</span>
+        </section>
+
+        <section class="overview" aria-label="ภาพรวมงานตัวอย่าง">
+          <div class="overview-intro"><h2>ภาพรวมงาน</h2><span>ตัวเลขเพื่อแสดงหน้าตาเท่านั้น</span></div>
+          <div class="stats">
+            <div class="stat"><span class="stat-symbol amber"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></span><div><span class="stat-label">งานซ่อมรอดำเนินการ</span><strong>12</strong></div></div>
+            <div class="stat"><span class="stat-symbol violet"><i class="fa-solid fa-car-side" aria-hidden="true"></i></span><div><span class="stat-label">จองรถรออนุมัติ</span><strong>04</strong></div></div>
+            <div class="stat"><span class="stat-symbol mint"><i class="fa-solid fa-van-shuttle" aria-hidden="true"></i></span><div><span class="stat-label">รถรับ-ส่งรอดำเนินการ</span><strong>03</strong></div></div>
+            <div class="stat"><span class="stat-symbol peach"><i class="fa-solid fa-check" aria-hidden="true"></i></span><div><span class="stat-label">ปิดสำเร็จเดือนนี้</span><strong>28</strong></div></div>
+          </div>
+        </section>
+
+        <section class="services" aria-labelledby="services-title">
+          <div class="section-heading"><div><h2 id="services-title">บริการภายใน</h2><p>เข้าถึงงานที่ใช้บ่อยในแต่ละฝ่าย</p></div><span class="section-flourish" aria-hidden="true"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span></div>
+          <div class="service-grid">
+            <article class="service-card engineering">
+              <div class="service-heading"><span class="service-icon"><i class="fa-solid fa-gear" aria-hidden="true"></i></span><div><h3>Engineering</h3><p>ดูแลและซ่อมบำรุง เพื่อการทำงานที่ต่อเนื่อง</p></div></div>
+              <img class="service-art" src="../assets/img/halloween/service-dock-maintenance-halloween.jpg" alt="" width="1536" height="1024">
+              <div class="service-actions"><button type="button" data-demo><i class="fa-solid fa-wrench" aria-hidden="true"></i><span>แจ้งซ่อม</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button><button type="button" data-demo><i class="fa-solid fa-list-check" aria-hidden="true"></i><span>ติดตามงานซ่อม</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button><button type="button" data-demo><i class="fa-regular fa-folder-open" aria-hidden="true"></i><span>เอกสาร EN</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></div>
+            </article>
+            <article class="service-card mobility">
+              <div class="service-heading"><span class="service-icon"><i class="fa-solid fa-car" aria-hidden="true"></i></span><div><h3>Mobility</h3><p>บริการยานพาหนะ สะดวก ปลอดภัย พร้อมเดินทาง</p></div></div>
+              <img class="service-art" src="../assets/img/halloween/service-dock-mobility-halloween.jpg" alt="" width="1536" height="1024">
+              <div class="service-actions"><button type="button" data-demo><i class="fa-solid fa-car-side" aria-hidden="true"></i><span>จองรถ</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button><button type="button" data-demo><i class="fa-solid fa-bus" aria-hidden="true"></i><span>รถรับ-ส่ง</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button><button type="button" data-demo><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i><span>ติดตามงานรถ</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></div>
+            </article>
+            <article class="service-card hr">
+              <div class="service-heading"><span class="service-icon"><i class="fa-solid fa-user-group" aria-hidden="true"></i></span><div><h3>Human Resources</h3><p>ดูแลบุคลากร สร้างองค์กรที่แข็งแรง</p></div></div>
+              <img class="service-art" src="../assets/img/halloween/service-dock-hr-halloween.jpg" alt="" width="1536" height="1024">
+              <div class="service-actions"><button type="button" data-demo><i class="fa-solid fa-chart-simple" aria-hidden="true"></i><span>Evaluation</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button><button type="button" data-demo><i class="fa-regular fa-file-lines" aria-hidden="true"></i><span>เอกสาร HR</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="queue" aria-labelledby="queue-title"><div><h2 id="queue-title">ภาพรวมคิวงาน</h2><p>ตัวอย่างการแสดงข้อมูลที่อ่านได้ชัดในธีมสีเข้ม</p></div><div class="queue-items"><div><span>Engineering</span><strong>18</strong><i style="--fill:75%;--bar:#ffa94f"></i></div><div><span>Car booking</span><strong>09</strong><i style="--fill:40%;--bar:#bd9af7"></i></div><div><span>Shuttle</span><strong>06</strong><i style="--fill:28%;--bar:#89d7bc"></i></div></div></section>
+      </div>
+    </main>
+  </div>
+
+  <div id="login-view" class="login-view" hidden>
+    <div class="login-scene" aria-hidden="true"></div>
+    <div class="login-panel">
+      <div class="login-brand"><div class="login-mark halloween-logo-frame"><img src="../assets/img/CSM_New_logo1.png" alt=""></div><span>CSM SERVICE</span></div>
+      <div class="login-copy"><h1>ยินดีต้อนรับกลับ</h1><p>เข้าสู่ระบบเพื่อใช้บริการภายในองค์กร</p></div>
+      <div class="auth-tabs" role="tablist" aria-label="รูปแบบการเข้าใช้งาน"><button type="button" class="is-active" role="tab" aria-selected="true">เข้าสู่ระบบ</button><button type="button" role="tab" aria-selected="false" data-demo>สมัครสมาชิก</button></div>
+      <form id="preview-login-form"><label for="preview-username">Username</label><input id="preview-username" autocomplete="username" placeholder="รหัสพนักงาน"><label for="preview-password">Password</label><input id="preview-password" autocomplete="current-password" type="password" placeholder="••••••••"><label class="remember"><input type="checkbox"> จดจำการเข้าสู่ระบบในเครื่องนี้</label><button class="login-submit" type="submit">เข้าสู่ระบบ <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></form>
+      <p class="login-footnote">ตัวอย่างหน้าตาเท่านั้น · ไม่มีการเชื่อมต่อข้อมูล</p>
+    </div>
+    <div class="login-scene-caption"><span>CSM SERVICE</span><strong>บริการที่คุ้นเคย<br>ในบรรยากาศคืน Halloween</strong></div>
+  </div>
+
+  <section id="loader-view" class="loader-view" aria-label="ตัวอย่างหน้ารอโหลด" hidden>
+    <div class="brand-loader">
+      <div class="brand-loader-card">
+        <div class="brand-loader-emblem halloween-logo-frame" aria-hidden="true">
+          <img class="brand-loader-mark" src="../assets/img/CSM_New_logo1.png" alt="" width="104" height="88">
+        </div>
+        <p class="brand-loader-message">กำลังเตรียมระบบ...</p>
+        <p class="brand-loader-caption">กรุณารอสักครู่</p>
+        <div class="brand-loader-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <div id="demo-toast" class="demo-toast" role="status" aria-live="polite" hidden>ตัวอย่างหน้าตาเท่านั้น ยังไม่ได้เชื่อมต่อการทำงาน</div>
+  <script>
+    const switchButtons = [...document.querySelectorAll('[data-view]')];
+    const dashboard = document.getElementById('dashboard-view');
+    const login = document.getElementById('login-view');
+    const loader = document.getElementById('loader-view');
+    const sidebar = document.getElementById('sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    const menuToggle = document.getElementById('menu-toggle');
+    const toast = document.getElementById('demo-toast');
+    let toastTimer;
+    function showToast() {
+      toast.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.hidden = true; }, 3000);
+    }
+    function closeSidebar() {
+      sidebar.classList.remove('is-open');
+      backdrop.hidden = true;
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }
+    switchButtons.forEach(button => button.addEventListener('click', () => {
+      const view = button.dataset.view;
+      dashboard.hidden = view !== 'dashboard';
+      login.hidden = view !== 'login';
+      loader.hidden = view !== 'loader';
+      switchButtons.forEach(item => {
+        const selected = item === button;
+        item.classList.toggle('is-selected', selected);
+        item.setAttribute('aria-pressed', String(selected));
+      });
+      closeSidebar();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }));
+    menuToggle.addEventListener('click', () => {
+      const open = !sidebar.classList.contains('is-open');
+      sidebar.classList.toggle('is-open', open);
+      backdrop.hidden = !open;
+      menuToggle.setAttribute('aria-expanded', String(open));
+    });
+    backdrop.addEventListener('click', closeSidebar);
+    document.querySelectorAll('[data-demo]').forEach(button => button.addEventListener('click', showToast));
+    document.getElementById('preview-login-form').addEventListener('submit', event => { event.preventDefault(); showToast(); });
+  </script>
+</body>
+</html>
