@@ -47,6 +47,7 @@ export function render() {
   return `
     <div class="home-dock">
       <section class="dock-greeting" aria-label="ข้อมูลผู้ใช้งาน">
+        <span class="dock-greeting-scene" aria-hidden="true"></span>
         <h1>สวัสดี, <span id="home-user-name">กำลังโหลด...</span></h1>
         <div class="dock-user-meta">
           <span><i class="fa-regular fa-building" aria-hidden="true"></i><span id="home-user-dept">-</span></span>

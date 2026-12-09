@@ -499,7 +499,7 @@ function renderFormPanel() {
 
   const existingEntries = new Map(
     (Array.isArray(employee.existingResult?.entries) ? employee.existingResult.entries : [])
-      .map(entry => [String(entry.key), entry])
+      .map(entry => [String(entry.key).trim(), entry])
   );
 
   const groupedTopics = groupTopicsBySection(state.refs.topics);
@@ -538,7 +538,7 @@ function renderFormPanel() {
         </div>
         <div class="evaluation-topic-list">
           ${group.items.map(topic => {
-            const existing = existingEntries.get(topic.key);
+            const existing = existingEntries.get(String(topic.key).trim());
             const selectedScore = Number(existing?.score || 0);
             return `
               <div class="evaluation-topic-item">
@@ -719,18 +719,20 @@ function updateScorePreview() {
 function renderScorePreviewMarkup(draft, { answered = 0, totalTopics = 0 } = {}) {
   const overallScore = Number(draft?.overallScore);
   const weightedTotal = Number(draft?.weightedTotal);
+  const hasAnswers = answered > 0;
 
   return `
     <div class="evaluation-score-main">
       <span>คะแนนรวม</span>
-      <strong>${Number.isFinite(overallScore) ? escapeHTML(overallScore.toFixed(2)) : '-'}</strong>
+      <strong>${hasAnswers && Number.isFinite(overallScore) ? escapeHTML(overallScore.toFixed(2)) : '–'}</strong>
     </div>
     <div class="evaluation-score-subtotal">
       <span>คะแนนรวมถ่วงน้ำหนัก</span>
-      <strong>${Number.isFinite(weightedTotal) ? escapeHTML(weightedTotal.toFixed(2)) : '-'}</strong>
+      <strong>${hasAnswers && Number.isFinite(weightedTotal) ? escapeHTML(weightedTotal.toFixed(2)) : '–'}</strong>
     </div>
     <small>= ผลรวม ((คะแนนที่ได้ x Weight) / 100)</small>
     <small>ตอบแล้ว ${escapeHTML(String(answered))} / ${escapeHTML(String(totalTopics))} ข้อ</small>
+    ${hasAnswers ? '' : '<small>เลือกคะแนน 1–5 ในหัวข้อด้านล่างเพื่อเริ่มคำนวณ</small>'}
   `;
 }
 

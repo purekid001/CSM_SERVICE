@@ -453,8 +453,10 @@ function normalizeTopicRows(topicRows, weightRows) {
   const weightMap = new Map(
     weightRows.map(cells => {
       const key = normalizeText(cells[0]);
-      const rawWeight = normalizeNumber(cells[1], 0);
-      const weight = rawWeight <= 1 ? rawWeight * 100 : rawWeight;
+      const formattedWeight = normalizeText(cells[1]);
+      const isPercent = formattedWeight.endsWith('%');
+      const rawWeight = normalizeNumber(isPercent ? formattedWeight.slice(0, -1) : cells[1], 0);
+      const weight = isPercent ? rawWeight : rawWeight <= 1 ? rawWeight * 100 : rawWeight;
       return [key, roundTo(weight, 2)];
     })
   );
@@ -475,6 +477,7 @@ function normalizeTopicRows(topicRows, weightRows) {
 }
 
 function safeParseJson(value, fallback) {
+  if (Array.isArray(value)) return value;
   const text = normalizeText(value);
   if (!text) return fallback;
   try {
@@ -482,6 +485,21 @@ function safeParseJson(value, fallback) {
   } catch (error) {
     return fallback;
   }
+}
+
+function getSavedEvaluationEntries(raw) {
+  const entries = safeParseJson(raw.entries, []);
+  if (Array.isArray(entries) && entries.length > 0) return entries;
+
+  // Older result sheets store each answer in its own column without entries JSON.
+  return Object.entries(raw).flatMap(([header, value]) => {
+    const match = /^หัวข้อที่\s*(\d+)$/u.exec(header.trim());
+    if (!match || normalizeText(value) === '') return [];
+    const score = normalizeNumber(value, NaN);
+    return Number.isInteger(score) && score >= 1 && score <= RESULT_MAX_SCORE_PER_ITEM
+      ? [{ key: match[1], score }]
+      : [];
+  });
 }
 
 function normalizeResultRows(columns, rows) {
@@ -493,7 +511,7 @@ function normalizeResultRows(columns, rows) {
 
     const cycle = normalizeEvaluationCycle(raw.year);
     const parsedRecordId = parseEvaluationRecordId(raw.id);
-    const entries = safeParseJson(raw.entries, []);
+    const entries = getSavedEvaluationEntries(raw);
     const sectionScores = safeParseJson(raw.sectionScores, []);
     const weightedEntries = safeParseJson(raw.weightedEntries, []);
     const dividedWeightEntries = safeParseJson(raw.dividedWeightEntries, []);

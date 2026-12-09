@@ -70,8 +70,8 @@ body[data-theme="christmas-2028"] {
   --theme-loader-card: #fffefa;
   --theme-hero-background: linear-gradient(115deg, #751d2b, #b33745);
   --theme-home-hero-background:
-    linear-gradient(105deg, rgba(105, 22, 39, .92), rgba(105, 22, 39, .62) 45%, rgba(28, 18, 38, .08)),
-    url('../img/christmas-2028/chibi-winter-scene.jpg') center 57% / cover;
+    linear-gradient(90deg, rgba(105, 22, 39, .88), rgba(105, 22, 39, .68) 55%, rgba(28, 18, 38, .15)),
+    url('../img/christmas-2028/chibi-winter-scene.jpg') center top / cover no-repeat;
   --theme-modal-header-background: linear-gradient(110deg, #751d2b, #ae3745);
   color: var(--theme-text);
   background: var(--theme-canvas);
@@ -130,14 +130,25 @@ body[data-theme="christmas-2028"] .dock-greeting {
   align-content: center; flex-direction: column; align-items: flex-start; justify-content: center;
   color: #fff; border: 1px solid #b45259; border-radius: 20px;
   background: var(--theme-home-hero-background);
+  background-color: #0b1323;
   box-shadow: 0 20px 38px rgba(112, 27, 43, .18);
 }
+body[data-theme="christmas-2028"] .dock-greeting-scene {
+  position: absolute; top: 50%; right: 0; z-index: 0;
+  height: 220%; aspect-ratio: 1672 / 941;
+  transform: translateY(-53%); pointer-events: none;
+  background: url('../img/christmas-2028/chibi-winter-scene.jpg') center / cover no-repeat;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 38%);
+  mask-image: linear-gradient(to right, transparent, #000 38%);
+}
+body[data-theme="christmas-2028"] .dock-greeting > :not(.dock-greeting-scene) { position: relative; z-index: 1; }
 body[data-theme="christmas-2028"] .dock-greeting::before {
   content: 'CHRISTMAS DAY 2028'; display: block; order: -1; margin-bottom: 6px;
   font: 700 12px/1.4 "Inter", sans-serif; letter-spacing: .17em; color: #f5d8ce;
+  position: relative; z-index: 1;
 }
 body[data-theme="christmas-2028"] .dock-greeting::after {
-  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .48;
+  content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: .48;
   background-image: radial-gradient(#fff 1.5px, transparent 2px), radial-gradient(#fff 1px, transparent 2px), radial-gradient(#fff 1px, transparent 1.5px);
   background-size: 78px 72px, 125px 106px, 170px 146px;
   background-position: 20px 10px, 60px 48px, 94px 70px;
@@ -322,9 +333,9 @@ body[data-theme="christmas-2028"] {
     linear-gradient(110deg, #182033, #442538 60%, #252238);
   --theme-modal-header-background: linear-gradient(110deg, #572134, #8a3544);
   --theme-home-hero-background:
-    radial-gradient(circle at 86% 35%, rgba(255, 189, 104, .18), transparent 30%),
-    linear-gradient(105deg, rgba(11, 19, 35, .96), rgba(30, 24, 42, .72) 48%, rgba(10, 17, 32, .08)),
-    url('../img/christmas-2028/chibi-winter-scene.jpg') center 57% / cover;
+    radial-gradient(circle at 87% 48%, rgba(255, 189, 104, .16), transparent 28%),
+    linear-gradient(90deg, rgba(11, 19, 35, .94), rgba(11, 19, 35, .82) 52%, rgba(10, 17, 32, .14) 100%),
+    url('../img/christmas-2028/chibi-winter-scene.jpg') center top / cover no-repeat;
   color: var(--theme-text);
   background: var(--theme-canvas);
 }
@@ -491,11 +502,13 @@ body[data-theme="christmas-2028"] .brand-loader-caption { color: #d4b9bc; }
 @media (max-width: 768px) {
   body[data-theme="christmas-2028"] .dock-greeting {
     background-image: radial-gradient(circle at 90% 38%, rgba(255, 195, 105, .16), transparent 38%),
-      linear-gradient(90deg, rgba(11, 19, 35, .96), rgba(27, 25, 43, .70)),
+      linear-gradient(90deg, rgba(11, 19, 35, .96), rgba(11, 19, 35, .82) 55%, rgba(27, 25, 43, .28)),
       url('../img/christmas-2028/chibi-winter-scene.jpg');
     background-size: cover, cover, cover;
-    background-position: center, center, 64% center;
+    background-position: center, center, center top;
+    background-repeat: no-repeat;
   }
+  body[data-theme="christmas-2028"] .dock-greeting-scene { height: 135%; transform: translateY(-54%); }
   body[data-theme="christmas-2028"] .mini-harbor .harbor-scene::before {
     background: rgba(9, 15, 29, .34);
   }
